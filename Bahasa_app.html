@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.76 · Mise à jour automatique</title>
-<meta name="bahasa-build" content="20261113.3">
+<title>Bahasa — V6.77 · Jeux au démarrage</title>
+<meta name="bahasa-build" content="20261127.1">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -588,18 +588,18 @@ body{
  <button type="button" class="stat statTap" data-vocab-filter="target" aria-label="Voir la cible actuelle"><b id="sTarget">0</b><span>Cible actuelle</span></button>
 </div>
 <div class="tabs">
- <button class="tab active" data-tab="home" type="button" onclick="activateTab('home')">Accueil</button>
+ <button class="tab" data-tab="home" type="button" onclick="activateTab('home')">Accueil</button>
  <button class="tab" data-tab="chat" type="button" onclick="activateTab('chat')">ChatGPT</button>
  <button class="tab" data-tab="course" type="button" onclick="activateTab('course')">🎓 Cours particulier</button>
  <button class="tab" data-tab="immersion" type="button" onclick="activateTab('immersion')">📖 Immersion</button>
  <button class="tab" data-tab="review" type="button" onclick="activateTab('review')">📥 Bilan</button>
  <button class="tab" data-tab="grammar" type="button" onclick="activateTab('grammar')">Grammaire</button>
- <button class="tab" data-tab="games" type="button" onclick="activateTab('games')">Jeux</button>
+ <button class="tab active" data-tab="games" type="button" onclick="activateTab('games')">Jeux</button>
  <button class="tab" data-tab="vocab" type="button" onclick="activateTab('vocab')">Vocabulaire</button>
  <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')">Sauvegarde</button>
 </div>
 
-<section id="home" class="panel active">
+<section id="home" class="panel">
  <div id="pendingHomeCard" class="card pendingHomeCard hidden">
   <div class="pendingHomeTitle">📥 Séance à enregistrer</div>
   <div id="pendingHomeText" class="note">Tu as une séance en cours. Une fois terminée dans ChatGPT, reviens ici pour coller son bilan.</div>
@@ -892,7 +892,7 @@ body{
  </div>
 </section>
 
-<section id="games" class="panel">
+<section id="games" class="panel active">
  <div class="express-shell">
   <div class="express-top"><div><div class="express-brand">✦ BAHASA</div><div class="express-subtitle">RÉVISION EXPRESS</div></div><span id="exDirection" class="express-direction">FR → ID</span></div>
   <div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">Mémoire active</span></div>
@@ -3713,7 +3713,7 @@ setTimeout(expressReset,0);
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261113.3';
+const BAHASA_BUILD='20261127.1';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
