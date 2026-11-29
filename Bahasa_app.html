@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.97 · Manuel de grammaire</title>
-<meta name="bahasa-build" content="20261129.697">
+<title>Bahasa — V6.98 · Manuel de grammaire</title>
+<meta name="bahasa-build" content="20261130.698">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -425,7 +425,12 @@ body.immersionMode .topSubline{display:none}
 @media(min-width:700px){.express-shell{padding:26px}.express-card{min-height:350px}}
 
 .panel{position:relative}.pageHelp{position:absolute;right:10px;top:8px;z-index:5;margin:0;padding:0;border:0;background:transparent}.pageHelp>summary{list-style:none;cursor:pointer;border:1px solid #aab8c5;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:white;color:#24374a;font-weight:700;font-size:19px}.pageHelp>summary::-webkit-details-marker{display:none}.pageHelpContent{position:absolute;right:0;top:40px;width:min(320px,80vw);max-height:65vh;overflow:auto;background:white;color:#24374a;border:1px solid #cbd5df;border-radius:14px;padding:14px;box-shadow:0 8px 30px #0003}.panel:has(>.pageHelp)>div:nth-child(2)>h3,.panel:has(>.pageHelp) .express-top,.panel:has(>.pageHelp) .immersionIntro{padding-right:40px}.compactLaunch{display:grid;gap:6px;margin:10px 0 14px}.compactLaunch .flowActions{margin:0}.compactLaunch .flowActions button{min-height:44px}.compactLaunch .flowActions:nth-child(2) button{background:#eef2f6;color:#24374a}.compactLaunch .copyOk:empty{display:none}
-[hidden]{display:none!important}.grammarNav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.grammarNav button{flex:1;background:#4338a0;color:white}.grammarBox{background:#e8f1ff;border-color:#b6cef7;color:#172d50}.grammarContrast{background:#f1e7ff;border-color:#d4b8f5;color:#48206d}.grammarTrap{background:#fff1d8;border-color:#f1cc86;color:#663900}.grammarOral{background:#e0f5e8;border-color:#a6d9b6;color:#164e2d}.grammarExample{border-left:4px solid #16a34a}.grammarExample progress{display:block;width:100%;accent-color:#16a34a}.grammarExample .idLine{color:#175b37}#grammarGameChoices button{display:block;width:100%;margin:6px 0}#grammarGameExplain{padding:10px;color:#234c38}#grammarGameAnswer{font-weight:bold;padding:10px}#grammarPlayZone button{margin-top:5px}.grammarNav select{flex:1;min-width:120px}</style>
+[hidden]{display:none!important}.grammarNav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.grammarNav button{flex:1;background:#4338a0;color:white}.grammarBox{background:#e8f1ff;border-color:#b6cef7;color:#172d50}.grammarContrast{background:#f1e7ff;border-color:#d4b8f5;color:#48206d}.grammarTrap{background:#fff1d8;border-color:#f1cc86;color:#663900}.grammarOral{background:#e0f5e8;border-color:#a6d9b6;color:#164e2d}.grammarExample{border-left:4px solid #16a34a}.grammarExample progress{display:block;width:100%;accent-color:#16a34a}.grammarExample .idLine{color:#175b37}#grammarGameChoices button{display:block;width:100%;margin:6px 0}#grammarGameExplain{padding:10px;color:#234c38}#grammarGameAnswer{font-weight:bold;padding:10px}#grammarPlayZone button{margin-top:5px}.grammarNav select{flex:1;min-width:120px}#grammarDetail{scroll-margin-top:calc(36px + env(safe-area-inset-top, 0px))}
+#grammarDetailBar{position:sticky;top:calc(30px + env(safe-area-inset-top, 0px));z-index:10;background:var(--bg);padding:6px 0}
+#grammarDetailBar button,.grammarTheme{min-height:44px}
+#grammarList{display:grid;gap:6px}
+#grammar .grammarTheme{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#f0eefb;color:#252050}
+</style>
 <link rel="apple-touch-icon" sizes="180x180" href="bahasa_icon.png">
 <link rel="icon" type="image/png" href="bahasa_icon.png">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
@@ -891,7 +896,7 @@ body.navMenuOpen{overflow:hidden}
 </div>
 </section>
 <section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">La Bibliothèque est librement consultable. Dans Animations, avance ou recule à ton rythme. L’Atelier s’appuie sur le vocabulaire atteint dans la progression Duolingo enregistrée dans Bahasa. Ma maîtrise montre les résultats et les points à revoir.</p></div></details>
-<div class="card grammar"><div class="grammarNav"><button onclick="grammarView('fiches')">Bibliothèque</button><button type="button" onclick="grammarView('animation')">Animations</button><button onclick="grammarView('atelier')">Atelier</button><button onclick="grammarView('maitrise')">Ma maîtrise</button></div><div id="grammarGameProgress"></div><div id="grammarAtelier" hidden><div id="bmAtelier" class="bm-body">
+<div class="card grammar" id="grammarViews"><div class="grammarNav"><button onclick="grammarView('fiches')">Bibliothèque</button><button type="button" onclick="grammarView('animation')">Animations</button><button onclick="grammarView('atelier')">Atelier</button><button onclick="grammarView('maitrise')">Ma maîtrise</button></div><div id="grammarGameProgress"></div><div id="grammarAtelier" hidden><div id="bmAtelier" class="bm-body">
 <div class="bm-selectors"><label>Chapitre<select id="bmRule" onchange="manualResetExercise()"><option value="">Tous les chapitres du manuel</option></select></label>
 <label>Niveau<select id="bmLevel" onchange="manualResetExercise()"><option value="">Progression conseillée</option><option value="0">Compréhension</option><option value="1">Application</option><option value="2">Raisonnement</option><option value="3">Autonomie</option></select></label></div>
 <div id="bmQuestion"></div></div>
@@ -920,6 +925,10 @@ body.navMenuOpen{overflow:hidden}
 </div>
 <div id="grammarList"></div>
 </div>
+<article id="grammarDetail" aria-labelledby="grammarDetailTitle" hidden>
+ <div id="grammarDetailBar"><button type="button" onclick="closeGrammarTheme()">‹ Tous les thèmes</button></div>
+ <div class="card grammar"><h2 id="grammarDetailTitle" tabindex="-1"></h2><div id="grammarDetailBody"></div></div>
+</article>
 </section>
 <section class="panel active" id="games"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="express-note">Sans QCM ni clavier. Les mots fragiles reviennent plus souvent. Français et indonésien alternent automatiquement.</p></div></details>
 <div class="express-shell">
@@ -8289,7 +8298,7 @@ function manualOpen(view, key) {
  else manualResetExercise();
  grammarEl(view === 'animation' ? 'grammarAnimations' : 'bmAtelier').scrollIntoView({block:'start'});
 }
-function manualChapter(g, open) {
+function manualChapter(g) {
  const key = manualRuleKey(g), ch = manualData[key];
  const table = `<table class="bm-table"><thead><tr><th>Usage</th><th>Construction</th><th>Exemple</th></tr></thead><tbody>${
   ch.table.map(row => `<tr>${row.map((cell, i) => `<td${i === 2 ? ' lang="id"' : ''}>${esc(cell)}</td>`).join('')}</tr>`).join('')
@@ -8302,8 +8311,7 @@ function manualChapter(g, open) {
   ruleRefs.length ? `<p><a href="${manualGrammarUrl}" target="_blank" rel="noopener">Tata Bahasa Baku Bahasa Indonesia, 4e éd. (2017)</a> · § ${esc(ruleRefs.join(' ; '))}.</p>` : '',
   sections.includes('bipa') ? `<p><a href="${manualBipaUrl}" target="_blank" rel="noopener">Sahabatku Indonesia BIPA 1 (2019)</a> · ${{'1-2':'unité 2, Perkenalan','1-4':'unité 1, Salam','1-6':'unité 9, Arah, Letak, dan Lokasi','1-8':'unité 3, Keluargaku','2-7':'unité 8, Sifat-Sifat Temanku','2-11':'unité 3, Keluargaku'}[key]}.</p>` : ''
  ].join('');
- return `<details class="bm-chapter" ${open ? 'open' : ''}>
- <summary>${esc(g.t)}</summary><div class="bm-body">
+ return `<div class="bm-chapter"><div class="bm-body">
  <p><b>Objectif</b> · ${esc(ch.intro[0])}</p>
  <p>${esc(ch.intro[1])}</p>
  <div class="bm-example" lang="id">${manualTokens(ch.frames[0])}</div>
@@ -8315,7 +8323,7 @@ function manualChapter(g, open) {
  ${manualSection('À l’oral', `<p>${esc(ch.intro[5])}</p>`, 'bm-oral')}
  ${manualSection('Références', refs)}
  <div class="bm-actions"><button type="button" onclick="manualOpen('animation','${key}')">Animer</button><button type="button" onclick="manualOpen('atelier','${key}')">S’exercer</button></div>
- </div></details>`;
+ </div></div>`;
 }
 function manualOptions() {
  return manualRules.map(g => `<option value="${manualRuleKey(g)}">${esc(g.t)}</option>`).join('');
@@ -8540,38 +8548,8 @@ function grammarSearchText(g,guide){
  return clean(parts.join(' '))
 }
 
-function bindGrammarAccordion(){
- if(!grammarList)return;
- let cards=Array.from(grammarList.children).filter(el=>el.tagName==='DETAILS');
-
- // Au rendu, ne garder qu'une seule fiche ouverte.
- let firstOpen=cards.find(d=>d.open);
- cards.forEach(d=>{
-  if(firstOpen&&d!==firstOpen){
-   d.open=false;
-   d.querySelectorAll('details[open]').forEach(x=>x.open=false)
-  }
- });
-
- cards.forEach(card=>{
-  if(card.dataset.grammarAccordionBound==='1')return;
-  card.dataset.grammarAccordionBound='1';
-  card.addEventListener('toggle',()=>{
-   if(!card.open)return;
-   cards.forEach(other=>{
-    if(other===card)return;
-    if(other.open)other.open=false;
-    // Si une ancienne fiche contenait « Comprendre davantage » ouvert,
-    // le refermer aussi pour qu'il ne réapparaisse pas ouvert plus tard.
-    other.querySelectorAll('details[open]').forEach(x=>x.open=false)
-   })
-  })
- })
-}
-
 function renderGrammar(){
  let cur=currentUnit();
- grammarMiniSeq=0;
  let searchEl=document.getElementById('grammarSearch'),
      infoEl=document.getElementById('grammarSearchInfo'),
      query=clean((searchEl||{}).value||''),
@@ -8590,19 +8568,52 @@ function renderGrammar(){
  }
 
  grammarList.innerHTML=filtered.map(g=>{
-  let guide=grammarGuide(g),key=`${g.s}-${g.u}`,active=g.s===cur.s&&g.u===cur.u;
-  let tag=active?'<span class="grammarCurrentTag">● En cours</span>':'';
-  let openNow=active||!!query;
-  if(manualData[key])return manualChapter(g,openNow);
+  const key=manualRuleKey(g);
+  const current=g.s===cur.s&&g.u===cur.u;
+  const tag=current?' <span class="grammarCurrentTag">● En cours</span>':'';
+  return `<button type="button" class="grammarTheme" data-theme="${key}" onclick="openGrammarTheme(this)">
+   <span>${esc(g.t)}${tag}</span><span aria-hidden="true">›</span>
+  </button>`;
+ }).join('');
+}
 
-  if(!guide){
-   return `<details ${openNow?'open':''}>
-    <summary>S${g.s} U${g.u} L${grammarLesson(g)} · ${esc(g.t)} ${tag}</summary>
-    <p>${esc(g.x)}</p>
-    <p class="note">Cette fiche sera enrichie quand cette notion deviendra active.</p>
-   </details>`
-  }
+let grammarThemeReturn=null;
+function openGrammarTheme(button){
+ const key=button.dataset.theme;
+ const g=GRAMMAR.find(rule=>manualRuleKey(rule)===key);
+ if(!g)return;
+ grammarThemeReturn={key,scrollY:window.scrollY};
+ grammarMiniSeq=0;
+ const detail=grammarEl('grammarDetail'), title=grammarEl('grammarDetailTitle');
+ title.textContent=g.t;
+ const body=grammarEl('grammarDetailBody');
+ body.innerHTML=renderGrammarTheme(g,key);
+ body.querySelectorAll('details.bm-fold:not(:last-of-type), details.grammarDeep').forEach(section=>section.open=true);
+ grammarEl('grammarFiches').hidden=true;
+ grammarEl('grammarViews').hidden=true;
+ detail.hidden=false;
+ title.focus({preventScroll:true});
+ detail.scrollIntoView({block:'start'});
+}
 
+function closeGrammarTheme(restoreScroll=true){
+ if(!grammarThemeReturn)return;
+ const {key,scrollY}=grammarThemeReturn;
+ grammarThemeReturn=null;
+ grammarEl('grammarDetail').hidden=true;
+ grammarEl('grammarDetailBody').replaceChildren();
+ grammarEl('grammarViews').hidden=false;
+ grammarEl('grammarFiches').hidden=manualTab!=='fiches';
+ if(restoreScroll){
+  grammarList.querySelector(`[data-theme="${key}"]`)?.focus({preventScroll:true});
+  window.scrollTo(0,scrollY);
+ }
+}
+
+function renderGrammarTheme(g,key){
+ if(manualData[key])return manualChapter(g);
+ const guide=grammarGuide(g);
+ if(!guide)return `<p>${esc(g.x)}</p><p class="note">Cette fiche sera enrichie quand cette notion deviendra active.</p>`;
   let ex=guide.examples.map(e=>`
    <div class="grammarExample">
     <div class="idLine">${esc(e[0])}</div>
@@ -8610,9 +8621,7 @@ function renderGrammar(){
    </div>`).join('');
   let miniHtml=isUnitReached(g)?renderGrammarMini(key):"";
 
-  return `<details ${openNow?'open':''}>
-   <summary>S${g.s} U${g.u} L${grammarLesson(g)} · ${esc(g.t)} ${tag}</summary>
-   <div class="grammarCardBody">
+  return `<div class="grammarCardBody">
     <div class="grammarEssential">
      <div class="grammarBox"><b>💡 L’essentiel</b>${esc(guide.idea)}</div>
      <div class="grammarBox grammarContrast"><b>↔️ Le contraste qui fait comprendre</b>${esc(guide.contrast)}</div>
@@ -8629,10 +8638,7 @@ function renderGrammar(){
      </div>
     </details>
     ${miniHtml}
-   </div>
-  </details>`
- }).join('');
- bindGrammarAccordion()
+   </div>`;
 }
 let grammarGameQuestion=null,grammarGameAnswered=false,grammarAutoTimer=null;
 let grammarSession={correct:0,total:0,streak:0};
@@ -8659,6 +8665,7 @@ function cancelGrammarAuto(){
 }
 
 function grammarView(v){
+ closeGrammarTheme(false);
  cancelGrammarAuto();
  manualTab = v;
  for (const [id, name] of [['grammarFiches','fiches'], ['grammarAtelier','atelier'], ['grammarMastery','maitrise'], ['grammarAnimations','animation']]) {
@@ -8969,7 +8976,7 @@ function manualGameResult(ok){
 }
 function recordGame(ok){let i=words.indexOf(gameWord);if(i<0)return;if(ok){words[i].gameRight=Number(words[i].gameRight||0)+1;applySuccess(words[i],'game')}else{words[i].gameWrong=Number(words[i].gameWrong||0)+1;applyFailure(words[i],'game')}saveWords()}
 
-function exportJSON(){let payload={version:'6.97',words,progress,state:captureSyncState(),exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='bahasa_v6_62_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function exportJSON(){let payload={version:'6.98',words,progress,state:captureSyncState(),exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='bahasa_v6_62_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function importBase(e){
  let f=e.target.files[0];if(!f)return;let r=new FileReader();
  r.onload=()=>{
@@ -9037,6 +9044,7 @@ function activateTab(name){
  if(!panel)return false;
  setNavDrawer(false);
  const changed=!panel.classList.contains('active');
+ if(name!=='grammar')closeGrammarTheme(false);
  document.body.classList.toggle('immersionMode',name==='immersion');
  let globalStats=document.getElementById('globalStats');if(globalStats)globalStats.classList.toggle('hidden',name!=='vocab');
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
@@ -9152,7 +9160,7 @@ grammarView('fiches');
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261129.697';
+const BAHASA_BUILD='20261130.698';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
