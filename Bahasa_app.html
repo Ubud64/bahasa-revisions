@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.87 · Navigation rétractable</title>
-<meta name="bahasa-build" content="20261129.687">
+<title>Bahasa — V6.88 · Navigation rétractable</title>
+<meta name="bahasa-build" content="20261129.688">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -582,7 +582,7 @@ body{
 </style>
 <style>.tidyFold>summary{cursor:pointer;font-weight:700;padding:8px 0}.tidyFold .tidyInner{padding:10px 0}.tidyFold .toolbar{margin-top:8px}#vocab>.card:first-of-type .toolbar{padding-right:40px}#home #progressTitle{padding-right:40px}#review .simpleImportBox textarea{min-height:110px}</style>
 <style>
-/* V6.87: tiroir de navigation */
+/* V6.88: tiroir de navigation */
 .navDrawer{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;margin:4px 0;background:var(--bg);border-radius:0 0 14px 14px;box-shadow:0 5px 8px -7px #555}
 .navDrawer .tabs{display:none;margin:0;padding:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
 .navDrawer.open .tabs{display:grid;animation:drawerIn .16s ease-out}
@@ -593,6 +593,15 @@ body{
 .panel{scroll-margin-top:65px}
 @media(min-width:700px){.navDrawer .tabs{grid-template-columns:repeat(9,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.navDrawer.open .tabs{animation:none}}
+
+.navDrawer.open .tabs{position:fixed;inset:0;z-index:61;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(90px,1fr)) auto;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(155deg,#fff9f0,#eaf5f3);overflow:auto;align-items:stretch;overscroll-behavior:contain}
+.navDrawer .tabs .tab{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;color:white!important;background:var(--tile)!important;border:2px solid transparent!important;border-radius:20px;font-size:clamp(12px,3.5vw,17px);font-weight:750;padding:8px 3px;box-shadow:0 4px 12px #24364b20;min-height:90px}
+.navDrawer .tabs .tab.active{border-color:white!important;outline:3px solid var(--tile);outline-offset:-1px}
+.navDrawer .tabs .tileIcon{font-size:30px;line-height:1.2}
+.navMenuHead,.navMenuClose{grid-column:1/-1;display:flex;align-items:center;justify-content:center;color:#23465a;font-weight:800;font-size:24px}
+.navMenuClose{background:#1559B7;color:white;font-size:16px;border-radius:14px;min-height:44px;touch-action:none}
+body.navMenuOpen{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.navDrawer.open .tabs{animation:fullMenuIn .23s ease-out}@keyframes fullMenuIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}}
 </style>
 </head>
 <body><div class="wrap">
@@ -603,17 +612,17 @@ body{
  <button type="button" class="stat statTap" data-vocab-filter="fragile" aria-label="Voir les mots fragiles"><b id="sFragile">0</b><span>Fragiles</span></button>
  <button type="button" class="stat statTap" data-vocab-filter="target" aria-label="Voir la cible actuelle"><b id="sTarget">0</b><span>Cible actuelle</span></button>
 </div>
-<nav class="navDrawer" id="navDrawer" aria-label="Navigation Bahasa"><div class="tabs" id="navTabs">
- <button class="tab" data-tab="home" type="button" onclick="activateTab('home')">Accueil</button>
- <button class="tab" data-tab="chat" type="button" onclick="activateTab('chat')">ChatGPT</button>
- <button class="tab" data-tab="course" type="button" onclick="activateTab('course')">🎓 Cours particulier</button>
- <button class="tab" data-tab="immersion" type="button" onclick="activateTab('immersion')">📖 Immersion</button>
- <button class="tab" data-tab="review" type="button" onclick="activateTab('review')">📥 Bilan</button>
- <button class="tab" data-tab="grammar" type="button" onclick="activateTab('grammar')">Grammaire</button>
- <button class="tab active" data-tab="games" type="button" onclick="activateTab('games')">Jeux</button>
- <button class="tab" data-tab="vocab" type="button" onclick="activateTab('vocab')">Vocabulaire</button>
- <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')">Sauvegarde</button>
-</div><button id="navHandle" type="button" aria-expanded="false" aria-controls="navTabs"><span class="grip" aria-hidden="true"></span><span>ONGLETS <span id="navArrow" aria-hidden="true">⌄</span></span></button></nav>
+<nav class="navDrawer" id="navDrawer" aria-label="Navigation Bahasa"><div class="tabs" id="navTabs"><div class="navMenuHead">🇮🇩 Bahasa · Onglets</div>
+ <button class="tab" data-tab="home" type="button" onclick="activateTab('home')" style="--tile:#B84B45"><span class="tileIcon" aria-hidden="true">🏠</span><span>Accueil</span></button>
+ <button class="tab" data-tab="chat" type="button" onclick="activateTab('chat')" style="--tile:#245C9C"><span class="tileIcon" aria-hidden="true">💬</span><span>ChatGPT</span></button>
+ <button class="tab" data-tab="course" type="button" onclick="activateTab('course')" style="--tile:#7553A5"><span class="tileIcon" aria-hidden="true">🎓</span><span>Cours particulier</span></button>
+ <button class="tab" data-tab="immersion" type="button" onclick="activateTab('immersion')" style="--tile:#087D83"><span class="tileIcon" aria-hidden="true">🌏</span><span>Immersion</span></button>
+ <button class="tab" data-tab="review" type="button" onclick="activateTab('review')" style="--tile:#A44772"><span class="tileIcon" aria-hidden="true">📋</span><span>Bilan</span></button>
+ <button class="tab" data-tab="grammar" type="button" onclick="activateTab('grammar')" style="--tile:#5257A5"><span class="tileIcon" aria-hidden="true">📖</span><span>Grammaire</span></button>
+ <button class="tab active" data-tab="games" type="button" onclick="activateTab('games')" style="--tile:#B56816"><span class="tileIcon" aria-hidden="true">🎮</span><span>Jeux</span></button>
+ <button class="tab" data-tab="vocab" type="button" onclick="activateTab('vocab')" style="--tile:#387D46"><span class="tileIcon" aria-hidden="true">🔤</span><span>Vocabulaire</span></button>
+ <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')" style="--tile:#526B7D"><span class="tileIcon" aria-hidden="true">💾</span><span>Sauvegarde</span></button>
+<button class="navMenuClose" id="navMenuClose" type="button">⌃ Refermer</button></div><button id="navHandle" type="button" aria-expanded="false" aria-controls="navTabs"><span class="grip" aria-hidden="true"></span><span>ONGLETS <span id="navArrow" aria-hidden="true">⌄</span></span></button></nav>
 
 <section class="panel" id="home"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa ne confond plus « rencontré » et « maîtrisé ». La priorité dépend du niveau de solidité, des erreurs, de la date de dernière révision et de la leçon Duolingo actuelle.</p><p class="note">Les mots associés à la leçon Duolingo actuelle sont prioritaires. Les sous-leçons récentes reviennent souvent, les fragiles passent devant, et l’ancien vocabulaire revient lorsqu’il arrive à échéance. Les mots Duolingo futurs restent hors séance. Les mots oraux personnels déjà présents dans ta base restent autorisés.</p><p class="note" id="progressConfidence"></p></div></details>
 <div class="card pendingHomeCard hidden" id="pendingHomeCard">
@@ -926,11 +935,12 @@ faire attention; hati-hati"></textarea>
 <script>
 function setNavDrawer(open){
  const drawer=document.getElementById('navDrawer'), handle=document.getElementById('navHandle');
- drawer.classList.toggle('open',open);handle.setAttribute('aria-expanded',String(open));document.getElementById('navArrow').textContent=open?'⌃':'⌄';
+ drawer.classList.toggle('open',open);document.body.classList.toggle('navMenuOpen',open);handle.setAttribute('aria-expanded',String(open));document.getElementById('navArrow').textContent=open?'⌃':'⌄';
 }
 (function(){
  const h=document.getElementById('navHandle'), d=document.getElementById('navDrawer');
  let start=null, suppress=false;
+ const close=document.getElementById('navMenuClose');close.addEventListener('click',()=>setNavDrawer(false));let closeStart=null;close.addEventListener('pointerdown',e=>{closeStart=e.clientY;try{close.setPointerCapture(e.pointerId)}catch(_){}});close.addEventListener('pointerup',e=>{if(closeStart!==null&&e.clientY-closeStart < -24)setNavDrawer(false);closeStart=null;});
  h.addEventListener('pointerdown',e=>{start=e.clientY;suppress=false;try{h.setPointerCapture(e.pointerId)}catch(_){} });
  h.addEventListener('pointerup',e=>{if(start===null)return;const delta=e.clientY-start;start=null;if(Math.abs(delta)>24){suppress=true;setNavDrawer(delta>0);}});
  h.addEventListener('pointercancel',()=>{start=null;suppress=false;});
@@ -3695,7 +3705,7 @@ setTimeout(expressReset,0);
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261129.687';
+const BAHASA_BUILD='20261129.688';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
