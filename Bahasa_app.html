@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.79 · Jeux et raccourci ChatGPT</title>
+<title>Bahasa — V6.80 · Jeux et raccourci ChatGPT</title>
 <meta name="bahasa-build" content="20261127.2">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
@@ -2144,7 +2144,10 @@ async function launchChatSession(copyFn, button){
  button.disabled=true;
  try{
   const ok=await copyFn();
-  if(ok) window.location.href='https://chatgpt.com/';
+  if(ok){
+   window.location.href="chatgpt://";
+   setTimeout(()=>{if(!document.hidden) window.location.href="https://chatgpt.com/";},900);
+  }
  }finally{button.disabled=false;}
 }
 function openChatGPT(kind){
