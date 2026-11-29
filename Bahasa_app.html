@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.95 · Navigation rétractable</title>
-<meta name="bahasa-build" content="20261129.695">
+<title>Bahasa — V6.96 · Manuel de grammaire</title>
+<meta name="bahasa-build" content="20261129.696">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -604,6 +604,33 @@ body{
 body.navMenuOpen{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.navDrawer.open .tabs{animation:fullMenuIn .23s ease-out}@keyframes fullMenuIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}}
 </style>
+<style>
+#grammar .bm-body{padding:10px 0;line-height:1.55}
+#grammar .bm-chapter>.bm-body,#grammar .bm-fold>.bm-body{padding:8px 12px}
+#grammar .bm-fold{margin:8px 0;border:1px solid #d5ddef;border-radius:12px}
+#grammar .bm-fold>summary{padding:10px;cursor:pointer;font-weight:650}
+#grammar .bm-example{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:42px;margin:8px 0}
+#grammar .bm-token{display:inline-block;padding:4px 8px;border-radius:8px;font-weight:650}
+#grammar .bm-s{background:#e4efff;color:#183f83}
+#grammar .bm-v{background:#e0f2e6;color:#17532e}
+#grammar .bm-c{background:#f0e7ff;color:#55217f}
+#grammar .bm-m{background:#fff0d9;color:#783900}
+#grammar .bm-trap{background:#fee8e8;color:#7c2727;border-color:#edc4c4}
+#grammar .bm-oral{background:#e3f5f3;color:#15524e;border-color:#bbdcd8}
+#grammar .bm-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}
+#grammar .bm-table th,#grammar .bm-table td{text-align:left;vertical-align:top;padding:6px;overflow-wrap:anywhere;border-bottom:1px solid #d5ddef}
+#grammar .bm-actions,#grammar .bm-selectors{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#grammar .bm-selectors label{flex:1;min-width:145px}
+#grammar .bm-selectors select,#bmAnimRule,#bmAnswer{display:block;width:100%;font-size:16px}
+#grammar .bm-choices button{display:block;width:100%;margin:6px 0}
+#grammar .bm-actions button,#grammar .bm-choices button,#grammar .grammarNav button,#bmControls button,#bmSelf button{min-height:44px}
+#grammar .grammarNav button[aria-pressed="true"]{background:#242064;box-shadow:inset 0 -3px #c7c2ff}
+#grammar .bm-model{margin:8px 0}
+#grammar .bm-token + .bm-token{margin-top:3px}
+#bmFrame{min-height:130px}
+@media(max-width:460px){#grammar>.grammar>.grammarNav:first-child button{flex:1 1 44%}}
+
+</style>
 </head>
 <body><div class="wrap">
 <h1 id="activeTabTitle">Flashcards</h1>
@@ -863,9 +890,29 @@ body.navMenuOpen{overflow:hidden}
 <div id="priorities"></div>
 </div>
 </section>
-<section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de utiliser les Flashcards pour mémoriser le vocabulaire.</p></div></details>
-<div class="card grammar"><div class="grammarNav"><button onclick="grammarView('fiches')">📖 Fiches</button><button onclick="grammarView('atelier')">🧩 Atelier</button><button onclick="grammarView('maitrise')">📊 Maîtrise</button></div><div id="grammarGameProgress"></div><div id="grammarAtelier" hidden><div class="grammarNav"><select id="grammarGameMode"><option value="mix">Toutes les notions</option><option value="current">Unité actuelle</option><option value="due">À revoir</option></select><select id="grammarGameStage"><option value="all">Tous les exercices</option><option value="contrast">Comprendre</option><option value="repair">Distinguer</option><option value="produce">Produire</option></select></div><div id="grammarPlayZone"><div id="grammarGameMeta" class="small"></div><div id="grammarGameHint"></div><h3 id="grammarGamePrompt">Prêt à t’entraîner ?</h3><div id="grammarGameChoices"></div><div id="grammarGameAnswer" class="hidden"></div><div id="grammarGameExplain"></div><div id="grammarGameStatus" class="small"></div><button id="grammarRevealBtn" onclick="revealGrammarAnswer()" disabled>Voir le modèle</button><div id="grammarManualEval" class="hidden"><button id="grammarKnewBtn" onclick="manualGrammarResult(true)">Je savais</button><button id="grammarReviewBtn" onclick="manualGrammarResult(false)">À revoir</button></div><button id="grammarNextBtn" onclick="newGrammarGame()">Commencer / Suivant</button></div></div><div id="grammarMastery" hidden></div></div><div class="card grammar" id="grammarFiches">
-<h3>🧠 Grammaire progressive</h3>
+<section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">La Bibliothèque est librement consultable. Dans Animations, avance ou recule à ton rythme. L’Atelier s’appuie sur le vocabulaire atteint dans la progression Duolingo enregistrée dans Bahasa. Ma maîtrise montre les résultats et les points à revoir.</p></div></details>
+<div class="card grammar"><div class="grammarNav"><button onclick="grammarView('fiches')">Bibliothèque</button><button type="button" onclick="grammarView('animation')">Animations</button><button onclick="grammarView('atelier')">Atelier</button><button onclick="grammarView('maitrise')">Ma maîtrise</button></div><div id="grammarGameProgress"></div><div id="grammarAtelier" hidden><div id="bmAtelier" class="bm-body">
+<div class="bm-selectors"><label>Chapitre<select id="bmRule" onchange="manualResetExercise()"><option value="">Tous les chapitres du manuel</option></select></label>
+<label>Niveau<select id="bmLevel" onchange="manualResetExercise()"><option value="">Progression conseillée</option><option value="0">Compréhension</option><option value="1">Application</option><option value="2">Raisonnement</option><option value="3">Autonomie</option></select></label></div>
+<div id="bmQuestion"></div></div>
+<details class="bm-fold" id="bmLegacyAtelier"><summary>Atelier des autres règles</summary><div class="grammarNav"><select id="grammarGameMode"><option value="mix">Toutes les notions</option><option value="current">Unité actuelle</option><option value="due">À revoir</option></select><select id="grammarGameStage"><option value="all">Tous les exercices</option><option value="contrast">Comprendre</option><option value="repair">Distinguer</option><option value="produce">Produire</option></select></div><div id="grammarPlayZone"><div id="grammarGameMeta" class="small"></div><div id="grammarGameHint"></div><h3 id="grammarGamePrompt">Prêt à t’entraîner ?</h3><div id="grammarGameChoices"></div><div id="grammarGameAnswer" class="hidden"></div><div id="grammarGameExplain"></div><div id="grammarGameStatus" class="small"></div><button id="grammarRevealBtn" onclick="revealGrammarAnswer()" disabled>Voir le modèle</button><div id="grammarManualEval" class="hidden"><button id="grammarKnewBtn" onclick="manualGrammarResult(true)">Je savais</button><button id="grammarReviewBtn" onclick="manualGrammarResult(false)">À revoir</button></div><button id="grammarNextBtn" onclick="newGrammarGame()">Commencer / Suivant</button></div></details></div>
+<div id="grammarAnimations" class="bm-body" hidden>
+<label for="bmAnimRule">Mécanisme à observer</label><select id="bmAnimRule" onchange="manualSetAnimation(0)"></select>
+<p id="bmLegend"></p><div id="bmFrame" aria-live="polite"></div>
+<div class="bm-actions"><button type="button" id="bmBack" onclick="manualSetAnimation(manualAnimation-1)">Précédent</button>
+<span id="bmStep"></span><button type="button" id="bmForward" onclick="manualSetAnimation(manualAnimation+1)">Suivant</button></div></div>
+<div id="grammarMastery" hidden><p>La maîtrise demande des réussites aux quatre niveaux, dont deux en autonomie, au moins sept exercices validés et des validations sur deux jours.</p><div id="bmMastery"></div>
+<details class="bm-fold" id="bmLegacyMastery"><summary>Suivi des autres règles</summary><div id="bmOldMastery"></div></details></div></div><div class="card grammar" id="grammarFiches">
+<h3>Bibliothèque grammaticale</h3>
+<p id="bmLibraryLegend"></p>
+<details class="bm-fold"><summary>Sources et approche pédagogique</summary><div class="bm-body">
+<p>Les chapitres s’appuient sur la grammaire de référence indonésienne et sur les situations de communication de Sahabatku Indonesia. Les parcours, animations, exemples et exercices sont des créations de Bahasa.</p>
+<p>Le <a href="https://inetapps.nus.edu.sg/sacs/LifeLongLearning/CourseDetails/LAB1201" target="_blank" rel="noopener">programme LAB1201 de la NUS</a> privilégie les tâches communicatives et cite le manuel <i>Tata Bahasa Indonesia Praktis Komunikatif untuk Pemula</i>. Sa notice publique documente le programme. Les chapitres de ce manuel n’ont pas été consultés.</p>
+<p><a href="https://nuspress.nus.edu.sg/collections/language-textbooks/products/indonesian-grammar-in-context-1" target="_blank" rel="noopener">NUS Press · Indonesian Grammar in Context, vol. 1</a> présente une grammaire en situation et une progression qui part de l’observation de la langue en usage.</p>
+<p><a href="https://jfmo.org.ph/for_nihongo_learners/grammar-worksheets/" target="_blank" rel="noopener">Japan Foundation · Irodori</a> relie les exercices à des objectifs concrets. Le <a href="https://oia.um.ac.id/bipa/" target="_blank" rel="noopener">programme BIPA de l’Universitas Negeri Malang</a> vise une compétence dans les registres formel et conversationnel.</p>
+<p><a href="https://marugoto.jpf.go.jp/en/teacher/qateaching/" target="_blank" rel="noopener">Marugoto · How to teach</a> articule observation et entraînement explicite. Le <a href="https://www.iksi.or.kr/lms/crse/crseApply.do?crseNo=119371" target="_blank" rel="noopener">King Sejong Institute · Beginner 1</a> décrit ses séquences de découverte animée et de pratique autonome.</p>
+<p>Les descriptifs publics de l’<a href="https://programsandcourses.anu.edu.au/2026/course/INDN1002/First%20Semester/2059" target="_blank" rel="noopener">ANU · Indonesian 1</a> et de l’<a href="https://lbifib.ui.ac.id/en/bipa-program" target="_blank" rel="noopener">Universitas Indonesia · BIPA</a> situent la place de la conversation, du registre et des situations concrètes.</p>
+</div></details>
 <div class="grammarSearchBox">
 
 <input id="grammarSearch" oninput="renderGrammar()" placeholder="Ex. di, ke, meN-, possession, pourquoi…" type="search"/>
@@ -1121,7 +1168,10 @@ function mergeSyncStates(local,remote,base){
   else if(key===COURSE_COMPLETE_KEY||key===PROGRESS_SEED_KEY){merged[key]=lv==='1'||rv==='1'?'1':lv??rv}
   else if(key==='bahasa_grammar_v1'){
    let l=safeParse(lv,{}),r=safeParse(rv,{}),b=safeParse(bv,{}),out={...r,...l};
-   for(const k of Object.keys(r)){if(JSON.stringify(l[k])===JSON.stringify(b[k]))out[k]=r[k]}
+   for(const k of Object.keys(r)){
+    if(JSON.stringify(l[k])===JSON.stringify(b[k]))out[k]=r[k];
+    else if(k.startsWith('manuel/')&&l[k]&&r[k]&&JSON.stringify(r[k])!==JSON.stringify(b[k])&&r[k].lastReviewed>l[k].lastReviewed)out[k]=r[k];
+   }
    merged[key]=JSON.stringify(out)
   }else if(lv===undefined)merged[key]=rv;
   else if(rv===undefined)merged[key]=lv;
@@ -3096,6 +3146,2751 @@ const GRAMMAR_QUESTIONS=[
 
 GRAMMAR_QUESTIONS.push(...[{"s": 2, "u": 7, "key": "2-7-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Vêtement long.", "explain": "L’adjectif suit le nom.", "words": "Baju panjang. Baju pendek. panjang baju", "choices": ["Baju panjang.", "panjang baju"], "answer": "Baju panjang."}, {"s": 2, "u": 7, "key": "2-7-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Vêtement court.", "explain": "L’adjectif suit le nom.", "words": "Baju panjang. Baju pendek. panjang baju", "choices": ["Baju panjang.", "Baju pendek."], "answer": "Baju pendek."}, {"s": 2, "u": 7, "key": "2-7-atelier", "stage": "produce", "prompt": "Dis en indonésien : Vêtement long.", "explain": "L’adjectif suit le nom.", "words": "Baju panjang. Baju pendek. panjang baju", "model": "Baju panjang."}, {"s": 2, "u": 8, "key": "2-8-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Deux livres.", "explain": "Le nombre précède le nom, sans redoublement obligatoire.", "words": "Dua buku. Tiga buku. dua buku-buku", "choices": ["Dua buku.", "dua buku-buku"], "answer": "Dua buku."}, {"s": 2, "u": 8, "key": "2-8-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Trois livres.", "explain": "Le nombre précède le nom, sans redoublement obligatoire.", "words": "Dua buku. Tiga buku. dua buku-buku", "choices": ["Dua buku.", "Tiga buku."], "answer": "Tiga buku."}, {"s": 2, "u": 8, "key": "2-8-atelier", "stage": "produce", "prompt": "Dis en indonésien : Deux livres.", "explain": "Le nombre précède le nom, sans redoublement obligatoire.", "words": "Dua buku. Tiga buku. dua buku-buku", "model": "Dua buku."}, {"s": 2, "u": 9, "key": "2-9-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je prends un livre.", "explain": "ambil donne mengambil ; le sujet ne change pas la forme.", "words": "Saya mengambil buku. Dia mengambil buku. Saya meambil buku.", "choices": ["Saya mengambil buku.", "Saya meambil buku."], "answer": "Saya mengambil buku."}, {"s": 2, "u": 9, "key": "2-9-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il prend un livre.", "explain": "ambil donne mengambil ; le sujet ne change pas la forme.", "words": "Saya mengambil buku. Dia mengambil buku. Saya meambil buku.", "choices": ["Saya mengambil buku.", "Dia mengambil buku."], "answer": "Dia mengambil buku."}, {"s": 2, "u": 9, "key": "2-9-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je prends un livre.", "explain": "ambil donne mengambil ; le sujet ne change pas la forme.", "words": "Saya mengambil buku. Dia mengambil buku. Saya meambil buku.", "model": "Saya mengambil buku."}, {"s": 2, "u": 10, "key": "2-10-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ce livre est lourd.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Buku ini berat. Buku ini ringan. Buku ini adalah berat.", "choices": ["Buku ini berat.", "Buku ini adalah berat."], "answer": "Buku ini berat."}, {"s": 2, "u": 10, "key": "2-10-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Ce livre est léger.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Buku ini berat. Buku ini ringan. Buku ini adalah berat.", "choices": ["Buku ini berat.", "Buku ini ringan."], "answer": "Buku ini ringan."}, {"s": 2, "u": 10, "key": "2-10-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ce livre est lourd.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Buku ini berat. Buku ini ringan. Buku ini adalah berat.", "model": "Buku ini berat."}, {"s": 2, "u": 11, "key": "2-11-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici mon père.", "explain": "Le possesseur suit le nom.", "words": "Ini ayah saya. Ini ibu saya. Ini saya ayah.", "choices": ["Ini ayah saya.", "Ini saya ayah."], "answer": "Ini ayah saya."}, {"s": 2, "u": 11, "key": "2-11-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici ma mère.", "explain": "Le possesseur suit le nom.", "words": "Ini ayah saya. Ini ibu saya. Ini saya ayah.", "choices": ["Ini ayah saya.", "Ini ibu saya."], "answer": "Ini ibu saya."}, {"s": 2, "u": 11, "key": "2-11-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici mon père.", "explain": "Le possesseur suit le nom.", "words": "Ini ayah saya. Ini ibu saya. Ini saya ayah.", "model": "Ini ayah saya."}, {"s": 2, "u": 12, "key": "2-12-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je cuisine des légumes.", "explain": "Le verbe actif précède son objet.", "words": "Saya memasak sayur. Dia memasak nasi. Saya sayur memasak.", "choices": ["Saya memasak sayur.", "Saya sayur memasak."], "answer": "Saya memasak sayur."}, {"s": 2, "u": 12, "key": "2-12-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il cuisine du riz.", "explain": "Le verbe actif précède son objet.", "words": "Saya memasak sayur. Dia memasak nasi. Saya sayur memasak.", "choices": ["Saya memasak sayur.", "Dia memasak nasi."], "answer": "Dia memasak nasi."}, {"s": 2, "u": 12, "key": "2-12-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je cuisine des légumes.", "explain": "Le verbe actif précède son objet.", "words": "Saya memasak sayur. Dia memasak nasi. Saya sayur memasak.", "model": "Saya memasak sayur."}, {"s": 2, "u": 13, "key": "2-13-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je sais qu’il vient.", "explain": "bahwa introduit le contenu d’une affirmation.", "words": "Saya tahu bahwa dia datang. Saya tahu bahwa dia pergi. Saya tahu karena dia datang.", "choices": ["Saya tahu bahwa dia datang.", "Saya tahu karena dia datang."], "answer": "Saya tahu bahwa dia datang."}, {"s": 2, "u": 13, "key": "2-13-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je sais qu’il part.", "explain": "bahwa introduit le contenu d’une affirmation.", "words": "Saya tahu bahwa dia datang. Saya tahu bahwa dia pergi. Saya tahu karena dia datang.", "choices": ["Saya tahu bahwa dia datang.", "Saya tahu bahwa dia pergi."], "answer": "Saya tahu bahwa dia pergi."}, {"s": 2, "u": 13, "key": "2-13-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je sais qu’il vient.", "explain": "bahwa introduit le contenu d’une affirmation.", "words": "Saya tahu bahwa dia datang. Saya tahu bahwa dia pergi. Saya tahu karena dia datang.", "model": "Saya tahu bahwa dia datang."}, {"s": 2, "u": 14, "key": "2-14-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Il est médecin.", "explain": "Un nom de profession peut servir de prédicat sans être.", "words": "Dia seorang dokter. Dia seorang guru. Dia tidak dokter.", "choices": ["Dia seorang dokter.", "Dia tidak dokter."], "answer": "Dia seorang dokter."}, {"s": 2, "u": 14, "key": "2-14-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il est enseignant.", "explain": "Un nom de profession peut servir de prédicat sans être.", "words": "Dia seorang dokter. Dia seorang guru. Dia tidak dokter.", "choices": ["Dia seorang dokter.", "Dia seorang guru."], "answer": "Dia seorang guru."}, {"s": 2, "u": 14, "key": "2-14-atelier", "stage": "produce", "prompt": "Dis en indonésien : Il est médecin.", "explain": "Un nom de profession peut servir de prédicat sans être.", "words": "Dia seorang dokter. Dia seorang guru. Dia tidak dokter.", "model": "Dia seorang dokter."}, {"s": 2, "u": 15, "key": "2-15-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je viens lundi.", "explain": "Le repère temporel peut précéder ou suivre la proposition.", "words": "Saya datang hari Senin. Hari Senin saya datang. Saya hari datang Senin.", "choices": ["Saya datang hari Senin.", "Saya hari datang Senin."], "answer": "Saya datang hari Senin."}, {"s": 2, "u": 15, "key": "2-15-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Lundi, je viens.", "explain": "Le repère temporel peut précéder ou suivre la proposition.", "words": "Saya datang hari Senin. Hari Senin saya datang. Saya hari datang Senin.", "choices": ["Saya datang hari Senin.", "Hari Senin saya datang."], "answer": "Hari Senin saya datang."}, {"s": 2, "u": 15, "key": "2-15-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je viens lundi.", "explain": "Le repère temporel peut précéder ou suivre la proposition.", "words": "Saya datang hari Senin. Hari Senin saya datang. Saya hari datang Senin.", "model": "Saya datang hari Senin."}, {"s": 2, "u": 16, "key": "2-16-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’ai déjà mangé.", "explain": "sudah et akan précèdent le verbe et indiquent aspect ou futur.", "words": "Saya sudah makan. Saya akan makan. Saya makan sudah.", "choices": ["Saya sudah makan.", "Saya makan sudah."], "answer": "Saya sudah makan."}, {"s": 2, "u": 16, "key": "2-16-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je vais manger.", "explain": "sudah et akan précèdent le verbe et indiquent aspect ou futur.", "words": "Saya sudah makan. Saya akan makan. Saya makan sudah.", "choices": ["Saya sudah makan.", "Saya akan makan."], "answer": "Saya akan makan."}, {"s": 2, "u": 16, "key": "2-16-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’ai déjà mangé.", "explain": "sudah et akan précèdent le verbe et indiquent aspect ou futur.", "words": "Saya sudah makan. Saya akan makan. Saya makan sudah.", "model": "Saya sudah makan."}, {"s": 2, "u": 17, "key": "2-17-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ce livre est fait par lui.", "explain": "di- marque le passif ; l’agent peut être omis.", "words": "Buku itu dibuat oleh dia. Buku itu dibuat. Buku itu membuat oleh dia.", "choices": ["Buku itu dibuat oleh dia.", "Buku itu membuat oleh dia."], "answer": "Buku itu dibuat oleh dia."}, {"s": 2, "u": 17, "key": "2-17-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Ce livre est fait.", "explain": "di- marque le passif ; l’agent peut être omis.", "words": "Buku itu dibuat oleh dia. Buku itu dibuat. Buku itu membuat oleh dia.", "choices": ["Buku itu dibuat oleh dia.", "Buku itu dibuat."], "answer": "Buku itu dibuat."}, {"s": 2, "u": 17, "key": "2-17-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ce livre est fait par lui.", "explain": "di- marque le passif ; l’agent peut être omis.", "words": "Buku itu dibuat oleh dia. Buku itu dibuat. Buku itu membuat oleh dia.", "model": "Buku itu dibuat oleh dia."}, {"s": 2, "u": 18, "key": "2-18-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’ai mal à la tête.", "explain": "Nom du corps + possesseur + sakit.", "words": "Kepala saya sakit. Kepala dia sakit. Saya kepala sakit.", "choices": ["Kepala saya sakit.", "Saya kepala sakit."], "answer": "Kepala saya sakit."}, {"s": 2, "u": 18, "key": "2-18-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il a mal à la tête.", "explain": "Nom du corps + possesseur + sakit.", "words": "Kepala saya sakit. Kepala dia sakit. Saya kepala sakit.", "choices": ["Kepala saya sakit.", "Kepala dia sakit."], "answer": "Kepala dia sakit."}, {"s": 2, "u": 18, "key": "2-18-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’ai mal à la tête.", "explain": "Nom du corps + possesseur + sakit.", "words": "Kepala saya sakit. Kepala dia sakit. Saya kepala sakit.", "model": "Kepala saya sakit."}, {"s": 2, "u": 19, "key": "2-19-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici mes notes.", "explain": "catatan est un nom dérivé de catat.", "words": "Ini catatan saya. Ini catatan dia. Ini mencatat saya.", "choices": ["Ini catatan saya.", "Ini mencatat saya."], "answer": "Ini catatan saya."}, {"s": 2, "u": 19, "key": "2-19-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici ses notes.", "explain": "catatan est un nom dérivé de catat.", "words": "Ini catatan saya. Ini catatan dia. Ini mencatat saya.", "choices": ["Ini catatan saya.", "Ini catatan dia."], "answer": "Ini catatan dia."}, {"s": 2, "u": 19, "key": "2-19-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici mes notes.", "explain": "catatan est un nom dérivé de catat.", "words": "Ini catatan saya. Ini catatan dia. Ini mencatat saya.", "model": "Ini catatan saya."}, {"s": 2, "u": 20, "key": "2-20-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Tourne à droite.", "explain": "La direction suit le verbe de mouvement.", "words": "Belok kanan. Belok kiri. Kanan belok kiri.", "choices": ["Belok kanan.", "Kanan belok kiri."], "answer": "Belok kanan."}, {"s": 2, "u": 20, "key": "2-20-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Tourne à gauche.", "explain": "La direction suit le verbe de mouvement.", "words": "Belok kanan. Belok kiri. Kanan belok kiri.", "choices": ["Belok kanan.", "Belok kiri."], "answer": "Belok kiri."}, {"s": 2, "u": 20, "key": "2-20-atelier", "stage": "produce", "prompt": "Dis en indonésien : Tourne à droite.", "explain": "La direction suit le verbe de mouvement.", "words": "Belok kanan. Belok kiri. Kanan belok kiri.", "model": "Belok kanan."}, {"s": 2, "u": 21, "key": "2-21-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Veuillez attendre.", "explain": "mohon adoucit une demande.", "words": "Mohon tunggu. Mohon masuk. Tunggu jangan mohon.", "choices": ["Mohon tunggu.", "Tunggu jangan mohon."], "answer": "Mohon tunggu."}, {"s": 2, "u": 21, "key": "2-21-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Veuillez entrer.", "explain": "mohon adoucit une demande.", "words": "Mohon tunggu. Mohon masuk. Tunggu jangan mohon.", "choices": ["Mohon tunggu.", "Mohon masuk."], "answer": "Mohon masuk."}, {"s": 2, "u": 21, "key": "2-21-atelier", "stage": "produce", "prompt": "Dis en indonésien : Veuillez attendre.", "explain": "mohon adoucit une demande.", "words": "Mohon tunggu. Mohon masuk. Tunggu jangan mohon.", "model": "Mohon tunggu."}, {"s": 2, "u": 22, "key": "2-22-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Le livre est sur la table.", "explain": "di introduit le lieu.", "words": "Buku di meja. Buku di kursi. Buku ke meja.", "choices": ["Buku di meja.", "Buku ke meja."], "answer": "Buku di meja."}, {"s": 2, "u": 22, "key": "2-22-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Le livre est sur la chaise.", "explain": "di introduit le lieu.", "words": "Buku di meja. Buku di kursi. Buku ke meja.", "choices": ["Buku di meja.", "Buku di kursi."], "answer": "Buku di kursi."}, {"s": 2, "u": 22, "key": "2-22-atelier", "stage": "produce", "prompt": "Dis en indonésien : Le livre est sur la table.", "explain": "di introduit le lieu.", "words": "Buku di meja. Buku di kursi. Buku ke meja.", "model": "Buku di meja."}, {"s": 2, "u": 23, "key": "2-23-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Deux canards.", "explain": "Le nombre suffit à exprimer la quantité.", "words": "Dua bebek. Tiga bebek. dua bebek-bebek", "choices": ["Dua bebek.", "dua bebek-bebek"], "answer": "Dua bebek."}, {"s": 2, "u": 23, "key": "2-23-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Trois canards.", "explain": "Le nombre suffit à exprimer la quantité.", "words": "Dua bebek. Tiga bebek. dua bebek-bebek", "choices": ["Dua bebek.", "Tiga bebek."], "answer": "Tiga bebek."}, {"s": 2, "u": 23, "key": "2-23-atelier", "stage": "produce", "prompt": "Dis en indonésien : Deux canards.", "explain": "Le nombre suffit à exprimer la quantité.", "words": "Dua bebek. Tiga bebek. dua bebek-bebek", "model": "Dua bebek."}, {"s": 2, "u": 24, "key": "2-24-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je viens en janvier.", "explain": "Le nom du mois suit bulan.", "words": "Saya datang pada bulan Januari. Saya datang pada bulan Maret. Saya datang bulan pada Januari.", "choices": ["Saya datang pada bulan Januari.", "Saya datang bulan pada Januari."], "answer": "Saya datang pada bulan Januari."}, {"s": 2, "u": 24, "key": "2-24-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je viens en mars.", "explain": "Le nom du mois suit bulan.", "words": "Saya datang pada bulan Januari. Saya datang pada bulan Maret. Saya datang bulan pada Januari.", "choices": ["Saya datang pada bulan Januari.", "Saya datang pada bulan Maret."], "answer": "Saya datang pada bulan Maret."}, {"s": 2, "u": 24, "key": "2-24-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je viens en janvier.", "explain": "Le nom du mois suit bulan.", "words": "Saya datang pada bulan Januari. Saya datang pada bulan Maret. Saya datang bulan pada Januari.", "model": "Saya datang pada bulan Januari."}, {"s": 2, "u": 25, "key": "2-25-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je dois partir.", "explain": "Modalité et aspect précèdent le verbe.", "words": "Saya harus pergi. Saya sedang makan. Saya pergi harus.", "choices": ["Saya harus pergi.", "Saya pergi harus."], "answer": "Saya harus pergi."}, {"s": 2, "u": 25, "key": "2-25-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je suis en train de manger.", "explain": "Modalité et aspect précèdent le verbe.", "words": "Saya harus pergi. Saya sedang makan. Saya pergi harus.", "choices": ["Saya harus pergi.", "Saya sedang makan."], "answer": "Saya sedang makan."}, {"s": 2, "u": 25, "key": "2-25-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je dois partir.", "explain": "Modalité et aspect précèdent le verbe.", "words": "Saya harus pergi. Saya sedang makan. Saya pergi harus.", "model": "Saya harus pergi."}, {"s": 2, "u": 26, "key": "2-26-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici un port.", "explain": "Les formes pe-/per-…-an peuvent désigner un lieu ou un processus.", "words": "Ini pelabuhan. Ini pegunungan. Ini berpelabuhan.", "choices": ["Ini pelabuhan.", "Ini berpelabuhan."], "answer": "Ini pelabuhan."}, {"s": 2, "u": 26, "key": "2-26-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici une région montagneuse.", "explain": "Les formes pe-/per-…-an peuvent désigner un lieu ou un processus.", "words": "Ini pelabuhan. Ini pegunungan. Ini berpelabuhan.", "choices": ["Ini pelabuhan.", "Ini pegunungan."], "answer": "Ini pegunungan."}, {"s": 2, "u": 26, "key": "2-26-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici un port.", "explain": "Les formes pe-/per-…-an peuvent désigner un lieu ou un processus.", "words": "Ini pelabuhan. Ini pegunungan. Ini berpelabuhan.", "model": "Ini pelabuhan."}, {"s": 2, "u": 27, "key": "2-27-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’ai peur.", "explain": "merasa peut être suivi d’un adjectif d’état.", "words": "Saya merasa takut. Saya merasa senang. Saya takut merasa.", "choices": ["Saya merasa takut.", "Saya takut merasa."], "answer": "Saya merasa takut."}, {"s": 2, "u": 27, "key": "2-27-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je me sens heureux.", "explain": "merasa peut être suivi d’un adjectif d’état.", "words": "Saya merasa takut. Saya merasa senang. Saya takut merasa.", "choices": ["Saya merasa takut.", "Saya merasa senang."], "answer": "Saya merasa senang."}, {"s": 2, "u": 27, "key": "2-27-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’ai peur.", "explain": "merasa peut être suivi d’un adjectif d’état.", "words": "Saya merasa takut. Saya merasa senang. Saya takut merasa.", "model": "Saya merasa takut."}, {"s": 2, "u": 28, "key": "2-28-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je parle du livre.", "explain": "tentang introduit le sujet abordé.", "words": "Saya berbicara tentang buku. Saya berbicara tentang makanan. Saya berbicara kepada buku.", "choices": ["Saya berbicara tentang buku.", "Saya berbicara kepada buku."], "answer": "Saya berbicara tentang buku."}, {"s": 2, "u": 28, "key": "2-28-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je parle de nourriture.", "explain": "tentang introduit le sujet abordé.", "words": "Saya berbicara tentang buku. Saya berbicara tentang makanan. Saya berbicara kepada buku.", "choices": ["Saya berbicara tentang buku.", "Saya berbicara tentang makanan."], "answer": "Saya berbicara tentang makanan."}, {"s": 2, "u": 28, "key": "2-28-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je parle du livre.", "explain": "tentang introduit le sujet abordé.", "words": "Saya berbicara tentang buku. Saya berbicara tentang makanan. Saya berbicara kepada buku.", "model": "Saya berbicara tentang buku."}, {"s": 2, "u": 29, "key": "2-29-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : La porte est ouverte.", "explain": "ter- peut exprimer un état résultant.", "words": "Pintu terbuka. Pintu tertutup. Pintu membuka.", "choices": ["Pintu terbuka.", "Pintu membuka."], "answer": "Pintu terbuka."}, {"s": 2, "u": 29, "key": "2-29-atelier", "stage": "repair", "prompt": "Retrouve la formulation : La porte est fermée.", "explain": "ter- peut exprimer un état résultant.", "words": "Pintu terbuka. Pintu tertutup. Pintu membuka.", "choices": ["Pintu terbuka.", "Pintu tertutup."], "answer": "Pintu tertutup."}, {"s": 2, "u": 29, "key": "2-29-atelier", "stage": "produce", "prompt": "Dis en indonésien : La porte est ouverte.", "explain": "ter- peut exprimer un état résultant.", "words": "Pintu terbuka. Pintu tertutup. Pintu membuka.", "model": "Pintu terbuka."}, {"s": 2, "u": 30, "key": "2-30-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Fais ce devoir.", "explain": "Une forme impérative peut garder le suffixe -kan.", "words": "Kerjakan tugas ini. Kerjakan tugas itu. Mengerjakan tugas ini oleh kamu.", "choices": ["Kerjakan tugas ini.", "Mengerjakan tugas ini oleh kamu."], "answer": "Kerjakan tugas ini."}, {"s": 2, "u": 30, "key": "2-30-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Fais ce devoir-là.", "explain": "Une forme impérative peut garder le suffixe -kan.", "words": "Kerjakan tugas ini. Kerjakan tugas itu. Mengerjakan tugas ini oleh kamu.", "choices": ["Kerjakan tugas ini.", "Kerjakan tugas itu."], "answer": "Kerjakan tugas itu."}, {"s": 2, "u": 30, "key": "2-30-atelier", "stage": "produce", "prompt": "Dis en indonésien : Fais ce devoir.", "explain": "Une forme impérative peut garder le suffixe -kan.", "words": "Kerjakan tugas ini. Kerjakan tugas itu. Mengerjakan tugas ini oleh kamu.", "model": "Kerjakan tugas ini."}, {"s": 3, "u": 1, "key": "3-1-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je joue de la musique.", "explain": "-kan peut former un verbe transitif ; le sens dépend de la racine.", "words": "Saya memainkan musik. Dia memainkan musik. Saya bermain musikkan.", "choices": ["Saya memainkan musik.", "Saya bermain musikkan."], "answer": "Saya memainkan musik."}, {"s": 3, "u": 1, "key": "3-1-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il joue de la musique.", "explain": "-kan peut former un verbe transitif ; le sens dépend de la racine.", "words": "Saya memainkan musik. Dia memainkan musik. Saya bermain musikkan.", "choices": ["Saya memainkan musik.", "Dia memainkan musik."], "answer": "Dia memainkan musik."}, {"s": 3, "u": 1, "key": "3-1-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je joue de la musique.", "explain": "-kan peut former un verbe transitif ; le sens dépend de la racine.", "words": "Saya memainkan musik. Dia memainkan musik. Saya bermain musikkan.", "model": "Saya memainkan musik."}, {"s": 3, "u": 2, "key": "3-2-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici le plus grand livre.", "explain": "ter- peut former un superlatif adjectival.", "words": "Ini buku terbesar. Ini buku terkecil. Ini buku lebih terbesar.", "choices": ["Ini buku terbesar.", "Ini buku lebih terbesar."], "answer": "Ini buku terbesar."}, {"s": 3, "u": 2, "key": "3-2-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici le plus petit livre.", "explain": "ter- peut former un superlatif adjectival.", "words": "Ini buku terbesar. Ini buku terkecil. Ini buku lebih terbesar.", "choices": ["Ini buku terbesar.", "Ini buku terkecil."], "answer": "Ini buku terkecil."}, {"s": 3, "u": 2, "key": "3-2-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici le plus grand livre.", "explain": "ter- peut former un superlatif adjectival.", "words": "Ini buku terbesar. Ini buku terkecil. Ini buku lebih terbesar.", "model": "Ini buku terbesar."}, {"s": 3, "u": 3, "key": "3-3-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je le lui rappelle.", "explain": "mengingatkan signifie rappeler à quelqu’un.", "words": "Saya mengingatkan dia. Dia mengingatkan saya. Saya mengingat dia-kan.", "choices": ["Saya mengingatkan dia.", "Saya mengingat dia-kan."], "answer": "Saya mengingatkan dia."}, {"s": 3, "u": 3, "key": "3-3-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il me le rappelle.", "explain": "mengingatkan signifie rappeler à quelqu’un.", "words": "Saya mengingatkan dia. Dia mengingatkan saya. Saya mengingat dia-kan.", "choices": ["Saya mengingatkan dia.", "Dia mengingatkan saya."], "answer": "Dia mengingatkan saya."}, {"s": 3, "u": 3, "key": "3-3-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je le lui rappelle.", "explain": "mengingatkan signifie rappeler à quelqu’un.", "words": "Saya mengingatkan dia. Dia mengingatkan saya. Saya mengingat dia-kan.", "model": "Saya mengingatkan dia."}, {"s": 3, "u": 4, "key": "3-4-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je prends le bus.", "explain": "naik suivi du moyen de transport exprime le déplacement.", "words": "Saya naik bus. Dia naik taksi. Saya bus naik.", "choices": ["Saya naik bus.", "Saya bus naik."], "answer": "Saya naik bus."}, {"s": 3, "u": 4, "key": "3-4-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il prend un taxi.", "explain": "naik suivi du moyen de transport exprime le déplacement.", "words": "Saya naik bus. Dia naik taksi. Saya bus naik.", "choices": ["Saya naik bus.", "Dia naik taksi."], "answer": "Dia naik taksi."}, {"s": 3, "u": 4, "key": "3-4-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je prends le bus.", "explain": "naik suivi du moyen de transport exprime le déplacement.", "words": "Saya naik bus. Dia naik taksi. Saya bus naik.", "model": "Saya naik bus."}, {"s": 3, "u": 5, "key": "3-5-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Deux kilogrammes.", "explain": "Le nombre précède l’unité.", "words": "Dua kilogram. Tiga kilogram. kilogram dua", "choices": ["Dua kilogram.", "kilogram dua"], "answer": "Dua kilogram."}, {"s": 3, "u": 5, "key": "3-5-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Trois kilogrammes.", "explain": "Le nombre précède l’unité.", "words": "Dua kilogram. Tiga kilogram. kilogram dua", "choices": ["Dua kilogram.", "Tiga kilogram."], "answer": "Tiga kilogram."}, {"s": 3, "u": 5, "key": "3-5-atelier", "stage": "produce", "prompt": "Dis en indonésien : Deux kilogrammes.", "explain": "Le nombre précède l’unité.", "words": "Dua kilogram. Tiga kilogram. kilogram dua", "model": "Dua kilogram."}, {"s": 3, "u": 6, "key": "3-6-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ce livre m’a été donné.", "explain": "di-…-kan marque ici le passif d’un transfert.", "words": "Buku itu diberikan kepada saya. Buku itu diberikan kepada dia. Buku itu memberikan kepada saya.", "choices": ["Buku itu diberikan kepada saya.", "Buku itu memberikan kepada saya."], "answer": "Buku itu diberikan kepada saya."}, {"s": 3, "u": 6, "key": "3-6-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Ce livre lui a été donné.", "explain": "di-…-kan marque ici le passif d’un transfert.", "words": "Buku itu diberikan kepada saya. Buku itu diberikan kepada dia. Buku itu memberikan kepada saya.", "choices": ["Buku itu diberikan kepada saya.", "Buku itu diberikan kepada dia."], "answer": "Buku itu diberikan kepada dia."}, {"s": 3, "u": 6, "key": "3-6-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ce livre m’a été donné.", "explain": "di-…-kan marque ici le passif d’un transfert.", "words": "Buku itu diberikan kepada saya. Buku itu diberikan kepada dia. Buku itu memberikan kepada saya.", "model": "Buku itu diberikan kepada saya."}, {"s": 3, "u": 7, "key": "3-7-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je suis surpris.", "explain": "terkejut exprime un état ou une réaction.", "words": "Saya terkejut. Dia terkejut. Saya mengejutkan. ", "choices": ["Saya terkejut.", "Saya mengejutkan. "], "answer": "Saya terkejut."}, {"s": 3, "u": 7, "key": "3-7-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il est surpris.", "explain": "terkejut exprime un état ou une réaction.", "words": "Saya terkejut. Dia terkejut. Saya mengejutkan. ", "choices": ["Saya terkejut.", "Dia terkejut."], "answer": "Dia terkejut."}, {"s": 3, "u": 7, "key": "3-7-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je suis surpris.", "explain": "terkejut exprime un état ou une réaction.", "words": "Saya terkejut. Dia terkejut. Saya mengejutkan. ", "model": "Saya terkejut."}, {"s": 3, "u": 8, "key": "3-8-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je tousse.", "explain": "Le symptôme peut être exprimé sans auxiliaire.", "words": "Saya batuk. Dia batuk. Saya adalah batuk.", "choices": ["Saya batuk.", "Saya adalah batuk."], "answer": "Saya batuk."}, {"s": 3, "u": 8, "key": "3-8-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il tousse.", "explain": "Le symptôme peut être exprimé sans auxiliaire.", "words": "Saya batuk. Dia batuk. Saya adalah batuk.", "choices": ["Saya batuk.", "Dia batuk."], "answer": "Dia batuk."}, {"s": 3, "u": 8, "key": "3-8-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je tousse.", "explain": "Le symptôme peut être exprimé sans auxiliaire.", "words": "Saya batuk. Dia batuk. Saya adalah batuk.", "model": "Saya batuk."}, {"s": 3, "u": 9, "key": "3-9-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ce feu est chaud.", "explain": "Le prédicat adjectival ne nécessite pas de copule.", "words": "Api itu panas. Udara itu dingin. Api itu adalah panas.", "choices": ["Api itu panas.", "Api itu adalah panas."], "answer": "Api itu panas."}, {"s": 3, "u": 9, "key": "3-9-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Cet air est froid.", "explain": "Le prédicat adjectival ne nécessite pas de copule.", "words": "Api itu panas. Udara itu dingin. Api itu adalah panas.", "choices": ["Api itu panas.", "Udara itu dingin."], "answer": "Udara itu dingin."}, {"s": 3, "u": 9, "key": "3-9-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ce feu est chaud.", "explain": "Le prédicat adjectival ne nécessite pas de copule.", "words": "Api itu panas. Udara itu dingin. Api itu adalah panas.", "model": "Api itu panas."}, {"s": 3, "u": 10, "key": "3-10-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je lis des informations.", "explain": "Le nom d’information peut être objet direct.", "words": "Saya membaca informasi. Dia membaca informasi. Saya informasi membaca.", "choices": ["Saya membaca informasi.", "Saya informasi membaca."], "answer": "Saya membaca informasi."}, {"s": 3, "u": 10, "key": "3-10-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il lit des informations.", "explain": "Le nom d’information peut être objet direct.", "words": "Saya membaca informasi. Dia membaca informasi. Saya informasi membaca.", "choices": ["Saya membaca informasi.", "Dia membaca informasi."], "answer": "Dia membaca informasi."}, {"s": 3, "u": 10, "key": "3-10-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je lis des informations.", "explain": "Le nom d’information peut être objet direct.", "words": "Saya membaca informasi. Dia membaca informasi. Saya informasi membaca.", "model": "Saya membaca informasi."}, {"s": 3, "u": 11, "key": "3-11-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’entre dans la maison.", "explain": "memasuki prend directement le lieu comme objet.", "words": "Saya memasuki rumah. Dia memasuki rumah. Saya memasuki ke rumah.", "choices": ["Saya memasuki rumah.", "Saya memasuki ke rumah."], "answer": "Saya memasuki rumah."}, {"s": 3, "u": 11, "key": "3-11-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il entre dans la maison.", "explain": "memasuki prend directement le lieu comme objet.", "words": "Saya memasuki rumah. Dia memasuki rumah. Saya memasuki ke rumah.", "choices": ["Saya memasuki rumah.", "Dia memasuki rumah."], "answer": "Dia memasuki rumah."}, {"s": 3, "u": 11, "key": "3-11-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’entre dans la maison.", "explain": "memasuki prend directement le lieu comme objet.", "words": "Saya memasuki rumah. Dia memasuki rumah. Saya memasuki ke rumah.", "model": "Saya memasuki rumah."}, {"s": 3, "u": 12, "key": "3-12-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je mange avant de partir.", "explain": "sebelum et setelah introduisent un repère temporel.", "words": "Saya makan sebelum pergi. Saya makan setelah pergi. Saya makan pergi sebelum.", "choices": ["Saya makan sebelum pergi.", "Saya makan pergi sebelum."], "answer": "Saya makan sebelum pergi."}, {"s": 3, "u": 12, "key": "3-12-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je mange après être parti.", "explain": "sebelum et setelah introduisent un repère temporel.", "words": "Saya makan sebelum pergi. Saya makan setelah pergi. Saya makan pergi sebelum.", "choices": ["Saya makan sebelum pergi.", "Saya makan setelah pergi."], "answer": "Saya makan setelah pergi."}, {"s": 3, "u": 12, "key": "3-12-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je mange avant de partir.", "explain": "sebelum et setelah introduisent un repère temporel.", "words": "Saya makan sebelum pergi. Saya makan setelah pergi. Saya makan pergi sebelum.", "model": "Saya makan sebelum pergi."}, {"s": 3, "u": 13, "key": "3-13-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ceci est fait d’or.", "explain": "terbuat dari introduit la matière.", "words": "Ini terbuat dari emas. Itu terbuat dari emas. Ini terbuat ke emas.", "choices": ["Ini terbuat dari emas.", "Ini terbuat ke emas."], "answer": "Ini terbuat dari emas."}, {"s": 3, "u": 13, "key": "3-13-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Cela est fait d’or.", "explain": "terbuat dari introduit la matière.", "words": "Ini terbuat dari emas. Itu terbuat dari emas. Ini terbuat ke emas.", "choices": ["Ini terbuat dari emas.", "Itu terbuat dari emas."], "answer": "Itu terbuat dari emas."}, {"s": 3, "u": 13, "key": "3-13-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ceci est fait d’or.", "explain": "terbuat dari introduit la matière.", "words": "Ini terbuat dari emas. Itu terbuat dari emas. Ini terbuat ke emas.", "model": "Ini terbuat dari emas."}, {"s": 3, "u": 14, "key": "3-14-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici ma boîte.", "explain": "Le possesseur suit l’objet.", "words": "Ini kotak saya. Ini kotak dia. Ini saya kotak.", "choices": ["Ini kotak saya.", "Ini saya kotak."], "answer": "Ini kotak saya."}, {"s": 3, "u": 14, "key": "3-14-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici sa boîte.", "explain": "Le possesseur suit l’objet.", "words": "Ini kotak saya. Ini kotak dia. Ini saya kotak.", "choices": ["Ini kotak saya.", "Ini kotak dia."], "answer": "Ini kotak dia."}, {"s": 3, "u": 14, "key": "3-14-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici ma boîte.", "explain": "Le possesseur suit l’objet.", "words": "Ini kotak saya. Ini kotak dia. Ini saya kotak.", "model": "Ini kotak saya."}, {"s": 3, "u": 15, "key": "3-15-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici la fonction de cet outil.", "explain": "Le complément nominal suit le nom principal.", "words": "Ini fungsi alat itu. Ini fungsi mesin itu. Ini alat itu fungsi.", "choices": ["Ini fungsi alat itu.", "Ini alat itu fungsi."], "answer": "Ini fungsi alat itu."}, {"s": 3, "u": 15, "key": "3-15-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici la fonction de cette machine.", "explain": "Le complément nominal suit le nom principal.", "words": "Ini fungsi alat itu. Ini fungsi mesin itu. Ini alat itu fungsi.", "choices": ["Ini fungsi alat itu.", "Ini fungsi mesin itu."], "answer": "Ini fungsi mesin itu."}, {"s": 3, "u": 15, "key": "3-15-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici la fonction de cet outil.", "explain": "Le complément nominal suit le nom principal.", "words": "Ini fungsi alat itu. Ini fungsi mesin itu. Ini alat itu fungsi.", "model": "Ini fungsi alat itu."}, {"s": 3, "u": 16, "key": "3-16-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Il est contacté.", "explain": "di-…-i peut former le passif d’un verbe en meN-…-i.", "words": "Dia dihubungi. Saya dihubungi. Dia menghubungi. ", "choices": ["Dia dihubungi.", "Dia menghubungi. "], "answer": "Dia dihubungi."}, {"s": 3, "u": 16, "key": "3-16-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je suis contacté.", "explain": "di-…-i peut former le passif d’un verbe en meN-…-i.", "words": "Dia dihubungi. Saya dihubungi. Dia menghubungi. ", "choices": ["Dia dihubungi.", "Saya dihubungi."], "answer": "Saya dihubungi."}, {"s": 3, "u": 16, "key": "3-16-atelier", "stage": "produce", "prompt": "Dis en indonésien : Il est contacté.", "explain": "di-…-i peut former le passif d’un verbe en meN-…-i.", "words": "Dia dihubungi. Saya dihubungi. Dia menghubungi. ", "model": "Dia dihubungi."}, {"s": 3, "u": 17, "key": "3-17-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’aime la musique.", "explain": "suka introduit directement l’objet apprécié.", "words": "Saya suka musik. Dia suka tari. Saya musik suka.", "choices": ["Saya suka musik.", "Saya musik suka."], "answer": "Saya suka musik."}, {"s": 3, "u": 17, "key": "3-17-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il aime la danse.", "explain": "suka introduit directement l’objet apprécié.", "words": "Saya suka musik. Dia suka tari. Saya musik suka.", "choices": ["Saya suka musik.", "Dia suka tari."], "answer": "Dia suka tari."}, {"s": 3, "u": 17, "key": "3-17-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’aime la musique.", "explain": "suka introduit directement l’objet apprécié.", "words": "Saya suka musik. Dia suka tari. Saya musik suka.", "model": "Saya suka musik."}, {"s": 3, "u": 18, "key": "3-18-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Il prie.", "explain": "berdoa est un verbe d’activité.", "words": "Dia berdoa. Saya berdoa. Dia mendoa.", "choices": ["Dia berdoa.", "Dia mendoa."], "answer": "Dia berdoa."}, {"s": 3, "u": 18, "key": "3-18-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je prie.", "explain": "berdoa est un verbe d’activité.", "words": "Dia berdoa. Saya berdoa. Dia mendoa.", "choices": ["Dia berdoa.", "Saya berdoa."], "answer": "Saya berdoa."}, {"s": 3, "u": 18, "key": "3-18-atelier", "stage": "produce", "prompt": "Dis en indonésien : Il prie.", "explain": "berdoa est un verbe d’activité.", "words": "Dia berdoa. Saya berdoa. Dia mendoa.", "model": "Dia berdoa."}, {"s": 3, "u": 19, "key": "3-19-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Cela renforce la maison.", "explain": "memper- peut exprimer une modification de propriété.", "words": "Ini memperkuat rumah. Ini memperlemah rumah. Ini berkuat rumah.", "choices": ["Ini memperkuat rumah.", "Ini berkuat rumah."], "answer": "Ini memperkuat rumah."}, {"s": 3, "u": 19, "key": "3-19-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Cela affaiblit la maison.", "explain": "memper- peut exprimer une modification de propriété.", "words": "Ini memperkuat rumah. Ini memperlemah rumah. Ini berkuat rumah.", "choices": ["Ini memperkuat rumah.", "Ini memperlemah rumah."], "answer": "Ini memperlemah rumah."}, {"s": 3, "u": 19, "key": "3-19-atelier", "stage": "produce", "prompt": "Dis en indonésien : Cela renforce la maison.", "explain": "memper- peut exprimer une modification de propriété.", "words": "Ini memperkuat rumah. Ini memperlemah rumah. Ini berkuat rumah.", "model": "Ini memperkuat rumah."}, {"s": 3, "u": 20, "key": "3-20-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : J’achète des actions.", "explain": "Le nom financier peut être objet direct.", "words": "Saya membeli saham. Dia membeli saham. Saya saham membeli.", "choices": ["Saya membeli saham.", "Saya saham membeli."], "answer": "Saya membeli saham."}, {"s": 3, "u": 20, "key": "3-20-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il achète des actions.", "explain": "Le nom financier peut être objet direct.", "words": "Saya membeli saham. Dia membeli saham. Saya saham membeli.", "choices": ["Saya membeli saham.", "Dia membeli saham."], "answer": "Dia membeli saham."}, {"s": 3, "u": 20, "key": "3-20-atelier", "stage": "produce", "prompt": "Dis en indonésien : J’achète des actions.", "explain": "Le nom financier peut être objet direct.", "words": "Saya membeli saham. Dia membeli saham. Saya saham membeli.", "model": "Saya membeli saham."}, {"s": 3, "u": 21, "key": "3-21-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Un chat.", "explain": "seekor est un classificateur pour les animaux.", "words": "Seekor kucing. Seekor anjing. segelas kucing", "choices": ["Seekor kucing.", "segelas kucing"], "answer": "Seekor kucing."}, {"s": 3, "u": 21, "key": "3-21-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Un chien.", "explain": "seekor est un classificateur pour les animaux.", "words": "Seekor kucing. Seekor anjing. segelas kucing", "choices": ["Seekor kucing.", "Seekor anjing."], "answer": "Seekor anjing."}, {"s": 3, "u": 21, "key": "3-21-atelier", "stage": "produce", "prompt": "Dis en indonésien : Un chat.", "explain": "seekor est un classificateur pour les animaux.", "words": "Seekor kucing. Seekor anjing. segelas kucing", "model": "Seekor kucing."}, {"s": 3, "u": 22, "key": "3-22-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Cette maison est renforcée.", "explain": "diper- correspond souvent au passif de memper-.", "words": "Rumah itu diperkuat. Rumah itu diperlemah. Rumah itu memperkuat.", "choices": ["Rumah itu diperkuat.", "Rumah itu memperkuat."], "answer": "Rumah itu diperkuat."}, {"s": 3, "u": 22, "key": "3-22-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Cette maison est affaiblie.", "explain": "diper- correspond souvent au passif de memper-.", "words": "Rumah itu diperkuat. Rumah itu diperlemah. Rumah itu memperkuat.", "choices": ["Rumah itu diperkuat.", "Rumah itu diperlemah."], "answer": "Rumah itu diperlemah."}, {"s": 3, "u": 22, "key": "3-22-atelier", "stage": "produce", "prompt": "Dis en indonésien : Cette maison est renforcée.", "explain": "diper- correspond souvent au passif de memper-.", "words": "Rumah itu diperkuat. Rumah itu diperlemah. Rumah itu memperkuat.", "model": "Rumah itu diperkuat."}, {"s": 3, "u": 23, "key": "3-23-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Cette équipe gagne.", "explain": "menang et kalah peuvent fonctionner sans objet.", "words": "Tim itu menang. Tim itu kalah. Tim itu adalah menang.", "choices": ["Tim itu menang.", "Tim itu adalah menang."], "answer": "Tim itu menang."}, {"s": 3, "u": 23, "key": "3-23-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Cette équipe perd.", "explain": "menang et kalah peuvent fonctionner sans objet.", "words": "Tim itu menang. Tim itu kalah. Tim itu adalah menang.", "choices": ["Tim itu menang.", "Tim itu kalah."], "answer": "Tim itu kalah."}, {"s": 3, "u": 23, "key": "3-23-atelier", "stage": "produce", "prompt": "Dis en indonésien : Cette équipe gagne.", "explain": "menang et kalah peuvent fonctionner sans objet.", "words": "Tim itu menang. Tim itu kalah. Tim itu adalah menang.", "model": "Tim itu menang."}, {"s": 3, "u": 24, "key": "3-24-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Voici mon droit.", "explain": "Le possesseur suit le nom abstrait.", "words": "Ini hak saya. Ini hak dia. Ini saya hak.", "choices": ["Ini hak saya.", "Ini saya hak."], "answer": "Ini hak saya."}, {"s": 3, "u": 24, "key": "3-24-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Voici son droit.", "explain": "Le possesseur suit le nom abstrait.", "words": "Ini hak saya. Ini hak dia. Ini saya hak.", "choices": ["Ini hak saya.", "Ini hak dia."], "answer": "Ini hak dia."}, {"s": 3, "u": 24, "key": "3-24-atelier", "stage": "produce", "prompt": "Dis en indonésien : Voici mon droit.", "explain": "Le possesseur suit le nom abstrait.", "words": "Ini hak saya. Ini hak dia. Ini saya hak.", "model": "Ini hak saya."}, {"s": 3, "u": 25, "key": "3-25-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je suis au centre-ville.", "explain": "di marque la localisation.", "words": "Saya di pusat kota. Dia di pusat kota. Saya ke pusat kota.", "choices": ["Saya di pusat kota.", "Saya ke pusat kota."], "answer": "Saya di pusat kota."}, {"s": 3, "u": 25, "key": "3-25-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il est au centre-ville.", "explain": "di marque la localisation.", "words": "Saya di pusat kota. Dia di pusat kota. Saya ke pusat kota.", "choices": ["Saya di pusat kota.", "Dia di pusat kota."], "answer": "Dia di pusat kota."}, {"s": 3, "u": 25, "key": "3-25-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je suis au centre-ville.", "explain": "di marque la localisation.", "words": "Saya di pusat kota. Dia di pusat kota. Saya ke pusat kota.", "model": "Saya di pusat kota."}, {"s": 3, "u": 26, "key": "3-26-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : La santé est importante.", "explain": "ke-…-an peut former un nom abstrait.", "words": "Kesehatan itu penting. Kehidupan itu penting. Sehat itu kesehatan penting.", "choices": ["Kesehatan itu penting.", "Sehat itu kesehatan penting."], "answer": "Kesehatan itu penting."}, {"s": 3, "u": 26, "key": "3-26-atelier", "stage": "repair", "prompt": "Retrouve la formulation : La vie est importante.", "explain": "ke-…-an peut former un nom abstrait.", "words": "Kesehatan itu penting. Kehidupan itu penting. Sehat itu kesehatan penting.", "choices": ["Kesehatan itu penting.", "Kehidupan itu penting."], "answer": "Kehidupan itu penting."}, {"s": 3, "u": 26, "key": "3-26-atelier", "stage": "produce", "prompt": "Dis en indonésien : La santé est importante.", "explain": "ke-…-an peut former un nom abstrait.", "words": "Kesehatan itu penting. Kehidupan itu penting. Sehat itu kesehatan penting.", "model": "Kesehatan itu penting."}, {"s": 3, "u": 27, "key": "3-27-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je me promène.", "explain": "La réduplication peut exprimer une activité détendue.", "words": "Saya berjalan-jalan. Dia berjalan-jalan. Saya berjalan berjalan-jalan.", "choices": ["Saya berjalan-jalan.", "Saya berjalan berjalan-jalan."], "answer": "Saya berjalan-jalan."}, {"s": 3, "u": 27, "key": "3-27-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il se promène.", "explain": "La réduplication peut exprimer une activité détendue.", "words": "Saya berjalan-jalan. Dia berjalan-jalan. Saya berjalan berjalan-jalan.", "choices": ["Saya berjalan-jalan.", "Dia berjalan-jalan."], "answer": "Dia berjalan-jalan."}, {"s": 3, "u": 27, "key": "3-27-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je me promène.", "explain": "La réduplication peut exprimer une activité détendue.", "words": "Saya berjalan-jalan. Dia berjalan-jalan. Saya berjalan berjalan-jalan.", "model": "Saya berjalan-jalan."}, {"s": 3, "u": 28, "key": "3-28-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Ce groupe est grand.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Kelompok itu besar. Kelompok itu kecil. Kelompok itu adalah besar.", "choices": ["Kelompok itu besar.", "Kelompok itu adalah besar."], "answer": "Kelompok itu besar."}, {"s": 3, "u": 28, "key": "3-28-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Ce groupe est petit.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Kelompok itu besar. Kelompok itu kecil. Kelompok itu adalah besar.", "choices": ["Kelompok itu besar.", "Kelompok itu kecil."], "answer": "Kelompok itu kecil."}, {"s": 3, "u": 28, "key": "3-28-atelier", "stage": "produce", "prompt": "Dis en indonésien : Ce groupe est grand.", "explain": "Un adjectif peut être prédicat sans copule.", "words": "Kelompok itu besar. Kelompok itu kecil. Kelompok itu adalah besar.", "model": "Kelompok itu besar."}, {"s": 3, "u": 29, "key": "3-29-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Il est lecteur.", "explain": "pem- peut former un nom de personne à partir d’une action.", "words": "Dia pembaca. Saya pembaca. Dia membaca. ", "choices": ["Dia pembaca.", "Dia membaca. "], "answer": "Dia pembaca."}, {"s": 3, "u": 29, "key": "3-29-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Je suis lecteur.", "explain": "pem- peut former un nom de personne à partir d’une action.", "words": "Dia pembaca. Saya pembaca. Dia membaca. ", "choices": ["Dia pembaca.", "Saya pembaca."], "answer": "Saya pembaca."}, {"s": 3, "u": 29, "key": "3-29-atelier", "stage": "produce", "prompt": "Dis en indonésien : Il est lecteur.", "explain": "pem- peut former un nom de personne à partir d’une action.", "words": "Dia pembaca. Saya pembaca. Dia membaca. ", "model": "Dia pembaca."}, {"s": 3, "u": 30, "key": "3-30-atelier", "stage": "contrast", "prompt": "Choisis la phrase qui correspond au sens : Je viens d’Allemagne.", "explain": "dari indique l’origine.", "words": "Saya dari Jerman. Dia dari Mesir. Saya ke Jerman.", "choices": ["Saya dari Jerman.", "Saya ke Jerman."], "answer": "Saya dari Jerman."}, {"s": 3, "u": 30, "key": "3-30-atelier", "stage": "repair", "prompt": "Retrouve la formulation : Il vient d’Égypte.", "explain": "dari indique l’origine.", "words": "Saya dari Jerman. Dia dari Mesir. Saya ke Jerman.", "choices": ["Saya dari Jerman.", "Dia dari Mesir."], "answer": "Dia dari Mesir."}, {"s": 3, "u": 30, "key": "3-30-atelier", "stage": "produce", "prompt": "Dis en indonésien : Je viens d’Allemagne.", "explain": "dari indique l’origine.", "words": "Saya dari Jerman. Dia dari Mesir. Saya ke Jerman.", "model": "Saya dari Jerman."}]);
 const GRAMMAR=[{"s":1,"u":1,"t":"Utiliser des phrases de base","x":"Ordre simple de la phrase. Le verbe ne se conjugue pas selon la personne."},{"s":1,"u":2,"t":"Se présenter","x":"Questions simples pour se présenter : siapa, mana, berapa ; bukan pour nier une identité."},{"s":1,"u":3,"t":"Utiliser des phrases courantes","x":"Pronoms aku/saya, kita/kami et négation avec tidak."},{"s":1,"u":4,"t":"Saluer les gens","x":"Salutations selon le moment et la situation ; registre poli courant."},{"s":1,"u":5,"t":"Commander à manger et à boire","x":"Commander, demander et payer avec des phrases courtes ; nom + adjectif simple."},{"s":1,"u":6,"t":"Décrire des lieux","x":"di = position ; ke = direction. Ex. di pasar / ke pasar."},{"s":1,"u":7,"t":"Exprimer des actions","x":"Verbes fréquents sans conjugaison personnelle ; ordre sujet-verbe-complément."},{"s":1,"u":8,"t":"Exprimer la possession","x":"Possession : nom + possesseur, milik, et introduction progressive de -ku/-mu/-nya."},{"s":1,"u":9,"t":"Parler des vêtements","x":"Nom + adjectif ; verbes acheter, apporter et porter dans des phrases concrètes."},{"s":2,"u":1,"t":"Utiliser les conjonctions","x":"Relier les idées avec tapi, yang, atau, ketika, karena, jadi, namun."},{"s":2,"u":2,"t":"Former le pluriel","x":"Le pluriel dépend souvent du contexte ; la réduplication n’est pas automatique."},{"s":2,"u":3,"t":"Utiliser les verbes en ber-","x":"ber- exprime souvent une activité, un état ou une action sans objet direct."},{"s":2,"u":4,"t":"Poser des questions","x":"Questions avec apa, kapan, bagaimana, kenapa/mengapa ; -kah est plus soutenu."},{"s":2,"u":5,"t":"Nommer les couleurs","x":"L’adjectif suit généralement le nom : kemeja merah."},{"s":2,"u":6,"t":"Former des verbes en me-","x":"meN- : verbes actifs standard ; comparer ponctuellement aux formes orales courantes."},{"s":2,"u":7,"t":"Utiliser les adjectifs","x":"Adjectif après le nom ; très/sangat et comparaisons simples quand utile."},{"s":2,"u":8,"t":"Compter des choses","x":"Nombres, dizaines, centaines et ordinaux ; ordre naturel des quantités."},{"s":2,"u":9,"t":"Former des verbes en me-","x":"Deuxième série de transformations meN- : meng-, meny-, menge- selon la racine."},{"s":2,"u":10,"t":"Utiliser les adjectifs","x":"Adjectifs et intensité : très/sangat, assez/cukup, plus/lebih."},{"s":2,"u":11,"t":"Parler des membres de la famille","x":"Relations familiales, possession et copule adalah quand elle est réellement utile."},{"s":2,"u":12,"t":"Parler de la cuisine","x":"Instructions de cuisine : verbes d’action, pour/untuk et compléments d’objet."},{"s":2,"u":13,"t":"Former des phrases complexes","x":"Phrases complexes avec bahwa, sehingga, jika, agar, tanpa, daripada."},{"s":2,"u":14,"t":"Parler des professions","x":"Noms de professions et formation fréquente des noms de personnes en pe-/pen-/pem-."},{"s":2,"u":15,"t":"Parler des jours et des heures","x":"Repères temporels, ordre des compléments de temps et emploi de lalu."},{"s":2,"u":16,"t":"Former des adverbes","x":"Adverbes de temps, fréquence, degré et aspect : sudah, belum, masih, akan, pernah."},{"s":2,"u":17,"t":"Utiliser les verbes en di-","x":"Passif en di- : l’objet devient le centre de la phrase ; oleh est souvent facultatif."},{"s":2,"u":18,"t":"Parler du corps","x":"Parties du corps ; possession naturelle avec -nya et structures simples avec sakit."},{"s":2,"u":19,"t":"Former des noms en -an","x":"Suffixe -an : formation fréquente de noms de résultat, objet ou concept."},{"s":2,"u":20,"t":"Donner des directions","x":"Directions et localisation : di/ke/dari + posisi, atas, bawah, dalam, luar."},{"s":2,"u":21,"t":"Utiliser les impératifs","x":"Impératif : racine verbale, tolong/mohon pour adoucir, jangan pour interdire."},{"s":2,"u":22,"t":"Décrire la maison","x":"Localisation dans la maison : di, dalam, atas, bawah, samping et possession."},{"s":2,"u":23,"t":"Nommer les animaux","x":"Animaux : noms, adjectifs et quantités simples ; pluriel par contexte."},{"s":2,"u":24,"t":"Exprimer les dates et les heures","x":"Dates et heures : tanggal, pukul, setengah, awal/akhir et repères temporels."},{"s":2,"u":25,"t":"Former des adverbes","x":"Modalité et aspect : harus, boleh, perlu, sedang, dapat ; place des adverbes."},{"s":2,"u":26,"t":"Créer des noms en pe-an","x":"Circonfixe pe-…-an : formation de noms de processus, lieu ou concept."},{"s":2,"u":27,"t":"Exprimer les émotions","x":"Exprimer les états et émotions ; merasa + adjectif/nom et causes avec karena."},{"s":2,"u":28,"t":"Utiliser les particules","x":"Particules et prépositions : kepada, tentang, terhadap, pun, secara, antara."},{"s":2,"u":29,"t":"Créer des verbes en ter-","x":"ter- : état résultant, événement involontaire, superlatif ou possibilité selon le mot."},{"s":2,"u":30,"t":"Parler de l'éducation","x":"Langage de l’école : impératif, passif et noms dérivés déjà rencontrés."},{"s":3,"u":1,"t":"Utiliser les verbes en me-kan","x":"meN-…-kan : action causative, bénéfactive ou centrée sur un résultat/objet."},{"s":3,"u":2,"t":"Faire des comparaisons","x":"Superlatif avec ter-, paling ; comparaison avec lebih et semakin."},{"s":3,"u":3,"t":"Former des verbes en me-kan","x":"Deuxième série meN-…-kan : causatif, transfert et action faite pour quelqu’un."},{"s":3,"u":4,"t":"Parler des voyages","x":"Voyage : verbes de déplacement, naik, sampai, ke/dari et séquences temporelles."},{"s":3,"u":5,"t":"Décrire des mesures","x":"Mesures et quantités : angka + unité, per, hasil, ukuran et comparaisons."},{"s":3,"u":6,"t":"Former des verbes en di-kan","x":"Passif di-…-kan : correspondant fréquent des verbes actifs meN-…-kan."},{"s":3,"u":7,"t":"Exprimer les sentiments","x":"Sentiments : meN-, ter-, di- et adjectifs dans des situations conversationnelles."},{"s":3,"u":8,"t":"Parler de la santé","x":"Santé : sakit, symptômes, passif pour les soins et semoga pour exprimer un souhait."},{"s":3,"u":9,"t":"Parler de la nature","x":"Nature : descriptions, localisation et relations cause-conséquence."},{"s":3,"u":10,"t":"Communiquer avec les autres","x":"Communication : berkata/bertanya/menjawab, citation simple et noms d’information."},{"s":3,"u":11,"t":"Former des verbes en me-i","x":"meN-…-i : action dirigée vers un lieu, une personne ou répétée sur une cible."},{"s":3,"u":12,"t":"Utiliser les prépositions","x":"Prépositions et liens temporels : sebagai, pada, selama, sebelum, setelah, sejak."},{"s":3,"u":13,"t":"Décrire les matériaux","x":"Matières : terbuat dari pour « fait de », descriptions nominales et adjectivales."},{"s":3,"u":14,"t":"Nommer les objets courants","x":"Objets : possession, localisation, fonction et verbes usuels autour des objets."},{"s":3,"u":15,"t":"Parler de science","x":"Science : phrases explicatives, cause-conséquence et passif fréquent."},{"s":3,"u":16,"t":"Former des verbes en di-i","x":"Passif di-…-i : correspondant fréquent des verbes actifs meN-…-i."},{"s":3,"u":17,"t":"Parler d'art et de musique","x":"Art : descriptions, passif pour les œuvres et expressions d’opinion."},{"s":3,"u":18,"t":"Parler de spiritualité","x":"Spiritualité : ber-, meN-, noms abstraits et registre culturel."},{"s":3,"u":19,"t":"Utiliser les verbes en memper-","x":"memper- : rendre plus / renforcer / modifier une propriété."},{"s":3,"u":20,"t":"Parler des affaires","x":"Affaires : nombres, pourcentages, comparaisons, passif et noms dérivés."},{"s":3,"u":21,"t":"Compter avec les classificateurs","x":"Classificateurs : se- + classificateur, beberapa, setiap, semua, masing-masing."},{"s":3,"u":22,"t":"Former des verbes en diper-","x":"diper- : forme passive correspondant souvent à memper-."},{"s":3,"u":23,"t":"Parler du sport","x":"Sport : verbes d’action, gagner/perdre et phrases de résultat."},{"s":3,"u":24,"t":"Parler de politique","x":"Politique : passif, noms abstraits en ke-an/pe-an et relations cause-conséquence."},{"s":3,"u":25,"t":"Indiquer sa localisation","x":"Localisation avancée : tempat, daerah, wilayah, alamat et prépositions spatiales."},{"s":3,"u":26,"t":"Créer des noms en ke-an","x":"ke-…-an : noms abstraits d’état, qualité ou concept."},{"s":3,"u":27,"t":"Former des verbes répétés","x":"Réduplication verbale : activité répétée, détendue, prudente ou progressive selon le verbe."},{"s":3,"u":28,"t":"Décrire sa communauté","x":"Personnes et communauté : para, noms de personnes et relations sociales."},{"s":3,"u":29,"t":"Utiliser les noms en pe-","x":"Préfixe pe- et variantes : nom de personne liée à une action ou une fonction."},{"s":3,"u":30,"t":"Nommer les pays","x":"Pays et nationalités : di/dari/ke avec les lieux, origine et comparaisons."}]
+const manualData = {
+ "1-1": {
+  "intro": [
+   "Dire qui fait quoi et distinguer une action d’une description.",
+   "Au petit déjeuner, quelqu’un demande ce que chacun prend. Écoute la place du sujet et ce qui reste identique quand on change de personne.",
+   "Le prédicat indique ce qu’on dit du sujet. Dans la phrase verbale neutre, le sujet précède généralement le verbe. Un verbe transitif peut être suivi d’un objet direct. Makan et minum se rencontrent aussi seuls quand l’objet est évident ou sans importance.",
+   "En indonésien, le verbe ne change pas avec la personne. Les préfixes de certains verbes servent notamment à former des mots ou à marquer la voix, jamais à distinguer « je » de « tu ». Le moment de l’action dépend du contexte ou d’un repère temporel.",
+   "Un adjectif peut être prédicat sans équivalent de « être ». Compare Kucing itu hitam (« ce chat est noir ») et kucing hitam (« chat noir »). Une phrase comme Kucing hitam peut aussi se lire comme une description dans un contexte où kucing est déjà identifié.",
+   "En conversation, le sujet ou l’objet peut être omis si l’interlocuteur sait déjà de qui ou de quoi il s’agit. Commence par une phrase complète pour rendre le sens clair."
+  ],
+  "table": [
+   [
+    "Action avec objet",
+    "sujet + verbe + objet",
+    "Saya makan apel."
+   ],
+   [
+    "Action sans objet exprimé",
+    "sujet + verbe",
+    "Dia minum."
+   ],
+   [
+    "Description",
+    "sujet + adjectif",
+    "Kucing itu hitam."
+   ]
+  ],
+  "examples": [
+   [
+    "Saya makan apel.",
+    "Je mange une pomme.",
+    "Apel est l’objet de makan."
+   ],
+   [
+    "Kamu makan apel.",
+    "Tu manges une pomme.",
+    "Seul le sujet change."
+   ],
+   [
+    "Dia makan jeruk.",
+    "Il ou elle mange une orange.",
+    "Dia ne marque pas le genre."
+   ],
+   [
+    "Saya minum air.",
+    "Je bois de l’eau.",
+    "Air suit le verbe et signifie « eau »."
+   ],
+   [
+    "Dia minum.",
+    "Il ou elle boit.",
+    "L’objet peut rester implicite."
+   ],
+   [
+    "Saya suka jeruk.",
+    "J’aime les oranges.",
+    "Jeruk peut désigner le fruit en général."
+   ],
+   [
+    "Kucing itu hitam.",
+    "Ce chat est noir.",
+    "Hitam constitue le prédicat adjectival."
+   ],
+   [
+    "Kucing itu kuat.",
+    "Ce chat est fort.",
+    "Kuat se suffit comme prédicat."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "makan"
+    ],
+    [
+     "c",
+     "apel"
+    ],
+    "Je mange une pomme. Repère les trois groupes."
+   ],
+   [
+    [
+     "s",
+     "Kamu"
+    ],
+    [
+     "v",
+     "makan"
+    ],
+    [
+     "c",
+     "apel"
+    ],
+    "Le sujet change. Makan conserve sa forme."
+   ],
+   [
+    [
+     "s",
+     "Dia"
+    ],
+    [
+     "v",
+     "makan"
+    ],
+    [
+     "c",
+     "jeruk"
+    ],
+    "Le sujet et l’objet changent. Le verbe reste identique."
+   ]
+  ],
+  "refs": "9.1–9.2 ; 9.5.2.1 et 9.5.2.2",
+  "depth": [
+   "Un groupe peut occuper une fonction sans être réduit à un mot. Dans Kucing itu minum susu, le sujet est kucing itu et le prédicat verbal est minum susu. Dans Kucing itu hitam, le sujet reste identique mais le prédicat n’a plus de verbe. Chercher d’abord « de qui parle-t-on ? » puis « qu’en dit-on ? » aide à reconnaître les deux.",
+   "Le français impose souvent un article devant un nom. Apel dans Saya makan apel ne précise à lui seul ni la quantité ni si la pomme était déjà identifiée. Le contexte compte. Si l’objet est déjà montré, apel itu peut le désigner plus précisément.",
+   "Test rapide : remplace uniquement saya par kamu, puis uniquement apel par jeruk. Dans les deux cas, garde makan. Ce sont des changements de sens qui laissent intacte la charpente."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Saya makan apel. / Kamu makan apel. Quel groupe a changé ?",
+    [
+     "Le sujet",
+     "Le verbe",
+     "L’objet"
+    ],
+    "Seule la personne change. Makan et apel restent identiques.",
+    [
+     "saya",
+     "makan",
+     "apel",
+     "kamu"
+    ]
+   ],
+   [
+    "N",
+    "Dans « Dia makan jeruk », que peut-on déduire sur le genre de dia ?",
+    [
+     "Il est indéterminé",
+     "Il est masculin",
+     "Il est féminin"
+    ],
+    "Dia désigne aussi bien « il » que « elle ».",
+    [
+     "dia",
+     "makan",
+     "jeruk"
+    ]
+   ],
+   [
+    "C",
+    "Au petit déjeuner, dis « Tu bois du lait ».",
+    [
+     "Kamu minum susu"
+    ],
+    "Les groupes apparaissent dans l’ordre sujet, verbe, objet.",
+    []
+   ],
+   [
+    "T",
+    "« Saya suka apel. » Dis la même chose à propos de dia.",
+    [
+     "Dia suka apel"
+    ],
+    "Le changement de sujet laisse suka intact.",
+    []
+   ],
+   [
+    "E",
+    "« Saya air minum. » Rétablis l’ordre neutre pour « Je bois de l’eau ».",
+    [
+     "Saya minum air"
+    ],
+    "L’objet air vient après le verbe minum dans cette phrase.",
+    []
+   ],
+   [
+    "J",
+    "Justifie la présence de makan sous la même forme avec saya et kamu.",
+    [
+     "Pas de conjugaison selon la personne."
+    ],
+    "Vérifie que tu as distingué le changement de sujet de la forme du verbe.",
+    [
+     "makan",
+     "saya",
+     "kamu"
+    ]
+   ],
+   [
+    "P",
+    "Au buffet, annonce que tu manges une orange.",
+    [
+     "Saya makan jeruk"
+    ],
+    "Saya identifie qui mange, makan l’action et jeruk son objet.",
+    []
+   ],
+   [
+    "M",
+    "Quelqu’un te propose du lait. Dis que tu veux de l’eau.",
+    [
+     "Saya mau air"
+    ],
+    "Mau suivi d’un nom indique ce que tu veux.",
+    []
+   ],
+   [
+    "R",
+    "Reprends « Dia minum susu » en gardant la boisson implicite.",
+    [
+     "Dia minum"
+    ],
+    "La phrase peut s’arrêter au verbe si la boisson est connue ou secondaire.",
+    [
+     "dia",
+     "minum",
+     "susu"
+    ]
+   ],
+   [
+    "P",
+    "Montre un chat déjà repéré et décris-le comme blanc, avec itu.",
+    [
+     "Kucing itu putih"
+    ],
+    "Kucing itu est le sujet. Putih forme le prédicat sans copule.",
+    []
+   ]
+  ]
+ },
+ "1-2": {
+  "intro": [
+   "Demander le nom, l’origine ou l’âge, et corriger une erreur d’identité.",
+   "Dans un hébergement, on te prend pour une autre personne. Tu rectifies ton identité avant de dire d’où tu viens.",
+   "Dans Siapa nama kamu?, siapa porte sur l’identité et nama kamu signifie « ton nom ». Nama saya Andi associe un groupe nominal sujet et un nom propre prédicat. Le français exige ici « est ». L’indonésien peut juxtaposer les deux groupes.",
+   "Pour l’origine, dari introduit le lieu et reste devant mana dans la question. Berapa demande une quantité. Avec umur, il appelle un âge, souvent exprimé avec tahun. Dans Nama kamu siapa?, le mot interrogatif occupe la position finale et le sens reste le même.",
+   "Bukan nie normalement une identité ou une catégorie nominale. Compare Saya bukan Andi et Saya tidak makan. Bukan peut aussi servir à une rectification contrastive hors d’une négation nominale simple.",
+   "À l’oral, Dari mana? suffit si la personne visée est claire. Selon le contexte, on peut demander d’où vient la personne à l’instant ou son origine habituelle. Kamu convient surtout à un échange familier."
+  ],
+  "table": [
+   [
+    "Identité",
+    "siapa + groupe nominal, ou ordre inverse",
+    "Siapa nama kamu?"
+   ],
+   [
+    "Origine",
+    "dari + lieu interrogé",
+    "Kamu dari mana?"
+   ],
+   [
+    "Âge",
+    "berapa + umur + possesseur",
+    "Berapa umur kamu?"
+   ],
+   [
+    "Rectification",
+    "sujet + bukan + identité",
+    "Saya bukan Andi."
+   ]
+  ],
+  "examples": [
+   [
+    "Siapa nama kamu?",
+    "Comment t’appelles-tu ?",
+    "Siapa vise l’identité."
+   ],
+   [
+    "Nama kamu siapa?",
+    "Comment t’appelles-tu ?",
+    "L’ordre inverse est aussi naturel."
+   ],
+   [
+    "Nama saya Tini.",
+    "Je m’appelle Tini.",
+    "Nama saya forme un seul groupe."
+   ],
+   [
+    "Saya bukan Tini.",
+    "Je ne suis pas Tini.",
+    "Bukan porte sur le nom propre."
+   ],
+   [
+    "Kamu dari mana?",
+    "D’où viens-tu ?",
+    "Mana désigne le lieu demandé."
+   ],
+   [
+    "Saya dari Bali.",
+    "Je viens de Bali.",
+    "Dari reste dans la réponse."
+   ],
+   [
+    "Berapa umur kamu?",
+    "Quel âge as-tu ?",
+    "Berapa vise une quantité."
+   ],
+   [
+    "Umur saya dua puluh tahun.",
+    "J’ai vingt ans.",
+    "Tahun suit le nombre."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Kamu"
+    ],
+    [
+     "m",
+     "dari"
+    ],
+    [
+     "c",
+     "Bali"
+    ],
+    "Pars d’une réponse indiquant un lieu précis."
+   ],
+   [
+    [
+     "s",
+     "Kamu"
+    ],
+    [
+     "m",
+     "dari"
+    ],
+    [
+     "m",
+     "mana?"
+    ],
+    "Remplace le lieu par mana. Dari est conservé."
+   ],
+   [
+    [
+     "m",
+     "Dari mana?"
+    ],
+    "À l’oral, le sujet peut être sous-entendu dans l’échange."
+   ]
+  ],
+  "refs": "7.1.5.1.4 ; 9.5.2.3 ; 9.5.3.3 ; 9.6 ; bipa",
+  "depth": [
+   "Siapa peut également demander qui accomplit une action : Siapa yang membaca? (« Qui lit ? »). Dans Siapa nama kamu?, la cible est ton nom. Dans une question polaire comme Kamu dari Bali?, on vérifie au contraire une hypothèse et une réponse oui/non est possible.",
+   "Dans Kamu dari mana?, dari et mana fonctionnent ensemble. Pour interroger sur l’emplacement actuel, remplace le couple par di mana. Pour la destination, utilise ke mana. La méthode consiste à imaginer la réponse complète et à remplacer seulement la donnée manquante.",
+   "Avec l’âge, traduis l’idée et change de construction. Le français « j’ai vingt ans » emploie avoir. En indonésien, Umur saya dua puluh tahun fait de l’âge le sujet. Saya dua puluh tahun se comprend dans un contexte où l’on vient de demander l’âge."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Siapa nama kamu? / Berapa umur kamu? Quelle information la seconde cherche-t-elle ?",
+    [
+     "Une quantité",
+     "Une identité",
+     "Un lieu"
+    ],
+    "Berapa attend une valeur numérique.",
+    [
+     "siapa",
+     "nama",
+     "kamu",
+     "berapa",
+     "umur"
+    ]
+   ],
+   [
+    "N",
+    "Que signifie « Nama kamu siapa? » par rapport à « Siapa nama kamu? » ?",
+    [
+     "Les deux demandent le nom",
+     "La première demande l’âge",
+     "La première demande l’origine"
+    ],
+    "Siapa peut apparaître au début ou à la fin dans cette question.",
+    [
+     "nama",
+     "kamu",
+     "siapa"
+    ]
+   ],
+   [
+    "C",
+    "Présente-toi sous le nom de Tini en commençant par « mon nom ».",
+    [
+     "Nama saya Tini"
+    ],
+    "Nama saya est le sujet nominal. Tini en fournit la valeur.",
+    []
+   ],
+   [
+    "T",
+    "Transforme « Kamu dari Bali » en question ouverte sur l’origine.",
+    [
+     "Kamu dari mana",
+     "Dari mana"
+    ],
+    "Mana remplace Bali. Dari est conservé.",
+    [
+     "kamu",
+     "dari",
+     "bali"
+    ]
+   ],
+   [
+    "E",
+    "« Berapa nama kamu? » Corrige pour demander le nom.",
+    [
+     "Siapa nama kamu",
+     "Nama kamu siapa"
+    ],
+    "Un nom identifie quelqu’un. La question appelle siapa.",
+    [
+     "berapa",
+     "nama",
+     "kamu"
+    ]
+   ],
+   [
+    "J",
+    "Pourquoi dit-on « Saya bukan Andi » pour rectifier ton nom ?",
+    [
+     "Bukan nie l’identité exprimée par le nom propre."
+    ],
+    "Vérifie que tu as expliqué le rôle nominal de Andi.",
+    [
+     "saya",
+     "bukan",
+     "andi"
+    ]
+   ],
+   [
+    "P",
+    "Dans un formulaire oral, donne ton âge de vingt ans en employant umur et tahun.",
+    [
+     "Umur saya dua puluh tahun",
+     "Umurku dua puluh tahun"
+    ],
+    "Le nombre mesure l’âge et tahun en donne l’unité.",
+    []
+   ],
+   [
+    "M",
+    "À l’hôtel, réponds que tu viens de Jakarta.",
+    [
+     "Saya dari Jakarta",
+     "Dari Jakarta"
+    ],
+    "Dari introduit l’origine. La réponse courte est possible si le sujet est clair.",
+    []
+   ],
+   [
+    "R",
+    "Repose la question « Berapa umur kamu? » en commençant par umur.",
+    [
+     "Umur kamu berapa"
+    ],
+    "Le groupe umur kamu reste intact et berapa peut occuper la fin.",
+    [
+     "berapa",
+     "umur",
+     "kamu"
+    ]
+   ],
+   [
+    "P",
+    "On te prend pour Tini. Rectifie en une phrase avec saya.",
+    [
+     "Saya bukan Tini"
+    ],
+    "Bukan précède l’identité rejetée.",
+    []
+   ]
+  ]
+ },
+ "1-3": {
+  "intro": [
+   "Choisir le pronom d’après les participants et nier une action.",
+   "Tu annonces à quelqu’un que vous lisez le menu. Détermine s’il fait partie des lecteurs avant de choisir le mot pour « nous ».",
+   "Saya est un choix neutre et poli. Aku est courant dans les relations proches. Kami inclut le locuteur et exclut l’interlocuteur. Kita inclut les deux. Kalian désigne plusieurs personnes à qui l’on parle. Mereka désigne les personnes dont on parle.",
+   "Tidak se place normalement devant le verbe ou l’adjectif nié. Le reste de la phrase peut conserver la même structure. Dans Dia tidak membaca koran, le groupe nié est membaca koran.",
+   "Dia et ia peuvent servir de sujets de troisième personne. Préfère dia si tu dois employer le pronom comme objet. Pour une identité ou une catégorie, la négation neutre usuelle est bukan. Le choix entre kamu et Anda dépend aussi de la relation.",
+   "Nggak ou enggak remplacent souvent tidak à l’oral familier, avec variation régionale. Kita peut avoir des emplois élargis dans la conversation. Les exercices retiennent la distinction standard inclusif/exclusif."
+  ],
+  "table": [
+   [
+    "Nous inclusif",
+    "kita : toi et moi, éventuellement d’autres",
+    "Kita membaca menu."
+   ],
+   [
+    "Nous exclusif",
+    "kami : moi et d’autres, sans toi",
+    "Kami membaca menu."
+   ],
+   [
+    "Négation",
+    "sujet + tidak + prédicat verbal ou adjectival",
+    "Dia tidak membaca."
+   ]
+  ],
+  "examples": [
+   [
+    "Saya membaca koran.",
+    "Je lis le journal.",
+    "Saya convient avec un interlocuteur inconnu."
+   ],
+   [
+    "Aku menulis surat.",
+    "J’écris une lettre.",
+    "Aku suppose en général une proximité."
+   ],
+   [
+    "Kita membaca menu.",
+    "Nous lisons le menu, toi compris.",
+    "Le destinataire fait partie du groupe."
+   ],
+   [
+    "Kami membaca menu.",
+    "Nous lisons le menu, hors toi.",
+    "Le destinataire est extérieur au groupe."
+   ],
+   [
+    "Mereka tidak membaca buku.",
+    "Ils ou elles ne lisent pas de livre.",
+    "Tidak précède membaca."
+   ],
+   [
+    "Ia menulis surat.",
+    "Il ou elle écrit une lettre.",
+    "Ia occupe la place de sujet."
+   ],
+   [
+    "Kalian membaca buku.",
+    "Vous lisez un livre.",
+    "Kalian vise plusieurs interlocuteurs."
+   ],
+   [
+    "Gaun ini tidak besar.",
+    "Cette robe n’est pas grande.",
+    "Tidak peut nier l’adjectif besar."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Kita"
+    ],
+    [
+     "v",
+     "membaca"
+    ],
+    [
+     "c",
+     "menu"
+    ],
+    "Le destinataire participe à la lecture."
+   ],
+   [
+    [
+     "s",
+     "Kami"
+    ],
+    [
+     "v",
+     "membaca"
+    ],
+    [
+     "c",
+     "menu"
+    ],
+    "Le destinataire est extérieur au groupe."
+   ],
+   [
+    [
+     "s",
+     "Kami"
+    ],
+    [
+     "m",
+     "tidak"
+    ],
+    [
+     "v",
+     "membaca"
+    ],
+    [
+     "c",
+     "menu"
+    ],
+    "Tidak s’insère avant le verbe."
+   ]
+  ],
+  "refs": "7.2.2.1 ; 9.6",
+  "depth": [
+   "Associe chaque pronom à la place des personnes dans la scène. Si tu parles à Tini pendant que vous lisez tous les deux, kita inclut Tini. Si tu décris à Tini une lecture entre Andi et toi, choisis kami. Le nombre de lecteurs peut rester le même.",
+   "Le choix de pronom et la négation sont deux opérations indépendantes. Dans Kami tidak membaca menu, kami délimite le groupe et tidak porte sur membaca menu. Pour nier seulement le choix du support en opposant le menu au journal, une rectification explicite du type Kami membaca koran, bukan menu est possible.",
+   "Anda s’écrit avec une majuscule. Dans la conversation, des appellatifs comme Pak ou Bu peuvent aussi désigner l’interlocuteur, notamment dans un échange de service. Un pronom français ne se traduit donc pas systématiquement par un pronom indonésien."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Kami membaca. / Kita membaca. Dans quelle version l’interlocuteur lit-il aussi ?",
+    [
+     "Kita membaca",
+     "Kami membaca",
+     "Dans les deux"
+    ],
+    "Kita inclut l’interlocuteur, kami l’exclut.",
+    [
+     "kami",
+     "kita",
+     "membaca"
+    ]
+   ],
+   [
+    "N",
+    "Tu parles à un couple de ce que tous les deux lisent. Quel pronom désigne ce couple ?",
+    [
+     "Kalian",
+     "Mereka",
+     "Kita"
+    ],
+    "Les deux personnes sont tes destinataires, et toi tu ne fais pas partie du groupe décrit.",
+    [
+     "kalian",
+     "mereka",
+     "kita"
+    ]
+   ],
+   [
+    "C",
+    "Annonce à un tiers que toi et tes proches écrivez une lettre.",
+    [
+     "Kami menulis surat"
+    ],
+    "Kami exclut le tiers à qui tu parles.",
+    []
+   ],
+   [
+    "T",
+    "Mets « Mereka membaca koran » à la forme négative.",
+    [
+     "Mereka tidak membaca koran"
+    ],
+    "Tidak se place devant membaca.",
+    [
+     "mereka",
+     "membaca",
+     "koran"
+    ]
+   ],
+   [
+    "E",
+    "« Aku buku tidak membaca. » Corrige pour « Je ne lis pas de livre », à l’ordre neutre.",
+    [
+     "Aku tidak membaca buku"
+    ],
+    "Le prédicat nié est tidak membaca buku.",
+    [
+     "aku",
+     "buku",
+     "tidak",
+     "membaca"
+    ]
+   ],
+   [
+    "J",
+    "Explique le choix entre aku et saya en parlant à une personne inconnue.",
+    [
+     "Saya est un choix neutre et poli. Aku peut suggérer une proximité."
+    ],
+    "Vérifie que tu as tenu compte de la relation entre les personnes.",
+    [
+     "aku",
+     "saya"
+    ]
+   ],
+   [
+    "P",
+    "Dis à la personne qui lit le même menu que toi que vous lisez le menu.",
+    [
+     "Kita membaca menu"
+    ],
+    "Kita inclut les deux lecteurs, dont ton interlocuteur.",
+    []
+   ],
+   [
+    "M",
+    "Dis poliment à un inconnu que tu ne lis pas le journal.",
+    [
+     "Saya tidak membaca koran"
+    ],
+    "Saya convient dans ce contexte. Tidak précède le verbe.",
+    []
+   ],
+   [
+    "R",
+    "Nie la description « Gaun ini besar ».",
+    [
+     "Gaun ini tidak besar"
+    ],
+    "Tidak peut aussi porter sur un adjectif prédicat.",
+    [
+     "gaun",
+     "ini",
+     "besar"
+    ]
+   ],
+   [
+    "P",
+    "Avec ia, indique que quelqu’un écrit une lettre, sans préciser son genre.",
+    [
+     "Ia menulis surat"
+    ],
+    "Ia fonctionne ici comme sujet.",
+    []
+   ]
+  ]
+ },
+ "1-4": {
+  "intro": [
+   "Choisir une formule en fonction du moment, de l’action et du rôle de chacun.",
+   "Tu entres dans un commerce le matin, tu demandes le passage, puis tu remercies. Ces trois gestes appellent trois formules différentes.",
+   "Selamat suivi de pagi, siang, sore ou malam sert à saluer selon le moment. Les frontières précises varient selon les usages. Selamat datang souhaite la bienvenue. Sampai jumpa prend congé sans distinguer qui part.",
+   "Selamat jalan s’adresse à la personne qui s’en va. Selamat tinggal est dit à la personne qui reste, souvent avec une impression d’adieu plus marqué. En quittant un commerce, Terima kasih ou Sampai jumpa est généralement plus naturel.",
+   "Permisi sert notamment à attirer l’attention ou demander le passage. Maaf présente une excuse ou adoucit une intervention. Silakan invite l’autre à faire quelque chose. Sama-sama est une réponse courante à terima kasih.",
+   "On entend souvent Pagi! ou Siang! avec selamat sous-entendu. Apa kabar? prend des nouvelles. Les salutations religieuses dépendent des interlocuteurs et de la situation, et restent distinctes des salutations horaires."
+  ],
+  "table": [
+   [
+    "Accueil",
+    "l’hôte reçoit un visiteur",
+    "Selamat datang."
+   ],
+   [
+    "Départ",
+    "adieu ordinaire",
+    "Sampai jumpa."
+   ],
+   [
+    "Permission",
+    "demander le passage",
+    "Permisi."
+   ],
+   [
+    "Invitation",
+    "donner le passage",
+    "Silakan."
+   ]
+  ],
+  "examples": [
+   [
+    "Selamat pagi!",
+    "Bonjour, le matin !",
+    "Pagi indique la partie de la journée."
+   ],
+   [
+    "Selamat sore!",
+    "Bonjour, en fin d’après-midi !",
+    "Sore précède malam dans la journée."
+   ],
+   [
+    "Selamat datang!",
+    "Bienvenue !",
+    "C’est l’accueil à l’arrivée."
+   ],
+   [
+    "Apa kabar?",
+    "Comment ça va ?",
+    "C’est une demande de nouvelles."
+   ],
+   [
+    "Permisi.",
+    "Excusez-moi, puis-je passer ?",
+    "La fonction dépend de la situation."
+   ],
+   [
+    "Silakan.",
+    "Je vous en prie, allez-y.",
+    "Le locuteur donne le passage."
+   ],
+   [
+    "Terima kasih banyak.",
+    "Merci beaucoup.",
+    "Banyak renforce le remerciement."
+   ],
+   [
+    "Sampai jumpa lagi!",
+    "À la prochaine !",
+    "Lagi évoque une nouvelle rencontre."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "m",
+     "Selamat datang!"
+    ],
+    "Au seuil, l’hôte accueille la personne qui arrive."
+   ],
+   [
+    [
+     "m",
+     "Permisi."
+    ],
+    "Le visiteur demande à passer."
+   ],
+   [
+    [
+     "m",
+     "Silakan."
+    ],
+    "L’hôte répond en invitant à entrer."
+   ],
+   [
+    [
+     "m",
+     "Terima kasih."
+    ],
+    "Le visiteur remercie pour cette invitation."
+   ]
+  ],
+  "refs": "bipa",
+  "depth": [
+   "Certaines formules permettent de faire quelque chose par la parole. Permisi sert à interrompre ou à franchir un passage, Silakan donne la permission ou invite, Terima kasih accuse réception du geste. La suite Permisi → Silakan → Terima kasih fournit un mini-dialogue sans phrase verbale complète.",
+   "Ne traduis pas chaque mot isolément. Sama-sama après Terima kasih répond à un remerciement, tandis que sama-sama peut désigner une action partagée dans un autre contexte. Selamat peut aussi introduire d’autres souhaits, comme Selamat Idulfitri, selon l’occasion.",
+   "Repère trois paramètres avant de choisir : le moment, qui arrive ou part, et l’intention. Pour un premier contact, observe ce que dit ton interlocuteur. Une réponse simple comme Halo ou Selamat pagi peut suffire."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Selamat datang / Sampai jumpa. Quelle formule reçoit un nouveau venu ?",
+    [
+     "Selamat datang",
+     "Sampai jumpa",
+     "Les deux"
+    ],
+    "Selamat datang accueille. Sampai jumpa prend congé.",
+    [
+     "selamat",
+     "datang",
+     "sampai",
+     "jumpa"
+    ]
+   ],
+   [
+    "N",
+    "On te dit « Permisi » en voulant passer. Quelle réponse donne le passage ?",
+    [
+     "Silakan",
+     "Selamat jalan",
+     "Selamat datang"
+    ],
+    "Silakan invite l’autre à agir.",
+    [
+     "permisi",
+     "silakan",
+     "selamat",
+     "jalan",
+     "selamat",
+     "datang"
+    ]
+   ],
+   [
+    "C",
+    "Compose « Merci beaucoup ».",
+    [
+     "Terima kasih banyak"
+    ],
+    "Banyak se place après la formule entière.",
+    []
+   ],
+   [
+    "T",
+    "Adapte « Selamat pagi » à une rencontre en soirée.",
+    [
+     "Selamat malam"
+    ],
+    "Malam renvoie au soir ou à la nuit.",
+    [
+     "selamat",
+     "pagi"
+    ]
+   ],
+   [
+    "E",
+    "Tu as bousculé quelqu’un. Remplace « Sama-sama » par une excuse.",
+    [
+     "Maaf"
+    ],
+    "Une excuse correspond à ce qui vient de se passer. Sama-sama répond à un remerciement.",
+    [
+     "sama-sama"
+    ]
+   ],
+   [
+    "J",
+    "Pourquoi peut-on dire « Selamat jalan » à la personne qui monte dans son bus ?",
+    [
+     "La formule s’adresse à la personne qui part."
+    ],
+    "Repère qui quitte les lieux, indépendamment de qui parle.",
+    [
+     "selamat",
+     "jalan"
+    ]
+   ],
+   [
+    "P",
+    "Tu reçois quelqu’un chez toi. Souhaite-lui la bienvenue.",
+    [
+     "Selamat datang"
+    ],
+    "La formule accueille l’arrivée du visiteur.",
+    []
+   ],
+   [
+    "M",
+    "Dans un marché encombré, demande poliment le passage en un mot.",
+    [
+     "Permisi"
+    ],
+    "La formule attire l’attention et sollicite le passage.",
+    []
+   ],
+   [
+    "R",
+    "Dans un café, termine l’échange par « À la prochaine », en ajoutant lagi.",
+    [
+     "Sampai jumpa lagi"
+    ],
+    "Lagi vient après la formule et évoque une autre rencontre.",
+    []
+   ],
+   [
+    "P",
+    "Réponds brièvement à « Terima kasih ».",
+    [
+     "Sama-sama"
+    ],
+    "La formule répond au remerciement.",
+    [
+     "terima",
+     "kasih"
+    ]
+   ]
+  ]
+ },
+ "1-5": {
+  "intro": [
+   "Commander poliment, préciser un accompagnement et distinguer demande et appréciation.",
+   "Au restaurant, tu veux du riz frit avec du poulet puis du thé chaud. Construis chaque demande autour du plat ou de la boisson.",
+   "Mau suivi d’un nom exprime une envie, suivi d’un verbe une intention ou un désir d’agir. Minta introduit ce qu’on demande. Pesan introduit ce qu’on commande. Dans un échange de service, intonation et formule de politesse comptent aussi.",
+   "Le nom principal précède normalement sa qualification. Teh panas désigne du thé chaud. Dans Teh ini panas, panas décrit le thé identifié. Dengan introduit ici un accompagnement, un ajout ou un ingrédient.",
+   "Le français « je voudrais » peut se rendre selon la situation par Saya mau… ou une demande brève comme Minta…, sans chercher un équivalent du conditionnel. Dans une commande, un nom de plat seul est possible si le serveur vient de demander ce que tu prends.",
+   "À l’oral, un client peut dire Pesan nasi goreng. Memesan est la forme préfixée standard courante en rédaction. Minta et mau n’ont pas la même force : l’un formule une demande, l’autre exprime le souhait."
+  ],
+  "table": [
+   [
+    "Souhait",
+    "sujet + mau + nom ou verbe",
+    "Saya mau minum teh."
+   ],
+   [
+    "Demande",
+    "minta + chose demandée",
+    "Minta air."
+   ],
+   [
+    "Qualification",
+    "nom + adjectif",
+    "Teh panas."
+   ],
+   [
+    "Accompagnement",
+    "plat + dengan + ajout",
+    "Nasi goreng dengan ayam."
+   ]
+  ],
+  "examples": [
+   [
+    "Saya mau nasi goreng.",
+    "Je voudrais du riz frit.",
+    "Mau introduit le plat souhaité."
+   ],
+   [
+    "Saya pesan sup.",
+    "Je commande de la soupe.",
+    "Pesan annonce le choix."
+   ],
+   [
+    "Minta air.",
+    "De l’eau, s’il vous plaît.",
+    "Le contexte fournit le sujet."
+   ],
+   [
+    "Saya mau minum teh.",
+    "Je voudrais boire du thé.",
+    "Mau porte sur minum."
+   ],
+   [
+    "Teh panas.",
+    "Du thé chaud.",
+    "Panas qualifie teh."
+   ],
+   [
+    "Teh ini panas.",
+    "Ce thé est chaud.",
+    "Panas est le prédicat."
+   ],
+   [
+    "Nasi goreng dengan telur.",
+    "Du riz frit avec un œuf.",
+    "Dengan introduit l’ajout."
+   ],
+   [
+    "Saya mau bayar.",
+    "Je voudrais payer.",
+    "Bayar est l’action souhaitée."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "mau"
+    ],
+    [
+     "c",
+     "teh"
+    ],
+    "Commence par dire ce que tu veux."
+   ],
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "mau"
+    ],
+    [
+     "c",
+     "teh"
+    ],
+    [
+     "m",
+     "panas"
+    ],
+    "L’adjectif se place après le nom de la boisson."
+   ],
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "mau"
+    ],
+    [
+     "c",
+     "teh panas"
+    ],
+    [
+     "m",
+     "dengan gula"
+    ],
+    "Dengan ajoute ici le sucre."
+   ]
+  ],
+  "refs": "4.1 ; 7.1.5.4 ; 8.2.1",
+  "depth": [
+   "Dans Nasi goreng dengan telur, nasi goreng désigne le plat principal et dengan telur ajoute une précision. Dans Saya makan nasi goreng dengan Tini, dengan présente une personne qui accompagne le locuteur. Le même mot introduit deux relations selon le contexte.",
+   "Compare Saya mau teh, Saya mau minum teh et Saya minum teh. La première annonce le produit souhaité, la deuxième le souhait d’accomplir l’action, la troisième indique l’action. Une façon de vérifier consiste à se demander ce qui suit directement mau.",
+   "La place de la qualification ne dit pas toujours comment elle s’attache. Dans Saya mau teh panas dengan gula, panas qualifie teh, puis dengan gula précise la préparation. Avec Teh ini panas, le même adjectif devient l’information nouvelle sur le thé désigné."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Teh panas / Teh ini panas. Quelle expression désigne simplement un type de boisson ?",
+    [
+     "Teh panas",
+     "Teh ini panas",
+     "Les deux"
+    ],
+    "Avec ini, la seconde phrase décrit une boisson identifiée.",
+    [
+     "teh",
+     "panas",
+     "ini"
+    ]
+   ],
+   [
+    "N",
+    "Que désigne « minum » dans « Saya mau minum teh » ?",
+    [
+     "L’action souhaitée",
+     "La boisson demandée",
+     "Un accompagnement"
+    ],
+    "Mau peut porter sur tout le groupe verbal minum teh.",
+    [
+     "saya",
+     "mau",
+     "minum",
+     "teh"
+    ]
+   ],
+   [
+    "C",
+    "Compose « du riz frit avec du poulet ».",
+    [
+     "Nasi goreng dengan ayam"
+    ],
+    "Dengan se place devant l’accompagnement.",
+    []
+   ],
+   [
+    "T",
+    "Pars de « Saya mau teh ». Précise qu’il doit être chaud.",
+    [
+     "Saya mau teh panas"
+    ],
+    "Panas qualifie le nom teh et le suit.",
+    [
+     "saya",
+     "mau",
+     "teh"
+    ]
+   ],
+   [
+    "E",
+    "« Saya mau dengan teh gula. » Corrige pour « Je voudrais du thé avec du sucre ».",
+    [
+     "Saya mau teh dengan gula"
+    ],
+    "Avec dengan, l’ajout gula vient après la préposition, qui suit le produit de base.",
+    [
+     "saya",
+     "mau",
+     "dengan",
+     "teh",
+     "gula"
+    ]
+   ],
+   [
+    "J",
+    "Pourquoi « Minta air » peut-il suffire face au serveur ?",
+    [
+     "Minta formule la demande. Le contexte permet d’identifier qui demande."
+    ],
+    "Cherche à distinguer ce qui est dit de ce que l’échange rend implicite.",
+    [
+     "minta",
+     "air"
+    ]
+   ],
+   [
+    "P",
+    "Commande de la soupe en utilisant pesan.",
+    [
+     "Saya pesan sup",
+     "Pesan sup"
+    ],
+    "Pesan peut introduire directement le plat choisi.",
+    []
+   ],
+   [
+    "M",
+    "Le repas est terminé. Dis que tu voudrais payer, avec mau.",
+    [
+     "Saya mau bayar",
+     "Mau bayar"
+    ],
+    "Bayar indique l’action souhaitée.",
+    []
+   ],
+   [
+    "R",
+    "À la place d’un avis général, dis précisément « Cette soupe est bonne ».",
+    [
+     "Sup ini enak"
+    ],
+    "Sup ini désigne la soupe. Enak en est le prédicat.",
+    []
+   ],
+   [
+    "P",
+    "Demande de l’eau avec des glaçons, avec minta et dengan.",
+    [
+     "Minta air dengan es",
+     "Saya minta air dengan es"
+    ],
+    "Minta porte sur air et dengan es indique l’ajout.",
+    []
+   ]
+  ]
+ },
+ "1-6": {
+  "intro": [
+   "Dire où l’on se trouve, où l’on va et d’où l’on vient.",
+   "Au moment de rejoindre un ami, il demande si tu es à l’hôtel ou en route vers l’hôtel. Le lieu reste identique et la préposition change.",
+   "Di introduit une position, y compris le lieu où une action se déroule. Ke indique une destination. Dari indique l’origine ou le point de départ. Le même lieu peut prendre les trois prépositions selon le point de vue.",
+   "Dans Saya di hotel, le groupe di hotel est le prédicat locatif et suffit à la phrase. Dans Saya minum di hotel, il indique où je bois. Ada peut signaler une présence ou introduire ce qui existe à un endroit.",
+   "Écris les prépositions di et ke séparées. Le di- du passif, par exemple dans dibaca, est un préfixe soudé au verbe. Avec sini, situ et sana, les repères dépendent de la situation et de la distance perçue.",
+   "Ke mana? peut suffire pour demander une destination à l’oral. Pergi ke mana? rend le mouvement explicite. Dans une question de localisation, di mana? dirige l’attention sur l’endroit où se trouve la personne ou la chose."
+  ],
+  "table": [
+   [
+    "Position",
+    "di + lieu",
+    "Dia di pasar."
+   ],
+   [
+    "Destination",
+    "ke + lieu",
+    "Dia pergi ke pasar."
+   ],
+   [
+    "Origine",
+    "dari + lieu",
+    "Dia dari pasar."
+   ],
+   [
+    "Existence",
+    "ada + chose + di + lieu",
+    "Ada air di dapur."
+   ]
+  ],
+  "examples": [
+   [
+    "Saya di hotel.",
+    "Je suis à l’hôtel.",
+    "Di hotel est le prédicat."
+   ],
+   [
+    "Saya pergi ke hotel.",
+    "Je vais à l’hôtel.",
+    "Ke introduit le but du déplacement."
+   ],
+   [
+    "Saya dari hotel.",
+    "Je viens de l’hôtel.",
+    "Dari indique l’origine."
+   ],
+   [
+    "Dia makan di rumah.",
+    "Il ou elle mange à la maison.",
+    "Di localise l’action entière."
+   ],
+   [
+    "Ada air di dapur.",
+    "Il y a de l’eau dans la cuisine.",
+    "Ada pose l’existence."
+   ],
+   [
+    "Toilet di mana?",
+    "Où sont les toilettes ?",
+    "Di mana interroge la position."
+   ],
+   [
+    "Kamu pergi ke mana?",
+    "Où vas-tu ?",
+    "Ke mana interroge la destination."
+   ],
+   [
+    "Saya pulang ke rumah.",
+    "Je rentre à la maison.",
+    "Ke explicite la destination de pulang."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "m",
+     "di"
+    ],
+    [
+     "c",
+     "hotel"
+    ],
+    "Position : je suis déjà sur place."
+   ],
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "pergi"
+    ],
+    [
+     "m",
+     "ke"
+    ],
+    [
+     "c",
+     "hotel"
+    ],
+    "Destination : je me dirige vers ce lieu."
+   ],
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "m",
+     "dari"
+    ],
+    [
+     "c",
+     "hotel"
+    ],
+    "Origine : ce lieu est le point de départ."
+   ]
+  ],
+  "refs": "8.2.1 ; 9.5.2.5 ; 9.5.3.3 ; bipa",
+  "depth": [
+   "Trois tests avec un même lieu : le sujet est déjà au marché (di pasar), il s’y dirige (ke pasar), ou il en vient (dari pasar). Le verbe peut aussi indiquer un mouvement interne : Saya berjalan di pasar situe la marche à l’intérieur du marché.",
+   "Observe la différence entre Ada air di dapur et Air ada di dapur. La première introduit la présence d’eau, la seconde renseigne plutôt sur l’emplacement de l’eau dont on parle. Cette différence explique pourquoi l’ordre peut changer selon la question.",
+   "Dans Di dapur, ada air, le lieu est donné en premier comme cadre. Essaie de partir de la question réelle : où ? → di mana ; vers où ? → ke mana ; d’où ? → dari mana. Réutilise la préposition de la question dans la réponse."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Dia di pasar. / Dia ke pasar. Dans quelle phrase le lieu est-il une destination ?",
+    [
+     "Dia ke pasar",
+     "Dia di pasar",
+     "Dans les deux"
+    ],
+    "Ke exprime une destination. Di exprime une position.",
+    [
+     "dia",
+     "di",
+     "pasar",
+     "ke"
+    ]
+   ],
+   [
+    "N",
+    "La question « Toilet di mana? » demande quoi ?",
+    [
+     "L’emplacement",
+     "La destination",
+     "L’origine"
+    ],
+    "Di mana appelle une localisation.",
+    [
+     "toilet",
+     "di",
+     "mana"
+    ]
+   ],
+   [
+    "C",
+    "Assemble « Il y a de l’eau dans la cuisine ».",
+    [
+     "Ada air di dapur"
+    ],
+    "Ada introduit ce qui est présent. Di dapur en indique le lieu.",
+    []
+   ],
+   [
+    "T",
+    "« Saya di hotel. » Remplace la position par un déplacement vers l’hôtel avec pergi.",
+    [
+     "Saya pergi ke hotel"
+    ],
+    "Ke introduit la destination du mouvement.",
+    [
+     "saya",
+     "di",
+     "hotel"
+    ]
+   ],
+   [
+    "E",
+    "« Saya minum ke rumah. » Corrige pour « Je bois à la maison ».",
+    [
+     "Saya minum di rumah",
+     "Di rumah saya minum"
+    ],
+    "Il faut localiser l’action avec di.",
+    [
+     "saya",
+     "minum",
+     "ke",
+     "rumah"
+    ]
+   ],
+   [
+    "J",
+    "Pourquoi « Saya di hotel » fonctionne alors que le français ajoute « suis » ?",
+    [
+     "Di hotel forme le prédicat locatif et suffit à localiser le sujet."
+    ],
+    "Vérifie que tu as identifié la fonction de tout le groupe di hotel.",
+    [
+     "saya",
+     "di",
+     "hotel"
+    ]
+   ],
+   [
+    "P",
+    "Dis que tu viens du marché.",
+    [
+     "Saya dari pasar",
+     "Dari pasar"
+    ],
+    "Dari indique l’origine.",
+    []
+   ],
+   [
+    "M",
+    "À la réception, demande où se trouvent les toilettes.",
+    [
+     "Toilet di mana",
+     "Di mana toilet"
+    ],
+    "Le mot interrogatif mana vient avec di pour demander l’emplacement.",
+    []
+   ],
+   [
+    "R",
+    "Transforme « Kamu pergi ke bank » en question ouverte sur le lieu.",
+    [
+     "Kamu pergi ke mana",
+     "Ke mana kamu pergi",
+     "Pergi ke mana"
+    ],
+    "Mana remplace la destination. Ke reste en place devant mana.",
+    [
+     "kamu",
+     "pergi",
+     "ke",
+     "bank"
+    ]
+   ],
+   [
+    "P",
+    "Dis à un ami que tu rentres à la maison, avec pulang et une destination explicite.",
+    [
+     "Saya pulang ke rumah"
+    ],
+    "Ke indique le but du retour.",
+    []
+   ]
+  ]
+ },
+ "1-7": {
+  "intro": [
+   "Reconnaître un verbe d’action sans objet et ajouter un lieu, une destination ou une modalité.",
+   "Tu racontes à un ami qui est arrivé, qui dort et qui peut rentrer. Observe ce que chaque verbe permet d’ajouter.",
+   "Des verbes comme datang, duduk, jatuh et tidur peuvent former le prédicat sans objet direct. Un groupe comme di rumah ou ke pasar apporte un lieu ou une destination : il commence par une préposition.",
+   "Compare Dia tidur di hotel et Dia membaca buku. Buku est un objet de membaca. Di hotel indique où l’action se déroule. Un groupe locatif peut s’avancer pour poser le décor : Di hotel, dia tidur.",
+   "Bisa se place avant le verbe qu’il affecte. Il dit que l’action est possible ou que la personne en est capable. Tidak bisa datang nie la possibilité de venir. Le verbe d’action garde sa forme quel que soit le sujet.",
+   "Dans un échange oral, Sudah datang? est possible si l’on sait de qui il s’agit. Sudah situe ici l’arrivée comme déjà accomplie. Un verbe comme datang n’exige aucun auxiliaire équivalent à « être » pour situer une arrivée passée dans un contexte clair."
+  ],
+  "table": [
+   [
+    "Action seule",
+    "sujet + verbe",
+    "Dia tidur."
+   ],
+   [
+    "Lieu de l’action",
+    "verbe + di + lieu",
+    "Dia tidur di hotel."
+   ],
+   [
+    "Capacité",
+    "sujet + bisa + verbe",
+    "Dia bisa datang."
+   ],
+   [
+    "Négation de la capacité",
+    "sujet + tidak + bisa + verbe",
+    "Dia tidak bisa datang."
+   ]
+  ],
+  "examples": [
+   [
+    "Dia datang.",
+    "Il ou elle arrive.",
+    "Le verbe se suffit sans objet."
+   ],
+   [
+    "Saya duduk di sini.",
+    "Je m’assieds ici.",
+    "Di sini indique l’endroit."
+   ],
+   [
+    "Kucing itu jatuh.",
+    "Ce chat tombe.",
+    "Jatuh ne demande pas d’objet."
+   ],
+   [
+    "Mereka kembali ke hotel.",
+    "Ils retournent à l’hôtel.",
+    "Ke introduit la destination."
+   ],
+   [
+    "Dia keluar dari rumah.",
+    "Il ou elle sort de la maison.",
+    "Dari indique le point quitté."
+   ],
+   [
+    "Kita bisa pulang.",
+    "Nous pouvons rentrer, toi compris.",
+    "Bisa précède pulang."
+   ],
+   [
+    "Kami tidak bisa datang.",
+    "Nous ne pouvons pas venir.",
+    "Tidak porte sur la possibilité."
+   ],
+   [
+    "Dia membaca buku.",
+    "Il ou elle lit un livre.",
+    "Buku est un objet, sans préposition."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Dia"
+    ],
+    [
+     "v",
+     "datang"
+    ],
+    "L’arrivée constitue une phrase complète."
+   ],
+   [
+    [
+     "s",
+     "Dia"
+    ],
+    [
+     "m",
+     "bisa"
+    ],
+    [
+     "v",
+     "datang"
+    ],
+    "Bisa introduit la possibilité."
+   ],
+   [
+    [
+     "s",
+     "Dia"
+    ],
+    [
+     "m",
+     "tidak bisa"
+    ],
+    [
+     "v",
+     "datang"
+    ],
+    "Tidak nie cette possibilité."
+   ]
+  ],
+  "refs": "4.1.2 ; 9.5.2.1 ; 9.6",
+  "depth": [
+   "Pour comparer action transitive et intransitive, pars du groupe juste après le verbe. Dans Dia membaca buku, buku désigne la chose lue. Dans Dia duduk di sini, di sini ne désigne pas une chose sur laquelle s’exerce l’action : il situe la position.",
+   "Certains verbes admettent plusieurs constructions selon le sens. Dia tinggal di Bali signifie « il ou elle habite à Bali ». Un groupe en di y est naturellement attendu si tu veux préciser où. La catégorie intransitive n’interdit donc pas un complément de lieu.",
+   "Pour distinguer un fait d’une capacité, enlève bisa. Dia bisa datang annonce que la venue est possible. Dia datang parle de la venue elle-même. Avec Dia tidak bisa datang, l’ordre indique ce que nie tidak."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Dia tidur di hotel. / Dia membaca buku. Quelle phrase contient un objet direct ?",
+    [
+     "Dia membaca buku",
+     "Dia tidur di hotel",
+     "Les deux"
+    ],
+    "Buku est l’objet. Di hotel indique où l’action a lieu.",
+    [
+     "dia",
+     "tidur",
+     "di",
+     "hotel",
+     "membaca",
+     "buku"
+    ]
+   ],
+   [
+    "N",
+    "Dans « Dia tidak bisa datang », qu’est-ce qui est nié ?",
+    [
+     "La possibilité de venir",
+     "Le fait de savoir qui vient",
+     "Le lieu d’arrivée"
+    ],
+    "Tidak vient avant bisa. La négation porte sur la possibilité.",
+    [
+     "dia",
+     "tidak",
+     "bisa",
+     "datang"
+    ]
+   ],
+   [
+    "C",
+    "Dis « Nous pouvons rentrer », en incluant ton interlocuteur.",
+    [
+     "Kita bisa pulang"
+    ],
+    "Kita inclut le destinataire, et bisa précède pulang.",
+    []
+   ],
+   [
+    "T",
+    "« Mereka kembali. » Donne l’hôtel comme destination.",
+    [
+     "Mereka kembali ke hotel",
+     "Ke hotel mereka kembali"
+    ],
+    "Ke introduit le lieu vers lequel on revient.",
+    [
+     "mereka",
+     "kembali"
+    ]
+   ],
+   [
+    "E",
+    "« Dia tidur hotel. » Ajoute ce qui manque pour dire où il dort.",
+    [
+     "Dia tidur di hotel",
+     "Di hotel dia tidur"
+    ],
+    "Le lieu de l’action est introduit par di.",
+    [
+     "dia",
+     "tidur",
+     "hotel"
+    ]
+   ],
+   [
+    "J",
+    "Dans « Dia datang », doit-on chercher un objet après datang ? Explique.",
+    [
+     "Datang fonctionne ici sans objet. L’arrivée est le prédicat complet."
+    ],
+    "Vérifie que tu as distingué un objet d’un lieu facultatif dans cet exemple.",
+    [
+     "dia",
+     "datang"
+    ]
+   ],
+   [
+    "P",
+    "Dis à quelqu’un que le chat est tombé, avec itu. Le moment est connu.",
+    [
+     "Kucing itu jatuh"
+    ],
+    "Jatuh ne change pas avec le temps. Le contexte situe l’événement.",
+    []
+   ],
+   [
+    "M",
+    "Préviens un ami que ton groupe ne peut pas venir, sans l’inclure.",
+    [
+     "Kami tidak bisa datang"
+    ],
+    "Kami exclut l’interlocuteur. Tidak bisa nie la possibilité.",
+    []
+   ],
+   [
+    "R",
+    "Reformule « Dia tidur di hotel » en posant d’abord le lieu.",
+    [
+     "Di hotel dia tidur"
+    ],
+    "Le lieu peut servir de cadre posé en tête de phrase.",
+    [
+     "dia",
+     "tidur",
+     "di",
+     "hotel"
+    ]
+   ],
+   [
+    "P",
+    "Indique que la personne sort de la maison avec keluar.",
+    [
+     "Dia keluar dari rumah"
+    ],
+    "Dari indique le lieu que la personne quitte.",
+    []
+   ]
+  ]
+ },
+ "1-8": {
+  "intro": [
+   "Identifier le possesseur et choisir entre juxtaposition, pronom lié et milik.",
+   "Au marché, quelqu’un ramasse un stylo. Tu peux parler de « mon stylo » ou lui dire « ce stylo est à moi ».",
+   "Dans la possession ordinaire, le nom possédé précède le possesseur. Pensil saya forme un seul groupe nominal. Le même ordre vaut pour un nom propre, comme pensil Tini. La relation peut être l’appartenance ou une autre relation précisée par le contexte.",
+   "-ku, -mu et -nya se soudent au mot précédent. Pensilku correspond ici à pensil saya ou pensil aku, pensilmu à pensil kamu, pensilnya à pensil dia. -Nya a d’autres fonctions, dont des emplois où le référent est simplement identifiable.",
+   "Milik permet d’énoncer l’appartenance : Pensil ini milik Tini. Compare Punya dans Tini punya pensil (« Tini a un stylo »). Dans le premier cas on part de l’objet, dans le second du possesseur.",
+   "À l’oral familier, Ini punya saya peut répondre à une question sur la propriété. Pensil saya reste une forme claire et neutre. -Ku et -mu ne sont pas de simples abréviations orales et s’emploient aussi à l’écrit."
+  ],
+  "table": [
+   [
+    "Groupe nominal",
+    "objet + possesseur",
+    "pensil saya"
+   ],
+   [
+    "Pronom lié",
+    "objet + suffixe soudé",
+    "pensilku"
+   ],
+   [
+    "Phrase d’appartenance",
+    "objet identifié + milik + possesseur",
+    "Pensil ini milik Tini."
+   ],
+   [
+    "Phrase avec punya",
+    "possesseur + punya + objet",
+    "Tini punya pensil."
+   ]
+  ],
+  "examples": [
+   [
+    "Ini pensil saya.",
+    "C’est mon stylo.",
+    "Le pronom suit l’objet."
+   ],
+   [
+    "Itu bola Andi.",
+    "C’est le ballon d’Andi.",
+    "Le nom propre est possesseur."
+   ],
+   [
+    "Ini pensilku.",
+    "C’est mon stylo.",
+    "-Ku est attaché à pensil."
+   ],
+   [
+    "Itu anjingmu.",
+    "C’est ton chien.",
+    "-Mu est attaché à anjing."
+   ],
+   [
+    "Itu bolanya.",
+    "C’est son ballon.",
+    "Dans ce contexte, -nya reprend un possesseur connu."
+   ],
+   [
+    "Pensil ini milik Tini.",
+    "Ce stylo appartient à Tini.",
+    "Milik introduit ici le propriétaire."
+   ],
+   [
+    "Tini punya pensil.",
+    "Tini a un stylo.",
+    "La phrase part de Tini."
+   ],
+   [
+    "Ini bukan bola saya.",
+    "Ce n’est pas mon ballon.",
+    "Bukan nie tout le groupe bola saya."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "c",
+     "Pensil"
+    ],
+    [
+     "m",
+     "saya"
+    ],
+    "Dans le groupe « mon stylo », le possesseur vient après l’objet."
+   ],
+   [
+    [
+     "m",
+     "Pensilku"
+    ],
+    "Le pronom lié -ku se soude au nom."
+   ],
+   [
+    [
+     "s",
+     "Pensil ini"
+    ],
+    [
+     "m",
+     "milik"
+    ],
+    [
+     "c",
+     "saya"
+    ],
+    "Une phrase complète affirme à qui appartient ce stylo."
+   ]
+  ],
+  "refs": "7.1.5.1.4 ; 7.2.2.1 ; 9.5.2.3 ; bipa",
+  "depth": [
+   "Si un démonstratif suit le possesseur, il peut porter sur tout le groupe. Dans pensil saya ini, ini désigne ce stylo qui est à moi. Dans Pensil ini milik saya, pensil ini est le sujet, et milik saya lui attribue un propriétaire.",
+   "Le français varie mon, ma et mes selon le nom possédé. Saya ou -ku ne changent pas en fonction de ce nom. Avec -nya, vérifie d’abord si un propriétaire est déjà saillant dans la conversation. La forme seule ne permet pas toujours d’identifier une personne.",
+   "Pour reformuler sans perdre le sens, repère l’objet puis la personne. Tini punya bola part de Tini. Bola ini milik Tini désigne un ballon précis et en affirme le propriétaire. L’ajout de ini apporte donc aussi une information de référence."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Pensil saya / Saya punya pensil. Quel groupe signifie seulement « mon stylo » ?",
+    [
+     "Pensil saya",
+     "Saya punya pensil",
+     "Les deux"
+    ],
+    "Pensil saya est un groupe nominal. L’autre formulation est une phrase.",
+    [
+     "pensil",
+     "saya",
+     "punya"
+    ]
+   ],
+   [
+    "N",
+    "Milik Andi indique quelle relation ?",
+    [
+     "Andi est le propriétaire",
+     "Andi est la chose possédée",
+     "Andi est le destinataire"
+    ],
+    "Dans cette construction, milik introduit le possesseur.",
+    [
+     "milik",
+     "andi"
+    ]
+   ],
+   [
+    "C",
+    "Assemble « Ce stylo appartient à Tini », avec milik.",
+    [
+     "Pensil ini milik Tini"
+    ],
+    "Pensil ini est l’objet désigné. Milik Tini affirme l’appartenance.",
+    []
+   ],
+   [
+    "T",
+    "Remplace saya par -ku dans « Ini pensil saya ».",
+    [
+     "Ini pensilku"
+    ],
+    "Le pronom lié se soude au nom.",
+    [
+     "ini",
+     "pensil",
+     "saya"
+    ]
+   ],
+   [
+    "E",
+    "« Itu Andi bola. » Corrige pour dire « C’est le ballon d’Andi ».",
+    [
+     "Itu bola Andi"
+    ],
+    "Le possesseur Andi suit l’objet possédé.",
+    [
+     "itu",
+     "andi",
+     "bola"
+    ]
+   ],
+   [
+    "J",
+    "Pourquoi faut-il écrire « anjingmu » en un seul mot ?",
+    [
+     "Le pronom lié -mu s’écrit attaché au nom anjing."
+    ],
+    "Vérifie que ton explication prévoit une graphie différente pour anjing kamu.",
+    [
+     "anjingmu"
+    ]
+   ],
+   [
+    "P",
+    "Indique que tu as un stylo, avec punya.",
+    [
+     "Saya punya pensil",
+     "Aku punya pensil"
+    ],
+    "Avec punya, le possesseur est le sujet.",
+    []
+   ],
+   [
+    "M",
+    "Quelqu’un te tend un ballon qui n’est pas le tien. Dis « Ce n’est pas mon ballon », avec ini.",
+    [
+     "Ini bukan bola saya",
+     "Ini bukan bolaku"
+    ],
+    "Bukan nie ici tout le groupe nominal possessif.",
+    []
+   ],
+   [
+    "R",
+    "Passe de « Tini punya anjing » à une phrase qui commence par « ce chien » et affirme l’appartenance avec milik.",
+    [
+     "Anjing ini milik Tini"
+    ],
+    "La phrase passe du possesseur à l’objet comme sujet.",
+    [
+     "tini",
+     "punya",
+     "anjing"
+    ]
+   ],
+   [
+    "P",
+    "En pointant un chien plutôt éloigné, dis que c’est le chien de ton interlocuteur.",
+    [
+     "Itu anjing kamu",
+     "Itu anjingmu"
+    ],
+    "Le possesseur suit le nom ou s’y attache avec -mu.",
+    []
+   ]
+  ]
+ },
+ "1-9": {
+  "intro": [
+   "Décrire un vêtement et choisir entre acheter, apporter et porter.",
+   "Dans un magasin, montre une chemise rouge puis explique si tu la portes, si tu l’achètes ou si tu l’emportes.",
+   "En général, l’adjectif qualificatif suit le nom. Kemeja merah identifie un type ou un exemplaire de chemise. Dans Kemeja merah ini, ini vient après le groupe qualifié. Compare Kemeja ini merah, une phrase dont merah est le prédicat.",
+   "Yang peut introduire une qualification de sélection : kemeja yang merah, la chemise qui est rouge. Dans Yang merah, le contexte fournit le nom omis. La présence de yang rend particulièrement saillante la sélection d’un exemplaire parmi d’autres.",
+   "Membeli signifie acheter, membawa emporter/apporter selon le trajet, memakai porter ou utiliser selon l’objet. Les trois peuvent prendre le même objet, avec une interprétation entièrement différente de la scène.",
+   "À l’oral courant, on entend souvent beli et pakai là où un texte suivi emploierait membeli et memakai. Les formes préfixées restent naturelles à l’oral. Observe qui parle et à qui avant d’imiter un registre familier."
+  ],
+  "table": [
+   [
+    "Qualification",
+    "nom + adjectif",
+    "kemeja merah"
+   ],
+   [
+    "Démonstratif",
+    "nom + adjectif + ini/itu",
+    "kemeja merah ini"
+   ],
+   [
+    "Prédicat",
+    "nom + ini/itu + adjectif",
+    "Kemeja ini merah."
+   ],
+   [
+    "Action",
+    "sujet + verbe + objet",
+    "Saya memakai kemeja merah."
+   ]
+  ],
+  "examples": [
+   [
+    "Kemeja merah.",
+    "Une chemise rouge.",
+    "Merah qualifie le nom."
+   ],
+   [
+    "Kemeja merah ini.",
+    "Cette chemise rouge.",
+    "Ini identifie le groupe entier."
+   ],
+   [
+    "Kemeja ini merah.",
+    "Cette chemise est rouge.",
+    "Merah est le prédicat."
+   ],
+   [
+    "Saya membeli jaket hitam.",
+    "J’achète une veste noire.",
+    "Membeli signifie acheter."
+   ],
+   [
+    "Dia membawa mantel.",
+    "Il ou elle emporte un manteau.",
+    "Membawa exprime le transport."
+   ],
+   [
+    "Dia memakai mantel.",
+    "Il ou elle porte un manteau.",
+    "Memakai indique qu’il est mis."
+   ],
+   [
+    "Saya memakai sepatu putih.",
+    "Je porte des chaussures blanches.",
+    "Putih suit sepatu sans accord."
+   ],
+   [
+    "Saya mau kemeja yang merah.",
+    "Je voudrais la chemise qui est rouge.",
+    "Yang aide à sélectionner l’exemplaire."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "c",
+     "Kemeja"
+    ],
+    [
+     "m",
+     "merah"
+    ],
+    "Le nom et la couleur forment un groupe."
+   ],
+   [
+    [
+     "c",
+     "Kemeja merah"
+    ],
+    [
+     "m",
+     "ini"
+    ],
+    "Ini désigne cette chemise rouge."
+   ],
+   [
+    [
+     "s",
+     "Kemeja ini"
+    ],
+    [
+     "m",
+     "merah"
+    ],
+    "Le déplacement de ini sépare le sujet du prédicat adjectival."
+   ]
+  ],
+  "refs": "7.1.5.1.2 ; 7.1.5.4.2 ; 9.5.2.2",
+  "depth": [
+   "Le démonstratif est un bon diagnostic. Dans kemeja merah itu, itu clôt le groupe qui sert à montrer une chemise. Dans Kemeja itu merah, la couleur est posée comme information sur la chemise montrée. Sans démonstratif, le contexte aide à trancher.",
+   "Un adjectif indonésien ne varie pas selon le genre ou le nombre. Putih reste identique avec topi et sepatu. Avec un intensif, on peut dire Kemeja ini sangat merah si l’on veut dire qu’elle est très rouge ou d’un rouge prononcé.",
+   "Imagine trois photos du même vêtement au fil de la journée : à la caisse (membeli), dans le sac (membawa) puis sur soi (memakai). Reformule en gardant le groupe objet, par exemple jaket hitam, et change le verbe qui correspond à la scène."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Kemeja merah ini / Kemeja ini merah. Quelle formulation signifie « Cette chemise est rouge » ?",
+    [
+     "Kemeja ini merah",
+     "Kemeja merah ini",
+     "Les deux"
+    ],
+    "Dans la première réponse, kemeja ini est le sujet et merah est le prédicat.",
+    [
+     "kemeja",
+     "merah",
+     "ini"
+    ]
+   ],
+   [
+    "N",
+    "Dia membawa mantel. / Dia memakai mantel. Dans quelle phrase le manteau est-il porté comme vêtement ?",
+    [
+     "Dia memakai mantel",
+     "Dia membawa mantel",
+     "Dans les deux"
+    ],
+    "Memakai veut dire porter le vêtement sur soi ici. Membawa exprime son transport.",
+    [
+     "dia",
+     "membawa",
+     "mantel",
+     "memakai"
+    ]
+   ],
+   [
+    "C",
+    "Assemble « J’achète une veste noire ».",
+    [
+     "Saya membeli jaket hitam"
+    ],
+    "L’objet est le groupe jaket hitam, avec couleur après le nom.",
+    []
+   ],
+   [
+    "T",
+    "Précise la couleur dans « Dia memakai sepatu » : les chaussures sont blanches.",
+    [
+     "Dia memakai sepatu putih"
+    ],
+    "Putih suit sepatu et reste invariable.",
+    [
+     "dia",
+     "memakai",
+     "sepatu"
+    ]
+   ],
+   [
+    "E",
+    "« Saya membeli hitam jaket. » Rétablis l’ordre neutre.",
+    [
+     "Saya membeli jaket hitam",
+     "Aku membeli jaket hitam"
+    ],
+    "Le nom précède sa couleur dans le groupe objet.",
+    [
+     "saya",
+     "membeli",
+     "hitam",
+     "jaket"
+    ]
+   ],
+   [
+    "J",
+    "Explique la différence de sens entre « kemeja merah ini » et « Kemeja ini merah ».",
+    [
+     "Le premier est un groupe qui désigne la chemise. Le second affirme qu’elle est rouge."
+    ],
+    "Repère aussi ce que ini délimite dans chaque construction.",
+    [
+     "kemeja",
+     "merah",
+     "ini"
+    ]
+   ],
+   [
+    "P",
+    "Tu mets un manteau. Dis que tu portes le manteau, avec memakai.",
+    [
+     "Saya memakai mantel",
+     "Aku memakai mantel"
+    ],
+    "Le verbe choisi décrit le port du vêtement.",
+    []
+   ],
+   [
+    "M",
+    "Avant de partir, annonce que tu emportes une veste noire, avec membawa.",
+    [
+     "Saya membawa jaket hitam",
+     "Aku membawa jaket hitam"
+    ],
+    "Membawa s’applique à l’objet transporté.",
+    []
+   ],
+   [
+    "R",
+    "Transforme le groupe « topi putih ini » en une phrase qui affirme la couleur.",
+    [
+     "Topi ini putih"
+    ],
+    "Topi ini devient le sujet et putih le prédicat.",
+    [
+     "topi",
+     "putih",
+     "ini"
+    ]
+   ],
+   [
+    "P",
+    "Chez un vendeur, dis que tu veux cette chemise rouge, avec ini.",
+    [
+     "Saya mau kemeja merah ini",
+     "Aku mau kemeja merah ini"
+    ],
+    "Ini suit le groupe nominal entier kemeja merah.",
+    []
+   ]
+  ]
+ },
+ "2-1": {
+  "intro": [
+   "Relier des idées en distinguant choix, opposition, cause, résultat, temps et qualification.",
+   "Au restaurant, tu hésites entre deux boissons. Ensuite tu expliques que tu prends le repas à l’hôtel parce qu’il est tard. Chaque lien guide l’interprétation.",
+   "Dan additionne, atau propose une alternative, tetapi oppose et relie deux éléments, notamment deux propositions. Tapi est courant dans la conversation. Namun sert typiquement de connecteur en tête d’une nouvelle phrase dans le style soigné.",
+   "Karena introduit la cause, jadi le résultat ou la conclusion dans les exemples de ce chapitre. Avec karena, la proposition de cause peut aussi passer en tête. Ketika situe un événement au moment d’un autre.",
+   "Yang introduit entre autres une relative qui précise l’entité dont on parle : buku yang merah. Bahasa le regroupe ici avec les mots de liaison pour faciliter les comparaisons, avec un fonctionnement différent de dan ou atau.",
+   "En conversation, tapi en début de prise de parole est fréquent. Dans un texte soigné, namun correspond à « cependant » et prend une virgule quand il ouvre une nouvelle phrase. Garde la ponctuation des exemples comme repère."
+  ],
+  "table": [
+   [
+    "Choix",
+    "A atau B",
+    "Kopi atau teh?"
+   ],
+   [
+    "Opposition",
+    "P, tetapi Q ; P. Namun, Q.",
+    "Saya mau datang, tetapi saya tidak bisa."
+   ],
+   [
+    "Cause et conséquence",
+    "P karena cause ; cause, jadi P",
+    "Saya ke hotel karena saya mau tidur."
+   ],
+   [
+    "Temps",
+    "P ketika Q",
+    "Saya membaca ketika dia datang."
+   ],
+   [
+    "Qualification",
+    "nom + yang + précision",
+    "buku yang merah"
+   ]
+  ],
+  "examples": [
+   [
+    "Kopi atau teh?",
+    "Café ou thé ?",
+    "Atau propose un choix."
+   ],
+   [
+    "Saya mau kopi dan teh.",
+    "Je voudrais du café et du thé.",
+    "Dan cumule les deux."
+   ],
+   [
+    "Saya mau datang, tapi saya tidak bisa.",
+    "Je veux venir, mais je ne peux pas.",
+    "Tapi marque l’opposition."
+   ],
+   [
+    "Saya mau datang. Namun, saya tidak bisa.",
+    "Je veux venir. Cependant, je ne peux pas.",
+    "Namun ouvre ici la seconde phrase."
+   ],
+   [
+    "Saya pulang karena saya mau tidur.",
+    "Je rentre parce que je veux dormir.",
+    "La cause suit karena."
+   ],
+   [
+    "Saya mau tidur, jadi saya pulang.",
+    "Je veux dormir, donc je rentre.",
+    "Le résultat suit jadi."
+   ],
+   [
+    "Saya membaca ketika dia datang.",
+    "Je lisais quand il ou elle est arrivé(e).",
+    "Ketika situe l’action."
+   ],
+   [
+    "Saya mau buku yang merah.",
+    "Je veux le livre qui est rouge.",
+    "Yang rattache la qualité à buku."
+   ]
+  ],
+  "frames": [
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "pulang"
+    ],
+    [
+     "m",
+     "karena"
+    ],
+    [
+     "c",
+     "saya mau tidur"
+    ],
+    "Le retour est présenté d’abord, puis sa cause."
+   ],
+   [
+    [
+     "m",
+     "Karena"
+    ],
+    [
+     "c",
+     "saya mau tidur,"
+    ],
+    [
+     "s",
+     "saya"
+    ],
+    [
+     "v",
+     "pulang"
+    ],
+    "La cause peut être placée en tête avec karena."
+   ],
+   [
+    [
+     "s",
+     "Saya"
+    ],
+    [
+     "v",
+     "mau tidur,"
+    ],
+    [
+     "m",
+     "jadi"
+    ],
+    [
+     "c",
+     "saya pulang"
+    ],
+    "La cause vient d’abord, puis jadi introduit le résultat."
+   ]
+  ],
+  "refs": "7.1.5.4.5 ; 8.2.2.1 ; 8.2.2.3 ; 8.2.2.4",
+  "depth": [
+   "Pour passer de « parce que » à « donc », conserve les deux faits mais change le rôle du lien. Dans P karena Q, on donne P puis la cause Q. Dans Q, jadi P, l’ordre des faits s’inverse. Dans Karena Q, P, on place la cause en tête sans changer la nature du lien.",
+   "Évite de traiter tous les liens comme interchangeables. Dan et atau peuvent relier directement deux boissons. Ketika demande ici une proposition qui fixe un moment. Yang rattache ce qui suit à une entité, par exemple dans buku yang kamu baca (« le livre que tu lis »).",
+   "Avant d’ajouter une conjonction, verbalise le rapport en français : choix, addition, contraste, cause, résultat ou temps. Vérifie ensuite la portée. Dans Saya mau kopi atau teh, atau relie les boissons. Dans Saya mau kopi, tapi dia mau teh, tapi oppose les choix de deux personnes."
+  ],
+  "exercises": [
+   [
+    "O",
+    "Kopi dan teh / Kopi atau teh. Quelle offre laisse un choix entre deux boissons ?",
+    [
+     "Kopi atau teh",
+     "Kopi dan teh",
+     "Les deux"
+    ],
+    "Atau propose une alternative. Dan présente les deux boissons ensemble.",
+    [
+     "kopi",
+     "dan",
+     "teh",
+     "atau"
+    ]
+   ],
+   [
+    "N",
+    "Saya pulang karena saya mau tidur. Quel fait explique le retour ?",
+    [
+     "L’envie de dormir",
+     "Le retour",
+     "Les deux ont le même rôle"
+    ],
+    "La cause vient après karena dans cette phrase.",
+    [
+     "saya",
+     "pulang",
+     "karena",
+     "mau",
+     "tidur"
+    ]
+   ],
+   [
+    "C",
+    "Construis « Je rentre parce que je veux dormir », avec la cause en second.",
+    [
+     "Saya pulang karena saya mau tidur"
+    ],
+    "Karena introduit la proposition de cause.",
+    []
+   ],
+   [
+    "T",
+    "« Saya pulang karena saya mau tidur. » Mets la cause en tête, en gardant karena.",
+    [
+     "Karena saya mau tidur, saya pulang"
+    ],
+    "La proposition introduite par karena peut être placée avant la principale.",
+    [
+     "saya",
+     "pulang",
+     "karena",
+     "mau",
+     "tidur"
+    ]
+   ],
+   [
+    "E",
+    "« Saya mau tidur, atau saya pulang. » Corrige le connecteur pour exprimer la conséquence.",
+    [
+     "Saya mau tidur, jadi saya pulang"
+    ],
+    "Jadi introduit ce qui découle de l’envie de dormir.",
+    [
+     "saya",
+     "mau",
+     "tidur",
+     "atau",
+     "pulang"
+    ]
+   ],
+   [
+    "J",
+    "Justifie le choix de « ketika » dans « Saya membaca ketika dia datang ».",
+    [
+     "Ketika situe la lecture au moment de l’arrivée."
+    ],
+    "Vérifie que le rapport exprimé est temporel.",
+    [
+     "saya",
+     "membaca",
+     "ketika",
+     "dia",
+     "datang"
+    ]
+   ],
+   [
+    "P",
+    "Tu proposes au choix du thé ou de l’eau, en trois mots.",
+    [
+     "Teh atau air",
+     "Air atau teh"
+    ],
+    "Atau relie les deux options.",
+    []
+   ],
+   [
+    "M",
+    "Tu veux une chemise et tu précises que c’est celle qui est rouge. Emploie yang.",
+    [
+     "Saya mau kemeja yang merah",
+     "Aku mau kemeja yang merah"
+    ],
+    "Yang rattache merah au vêtement que tu sélectionnes.",
+    []
+   ],
+   [
+    "R",
+    "Reformule « Saya mau datang, tapi saya tidak bisa » en deux phrases, avec namun.",
+    [
+     "Saya mau datang. Namun, saya tidak bisa"
+    ],
+    "Namun ouvre la seconde phrase et prend une virgule dans cet emploi.",
+    [
+     "saya",
+     "mau",
+     "datang",
+     "tapi",
+     "tidak",
+     "bisa"
+    ]
+   ],
+   [
+    "P",
+    "Dis que tu lis au moment où Tini arrive, avec ketika.",
+    [
+     "Saya membaca ketika Tini datang",
+     "Ketika Tini datang, saya membaca"
+    ],
+    "Ketika introduit l’événement qui sert de repère.",
+    []
+   ]
+  ]
+ }
+};
+const manualLevels = ['Compréhension', 'Application', 'Raisonnement', 'Autonomie'];
+const manualKinds = {
+ O: ['Observation et déduction', 0], N: ['Comparaison et nuances', 0],
+ C: ['Construction', 1], T: ['Transformation', 1],
+ E: ['Détection et correction', 2], J: ['Justification', 2],
+ P: ['Production autonome', 3], M: ['Mise en situation', 3], R: ['Réinvestissement', 3]
+};
+const manualGrammarUrl = 'https://repositori.kemendikdasmen.go.id/16351/';
+const manualBipaUrl = 'https://repositori.kemendikdasmen.go.id/19081/1/Umum%20BIPA%201.pdf';
+const manualRoles = {s:'Sujet', v:'Verbe', c:'Complément', m:'Mécanisme'};
+const manualScheme = Object.entries(manualRoles)
+ .map(([role, label]) => `<span class="bm-token bm-${role}">${label}</span>`).join(' ');
+const manualRules = GRAMMAR.slice(0, 10);
+let manualTab = 'fiches';
+let manualQuestion = null;
+let manualAnimation = 0;
+let manualRecent = [];
+const manualRuleKey = g => `${g.s}-${g.u}`;
+const manualNormalize = value => value.toLowerCase().normalize('NFC').replace(/[.,!?;:]+/g, ' ').trim().replace(/\s+/g, ' ');
+const manualWords = value => manualNormalize(value).match(/[\p{L}]+(?:-[\p{L}]+)*/gu) || [];
+
+function manualSection(title, body, className = '') {
+ return `<details class="bm-fold ${className}"><summary>${title}</summary><div class="bm-body">${body}</div></details>`;
+}
+function manualTokens(frame) {
+ return frame.slice(0, -1).map(([role, word]) =>
+  `<span class="bm-token bm-${role}">${esc(word)}</span>`).join(' ');
+}
+function manualOpen(view, key) {
+ grammarView(view);
+ const selector = grammarEl(view === 'animation' ? 'bmAnimRule' : 'bmRule');
+ selector.value = key;
+ if (view === 'animation') manualSetAnimation(0);
+ else manualResetExercise();
+ grammarEl(view === 'animation' ? 'grammarAnimations' : 'bmAtelier').scrollIntoView({block:'start'});
+}
+function manualChapter(g, open) {
+ const key = manualRuleKey(g), ch = manualData[key];
+ const table = `<table class="bm-table"><thead><tr><th>Usage</th><th>Construction</th><th>Exemple</th></tr></thead><tbody>${
+  ch.table.map(row => `<tr>${row.map((cell, i) => `<td${i === 2 ? ' lang="id"' : ''}>${esc(cell)}</td>`).join('')}</tr>`).join('')
+ }</tbody></table>`;
+ const examples = ch.examples.map(([phrase, translation, note]) =>
+  `<div class="grammarExample"><div class="idLine" lang="id">${esc(phrase)}</div><div>${esc(translation)}</div><small>${esc(note)}</small></div>`).join('');
+ const sections = ch.refs.split(';').map(s => s.trim());
+ const ruleRefs = sections.filter(s => s !== 'bipa');
+ const refs = [
+  ruleRefs.length ? `<p><a href="${manualGrammarUrl}" target="_blank" rel="noopener">Tata Bahasa Baku Bahasa Indonesia, 4e éd. (2017)</a> · § ${esc(ruleRefs.join(' ; '))}.</p>` : '',
+  sections.includes('bipa') ? `<p><a href="${manualBipaUrl}" target="_blank" rel="noopener">Sahabatku Indonesia BIPA 1 (2019)</a> · ${{'1-2':'unité 2, Perkenalan','1-4':'unité 1, Salam','1-6':'unité 9, Arah, Letak, dan Lokasi','1-8':'unité 3, Keluargaku'}[key]}.</p>` : ''
+ ].join('');
+ return `<details class="bm-chapter" ${open ? 'open' : ''}>
+ <summary>${esc(g.t)}</summary><div class="bm-body">
+ <p><b>Objectif</b> · ${esc(ch.intro[0])}</p>
+ <p>${esc(ch.intro[1])}</p>
+ <div class="bm-example" lang="id">${manualTokens(ch.frames[0])}</div>
+ <small>${esc(ch.frames[0].at(-1))}</small>
+ ${manualSection('Construction et emploi', `<p>${esc(ch.intro[2])}</p><p>${esc(ch.intro[3])}</p>${table}`)}
+ ${manualSection('Exemples commentés', examples)}
+ ${manualSection('Pour aller plus loin', ch.depth.map(text => `<p>${esc(text)}</p>`).join(''))}
+ ${manualSection('Pièges, variantes et nuances', `<p>${esc(ch.intro[4])}</p>`, 'bm-trap')}
+ ${manualSection('À l’oral', `<p>${esc(ch.intro[5])}</p>`, 'bm-oral')}
+ ${manualSection('Références', refs)}
+ <div class="bm-actions"><button type="button" onclick="manualOpen('animation','${key}')">Animer</button><button type="button" onclick="manualOpen('atelier','${key}')">S’exercer</button></div>
+ </div></details>`;
+}
+function manualOptions() {
+ return manualRules.map(g => `<option value="${manualRuleKey(g)}">${esc(g.t)}</option>`).join('');
+}
+function manualSetAnimation(index) {
+ const key = grammarEl('bmAnimRule').value;
+ const frames = manualData[key].frames;
+ manualAnimation = Math.max(0, Math.min(frames.length - 1, index));
+ const frame = frames[manualAnimation];
+ const stage = grammarEl('bmFrame');
+ const oldPositions = new Map(Array.from(stage.querySelectorAll('.bm-token'), token =>
+  [token.textContent.toLowerCase(), token.getBoundingClientRect()]));
+ stage.innerHTML = `<div class="bm-example" lang="id">${manualTokens(frame)}</div><p>${esc(frame.at(-1))}</p>`;
+ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  stage.querySelectorAll('.bm-token').forEach(token => {
+   if (!token.animate) return;
+   const before = oldPositions.get(token.textContent.toLowerCase());
+   const after = token.getBoundingClientRect();
+   const initial = before ? {transform: `translate(${before.left - after.left}px,${before.top - after.top}px)`} :
+    {opacity: 0, transform:'translateY(5px)'};
+   token.animate([initial, {opacity:1, transform:'translate(0,0)'}], {duration:230, easing:'ease-out'});
+  });
+ }
+ grammarEl('bmStep').textContent = `${manualAnimation + 1} / ${frames.length}`;
+ grammarEl('bmBack').disabled = manualAnimation === 0;
+ grammarEl('bmForward').disabled = manualAnimation === frames.length - 1;
+}
+
+function manualKnownWords() {
+ const known = new Set(verifiedSessionVocabulary().flatMap(manualWords));
+ return word => known.has(word) || (
+  /^(pensil|anjing|bola)(ku|mu|nya)$/.test(word) &&
+  known.has(word.replace(/(ku|mu|nya)$/, ''))
+ );
+}
+function manualAvailable(exercise, wordKnown) {
+ const [kind, , answers, , required] = exercise;
+ const fixedResponse = ['J','O','N'].includes(kind);
+ return required.every(wordKnown) && (fixedResponse || answers.some(answer => manualWords(answer).every(wordKnown)));
+}
+function manualEvidence(key, index) {
+ return grammarState[`manuel/${key}/${index}`] || {};
+}
+function manualRank(key, index) {
+ const state = manualEvidence(key, index);
+ if (state.ok === false) return 0;
+ if (!state.lastReviewed) return 1;
+ return Date.now() - Date.parse(state.lastReviewed) >= 7 * 86400000 ? 2 : 3;
+}
+function manualCandidates() {
+ const rule = grammarEl('bmRule').value, level = grammarEl('bmLevel').value;
+ const wordKnown = manualKnownWords();
+ return manualRules.flatMap(g => {
+  const key = manualRuleKey(g);
+  if (rule && rule !== key) return [];
+  return manualData[key].exercises.map((ex, index) => ({key, ex, index}))
+   .filter(({ex}) => (level === '' || manualKinds[ex[0]][1] === +level) && manualAvailable(ex, wordKnown));
+ });
+}
+function manualResetExercise() {
+ manualQuestion = null;
+ manualNext();
+}
+function manualNext() {
+ const list = manualCandidates();
+ let pool = list.filter(({key, index}) => !manualRecent.includes(`${key}/${index}`));
+ if (!pool.length) pool = list.filter(item => !manualQuestion || item.key !== manualQuestion.key || item.index !== manualQuestion.index);
+ if (!pool.length) pool = list;
+ pool.sort((a, b) => {
+  const rank = manualRank(a.key, a.index) - manualRank(b.key, b.index);
+  if (rank) return rank;
+  if (manualRank(a.key, a.index) === 1) return manualKinds[a.ex[0]][1] - manualKinds[b.ex[0]][1];
+  return String(manualEvidence(a.key, a.index).lastReviewed).localeCompare(String(manualEvidence(b.key, b.index).lastReviewed));
+ });
+ manualQuestion = pool[0] || null;
+ if (manualQuestion) {
+  manualRecent.push(`${manualQuestion.key}/${manualQuestion.index}`);
+  manualRecent = manualRecent.slice(-3);
+ }
+ manualRenderExercise();
+}
+function manualShuffle(array) {
+ const items = [...array];
+ for (let i = items.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [items[i], items[j]] = [items[j], items[i]];
+ }
+ return items;
+}
+function manualRenderExercise() {
+ const zone = grammarEl('bmQuestion');
+ if (!manualQuestion) {
+  zone.innerHTML = '<p>Aucun exercice proposé pour ce filtre avec ton vocabulaire actuel.</p>';
+  return;
+ }
+ const q = manualQuestion, [kind, prompt] = q.ex;
+ const [label, level] = manualKinds[kind];
+ const title = manualRules.find(g => manualRuleKey(g) === q.key).t;
+ const wordKnown = manualKnownWords();
+ q.answers = ['J','O','N'].includes(kind) ? q.ex[2] :
+  q.ex[2].filter(answer => manualWords(answer).every(wordKnown));
+ const choice = kind === 'O' || kind === 'N';
+ const assembly = kind === 'C';
+ const tiles = assembly ? manualShuffle(q.answers[0].split(' ')) : [];
+ if (tiles.length > 1 && tiles.join(' ') === q.answers[0]) tiles.push(tiles.shift());
+ const control = choice ? `<div class="bm-choices">${manualShuffle(q.answers.map((_, i) => i)).map(i =>
+  `<button type="button" onclick="manualCheck(${i})">${esc(q.answers[i])}</button>`).join('')}</div>` :
+  assembly ? `<div class="bm-example" id="bmAssembly" lang="id" aria-live="polite"></div><div class="bm-actions">${tiles.map(tile =>
+   `<button type="button" lang="id" onclick="manualTile(this)">${esc(tile)}</button>`).join('')}</div><div class="bm-actions"><button type="button" onclick="manualClearTiles()">Effacer</button><button type="button" onclick="manualCheck()">Vérifier</button></div>` :
+  `<label for="bmAnswer">${kind === 'J' ? 'Ta justification en français' : 'Ta réponse en indonésien'}</label>
+   <textarea id="bmAnswer" rows="2" lang="${kind === 'J' ? 'fr' : 'id'}" spellcheck="false" autocapitalize="off"></textarea>
+   <button type="button" onclick="manualCheck()">${kind === 'J' ? 'Comparer au raisonnement proposé' : 'Vérifier'}</button>`;
+ zone.innerHTML = `<p class="small">${esc(title)} · ${manualLevels[level]} · ${label}</p><h3>${esc(prompt)}</h3>
+  <div id="bmControls">${control}<button class="bm-model" type="button" onclick="manualCheck(null, true)">Voir le modèle</button></div>
+  <div id="bmFeedback" aria-live="polite"></div><div id="bmSelf"></div>`;
+}
+function manualTile(button) {
+ const tile = document.createElement('span');
+ tile.textContent = button.textContent;
+ tile.className = 'bm-token bm-m';
+ grammarEl('bmAssembly').append(tile);
+ button.disabled = true;
+ button.dataset.tileUsed = 'true';
+}
+function manualClearTiles() {
+ grammarEl('bmAssembly').replaceChildren();
+ grammarEl('bmControls').querySelectorAll('[data-tile-used]').forEach(button => {
+  button.disabled = false;
+  delete button.dataset.tileUsed;
+ });
+}
+function manualCheck(selected, reveal = false) {
+ const q = manualQuestion;
+ if (!q || q.checked) return;
+ const [kind, , , why] = q.ex;
+ const feedback = grammarEl('bmFeedback'), controls = grammarEl('bmControls');
+ const choice = ['O','N'].includes(kind);
+ const assembly = grammarEl('bmAssembly');
+ const actual = assembly ? Array.from(assembly.children).map(x => x.textContent).join(' ') :
+  (grammarEl('bmAnswer') || {}).value || '';
+ if (!reveal && !choice && !actual.trim()) {
+  feedback.textContent = 'Essaie une réponse ou ouvre le modèle.';
+  return;
+ }
+ q.checked = true;
+ controls.querySelectorAll('textarea,button').forEach(input => input.disabled = true);
+ const matched = choice ? selected === 0 : q.answers.some(a => manualNormalize(a) === manualNormalize(actual));
+ const self = !reveal && (kind === 'J' || (!choice && kind !== 'C' && !matched));
+ const heading = reveal ? 'Modèle' : self ? 'Compare avec ta réponse' : matched ? 'Réponse correcte' : 'À reprendre';
+ feedback.innerHTML = `<div class="grammarBox ${!reveal && !self && !matched ? 'bm-trap' : ''}">
+  <b>${heading}</b><p ${!choice && kind !== 'J' ? 'lang="id"' : ''}>${esc((choice ? q.answers.slice(0, 1) : q.answers).join(' / '))}</p><p>${esc(why)}</p>
+  ${self && kind !== 'J' ? '<p>Vérifie le sens demandé, la structure et le registre. Une variante correcte peut différer du modèle.</p>' : ''}
+ </div>`;
+ if (self) {
+  grammarEl('bmSelf').innerHTML = '<div class="bm-actions"><button type="button" onclick="manualRecord(true)">Ma réponse respecte la consigne</button><button type="button" onclick="manualRecord(false)">Je dois revoir ce point</button></div>';
+ } else manualRecord(!reveal && matched);
+}
+function manualRecord(ok) {
+ const q = manualQuestion;
+ if (!q || q.recorded) return;
+ q.recorded = true;
+ const key = `manuel/${q.key}/${q.index}`;
+ const previous = manualEvidence(q.key, q.index);
+ const now = new Date().toISOString();
+ const date = new Date(now);
+ const day = new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+ const days = ok ? [...new Set([...(previous.days || []), day])].slice(-14) : [];
+ grammarState[key] = {ok, lastReviewed: now, days};
+ saveGrammarState();
+ grammarEl('bmSelf').innerHTML = '<button type="button" onclick="manualNext()">Exercice suivant</button>';
+ manualRenderMastery();
+}
+function manualRenderMastery() {
+ grammarEl('bmMastery').innerHTML = manualRules.map(g => {
+  const key = manualRuleKey(g);
+  const levels = [0, 0, 0, 0], sessions = new Set();
+  const evidence = manualData[key].exercises.map(([kind], index) => {
+   const result = manualEvidence(key, index);
+   if (result.ok) {
+    levels[manualKinds[kind][1]]++;
+    (result.days || []).forEach(day => sessions.add(day));
+   }
+   return result;
+  }).filter(r => r.lastReviewed);
+  const successes = levels.reduce((a,b) => a+b,0);
+  const fragile = evidence.filter(r => !r.ok).length;
+  const mastered = !fragile && successes >= 7 && levels[3] >= 2 && levels.every(Boolean) && sessions.size >= 2;
+  const status = !evidence.length ? 'À découvrir' : mastered ? 'Maîtrisée' :
+   successes >= 3 && fragile < 3 ? 'En progression' : 'À consolider';
+  const pastAttempts = GRAMMAR_QUESTIONS
+   .filter(q => manualRuleKey(q) === key)
+   .reduce((count, q) => count + (Number(grammarState[q.key]?.times) || 0), 0);
+  const due = evidence.filter(r => r.ok && Date.now() - Date.parse(r.lastReviewed) >= 7 * 86400000).length;
+  return `<div class="grammarExample"><b>${esc(g.t)}</b><p>${status} · ${successes}/10 exercices validés${fragile ? ` · ${fragile} à consolider` : ''}${due ? ` · ${due} à réactiver` : ''}</p>
+  <div class="small">${manualLevels.map((label,i) => `${label} ${levels[i]}/${i === 3 ? 4 : 2}`).join(' · ')}</div>
+  ${pastAttempts ? `<p class="small">Historique V6.95 · ${pastAttempts} réponse(s)</p>` : ''}
+  <button type="button" onclick="manualOpen('atelier','${key}')">S’exercer</button></div>`;
+ }).join('');
+}
+function manualInit() {
+ grammarEl('bmLibraryLegend').innerHTML = manualScheme;
+ grammarEl('bmRule').insertAdjacentHTML('beforeend', manualOptions());
+ grammarEl('bmAnimRule').innerHTML = manualOptions();
+ grammarEl('bmLegend').innerHTML = manualScheme;
+ manualSetAnimation(0);
+}
+
 function grammarLesson(g){let u=CURRICULUM.find(x=>x.s===g.s&&x.u===g.u);if(!u)return 1;let guide=grammarGuide(g);let words=(g.words||[g.model,g.answer,g.prompt,...(g.choices||[])].filter(Boolean).join(" ")||((guide||{}).examples||[]).map(e=>e[0]).join(' ')).toLowerCase().match(/[\p{L}-]+/gu)||[];let bucket=1;for(let w of words){let i=u.lessons.findIndex(ls=>ls.some(x=>clean(x)===clean(w)));if(i>=0)bucket=Math.max(bucket,i+1)}if(!g.words&&!g.stage)bucket=u.lessons.length;for(let l=1;l<=realLessonCount(u);l++)if(vocabBucketForActualLesson(u,l)>=bucket)return l;return realLessonCount(u)}
 function isUnitReached(g){return g.s<progress.s||(g.s===progress.s&&(g.u<progress.u||(g.u===progress.u&&progress.l>=grammarLesson(g))))}
 function recentGrammarFocus(){return GRAMMAR.filter(isUnitReached)}
@@ -3147,8 +5942,8 @@ function renderGrammar(){
  let searchEl=document.getElementById('grammarSearch'),
      infoEl=document.getElementById('grammarSearchInfo'),
      query=clean((searchEl||{}).value||''),
-     reached=GRAMMAR.filter(isUnitReached),
-     filtered=reached.filter(g=>!query||grammarSearchText(g,grammarGuide(g)).includes(query));
+     reached=GRAMMAR,
+     filtered=reached.filter(g=>!query||(grammarSearchText(g,grammarGuide(g)).includes(query)|| (manualData[manualRuleKey(g)] && clean(JSON.stringify(manualData[manualRuleKey(g)])).includes(query))));
 
  if(infoEl){
   infoEl.textContent=query
@@ -3165,6 +5960,7 @@ function renderGrammar(){
   let guide=grammarGuide(g),key=`${g.s}-${g.u}`,active=g.s===cur.s&&g.u===cur.u;
   let tag=active?'<span class="grammarCurrentTag">● En cours</span>':'';
   let openNow=active||!!query;
+  if(manualData[key])return manualChapter(g,openNow);
 
   if(!guide){
    return `<details ${openNow?'open':''}>
@@ -3179,7 +5975,7 @@ function renderGrammar(){
     <div class="idLine">${esc(e[0])}</div>
     <div class="small">${esc(e[1])}</div>
    </div>`).join('');
-  let miniHtml=renderGrammarMini(key);
+  let miniHtml=isUnitReached(g)?renderGrammarMini(key):"";
 
   return `<details ${openNow?'open':''}>
    <summary>S${g.s} U${g.u} L${grammarLesson(g)} · ${esc(g.t)} ${tag}</summary>
@@ -3229,14 +6025,24 @@ function cancelGrammarAuto(){
  if(grammarAutoTimer){clearTimeout(grammarAutoTimer);grammarAutoTimer=null}
 }
 
-function grammarView(v){cancelGrammarAuto();for(let [id,name] of [['grammarFiches','fiches'],['grammarAtelier','atelier'],['grammarMastery','maitrise']])document.getElementById(id).hidden=v!==name;renderGrammarGameProgress()}
+function grammarView(v){
+ cancelGrammarAuto();
+ manualTab = v;
+ for (const [id, name] of [['grammarFiches','fiches'], ['grammarAtelier','atelier'], ['grammarMastery','maitrise'], ['grammarAnimations','animation']]) {
+  grammarEl(id).hidden = v !== name;
+ }
+ document.querySelectorAll('#grammar > .grammar > .grammarNav:first-child button').forEach((button, i) =>
+  button.setAttribute('aria-pressed', String(['fiches','animation','atelier','maitrise'][i] === v)));
+ if(v === 'atelier' && !manualQuestion) manualNext();
+ renderGrammarGameProgress();
+}
 function grammarEl(id){return document.getElementById(id)}
 
 function grammarQuestionCandidates(){
  let mode=(grammarEl('grammarGameMode')||{}).value||'mix';
  let stage=(grammarEl('grammarGameStage')||{}).value||'all';
  let cur=currentUnit();
- let a=GRAMMAR_QUESTIONS.filter(isUnitReached);
+ let a=GRAMMAR_QUESTIONS.filter(q=>!manualData[manualRuleKey(q)]&&isUnitReached(q));
  if(mode==='current')a=a.filter(q=>q.s===cur.s&&q.u===cur.u);
  if(mode==='due')a=a.filter(q=>grammarDue(q.key));
  if(stage!=='all')a=a.filter(q=>q.stage===stage);
@@ -3385,9 +6191,13 @@ function manualGrammarResult(ok){
 
 function renderGrammarGameProgress(){
  let el=grammarEl('grammarGameProgress');if(!el)return;
- let reached=GRAMMAR_QUESTIONS.filter(isUnitReached);
+ let reached=GRAMMAR_QUESTIONS.filter(q=>!manualData[manualRuleKey(q)]&&isUnitReached(q));
+ manualRenderMastery();
+ grammarEl('bmLegacyAtelier').hidden = !reached.length;
+ grammarEl('bmLegacyMastery').hidden = !reached.length;
+ el.hidden = !reached.length || manualTab !== 'maitrise';
  let keys=[...new Set(reached.map(q=>q.key))];
- let mastery=grammarEl("grammarMastery");if(mastery)mastery.innerHTML=keys.map(k=>{let q=reached.find(x=>x.key===k),g=GRAMMAR.find(x=>x.s===q.s&&x.u===q.u),st=grammarStateFor(k);return `<div class="grammarExample"><b>${esc(g.t)}</b> · ${esc(grammarLabel(k))}<progress max="100" value="${Number(st.strength)||0}"></progress></div>`}).join("");
+ let mastery=grammarEl("bmOldMastery");if(mastery)mastery.innerHTML=keys.map(k=>{let q=reached.find(x=>x.key===k),g=GRAMMAR.find(x=>x.s===q.s&&x.u===q.u),st=grammarStateFor(k);return `<div class="grammarExample"><b>${esc(g.t)}</b> · ${esc(grammarLabel(k))}<progress max="100" value="${Number(st.strength)||0}"></progress></div>`}).join("");
  let due=keys.filter(grammarDue).length,
      solid=keys.filter(k=>grammarLabel(k)==='Solide').length,
      fragile=keys.filter(k=>grammarLabel(k)==='Fragile').length;
@@ -3526,7 +6336,7 @@ function manualGameResult(ok){
 }
 function recordGame(ok){let i=words.indexOf(gameWord);if(i<0)return;if(ok){words[i].gameRight=Number(words[i].gameRight||0)+1;applySuccess(words[i],'game')}else{words[i].gameWrong=Number(words[i].gameWrong||0)+1;applyFailure(words[i],'game')}saveWords()}
 
-function exportJSON(){let payload={version:'6.62',words,progress,state:captureSyncState(),exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='bahasa_v6_62_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function exportJSON(){let payload={version:'6.96',words,progress,state:captureSyncState(),exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='bahasa_v6_62_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function importBase(e){
  let f=e.target.files[0];if(!f)return;let r=new FileReader();
  r.onload=()=>{
@@ -3588,7 +6398,7 @@ function dataHealth(){
  }
  return {units,lessons,words:ids.length,missingFrench:missingFr.length};
 }
-function renderAll(){stats();renderHome();renderMasterySummary();renderPriorities();renderGrammar();renderGrammarGameProgress();renderList();renderMigrationInfo();updateReturnSessionBanner();syncUiFromConfig()}
+function renderAll(){if(manualTab==='atelier'&&(!manualQuestion||!manualAvailable(manualQuestion.ex,manualKnownWords())))manualResetExercise();stats();renderHome();renderMasterySummary();renderPriorities();renderGrammar();renderGrammarGameProgress();renderList();renderMigrationInfo();updateReturnSessionBanner();syncUiFromConfig()}
 function activateTab(name){
  let panel=document.getElementById(name);
  if(!panel)return false;
@@ -3704,9 +6514,12 @@ function expressReset(){exSession={good:0,hard:0,forgot:0,total:0};exRecent=[];e
 setTimeout(expressReset,0);
 
 
+manualInit();
+grammarView('fiches');
+
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261129.695';
+const BAHASA_BUILD='20261129.696';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
