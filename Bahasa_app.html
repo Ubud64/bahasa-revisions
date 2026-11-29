@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.89 · Navigation rétractable</title>
-<meta name="bahasa-build" content="20261129.689">
+<title>Bahasa — V6.90 · Navigation rétractable</title>
+<meta name="bahasa-build" content="20261129.690">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -582,7 +582,7 @@ body{
 </style>
 <style>.tidyFold>summary{cursor:pointer;font-weight:700;padding:8px 0}.tidyFold .tidyInner{padding:10px 0}.tidyFold .toolbar{margin-top:8px}#vocab>.card:first-of-type .toolbar{padding-right:40px}#home #progressTitle{padding-right:40px}#review .simpleImportBox textarea{min-height:110px}</style>
 <style>
-/* V6.89: tiroir de navigation */
+/* V6.90: tiroir de navigation */
 .navDrawer{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;margin:4px 0;background:var(--bg);border-radius:0 0 14px 14px;box-shadow:0 5px 8px -7px #555}
 .navDrawer .tabs{display:none;margin:0;padding:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
 .navDrawer.open .tabs{display:grid;animation:drawerIn .16s ease-out}
@@ -619,7 +619,7 @@ body.navMenuOpen{overflow:hidden}
  <button class="tab" data-tab="immersion" type="button" onclick="activateTab('immersion')" style="--tile:#087D83"><span class="tileIcon" aria-hidden="true">🌏</span><span>Immersion</span></button>
  <button class="tab" data-tab="review" type="button" onclick="activateTab('review')" style="--tile:#A44772"><span class="tileIcon" aria-hidden="true">📋</span><span>Bilan</span></button>
  <button class="tab" data-tab="grammar" type="button" onclick="activateTab('grammar')" style="--tile:#5257A5"><span class="tileIcon" aria-hidden="true">📖</span><span>Grammaire</span></button>
- <button class="tab active" data-tab="games" type="button" onclick="activateTab('games')" style="--tile:#B56816"><span class="tileIcon" aria-hidden="true">🎮</span><span>Jeux</span></button>
+ <button class="tab active" data-tab="games" type="button" onclick="activateTab('games')" style="--tile:#B56816"><span class="tileIcon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" style="display:block" aria-hidden="true"><rect x="8" y="10" width="34" height="44" rx="5" fill="white" opacity=".55" transform="rotate(-15 25 32)"/><rect x="24" y="6" width="34" height="44" rx="5" fill="white"/><text x="41" y="23" font-size="13" font-weight="800" fill="#B56816" text-anchor="middle">ID</text><path d="M30 28H52" stroke="#B56816" stroke-width="1.5"/><text x="41" y="41" font-size="13" font-weight="800" fill="#B56816" text-anchor="middle">FR</text></svg></span><span>Flashcards</span></button>
  <button class="tab" data-tab="vocab" type="button" onclick="activateTab('vocab')" style="--tile:#387D46"><span class="tileIcon" aria-hidden="true">🔤</span><span>Vocabulaire</span></button>
  <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')" style="--tile:#526B7D"><span class="tileIcon" aria-hidden="true">💾</span><span>Sauvegarde</span></button>
 <button class="navMenuClose" id="navMenuClose" type="button">⌃ Refermer</button></div><button id="navHandle" type="button" aria-expanded="false" aria-controls="navTabs"><span class="grip" aria-hidden="true"></span><span>ONGLETS <span id="navArrow" aria-hidden="true">⌄</span></span></button></nav>
@@ -862,7 +862,7 @@ body.navMenuOpen{overflow:hidden}
 <div id="priorities"></div>
 </div>
 </section>
-<section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de laisser les Jeux automatiser la notion.</p></div></details>
+<section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de utiliser les Flashcards pour mémoriser le vocabulaire.</p></div></details>
 <div class="card grammar">
 <h3>🧠 Grammaire progressive</h3>
 <div class="grammarSearchBox">
@@ -894,7 +894,7 @@ body.navMenuOpen{overflow:hidden}
 
 </div>
 </section>
-<section class="panel" id="vocab"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les mots personnels sont utilisables immédiatement dans les séances et les jeux, sans modifier la progression Duolingo.</p><p class="note">Comme dans l’ancienne version : <b>une ligne = français; indonésien</b>. Exemple :<br/>discuter; ngobrol<br/>faire attention; hati-hati</p><p class="note">Bahasa vérifie chaque mot contre toute la base. Un mot déjà présent n’est jamais dupliqué. S’il appartient au référentiel Duolingo, son entrée canonique est utilisée.</p></div></details>
+<section class="panel" id="vocab"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les mots personnels sont utilisables immédiatement dans les séances et les Flashcards, sans modifier la progression Duolingo.</p><p class="note">Comme dans l’ancienne version : <b>une ligne = français; indonésien</b>. Exemple :<br/>discuter; ngobrol<br/>faire attention; hati-hati</p><p class="note">Bahasa vérifie chaque mot contre toute la base. Un mot déjà présent n’est jamais dupliqué. S’il appartient au référentiel Duolingo, son entrée canonique est utilisée.</p></div></details>
 <div class="card"><div class="toolbar"><input id="search" oninput="renderList()" placeholder="Rechercher un mot…"/><select id="statusFilter" onchange="renderList()"><option value="">Tous accessibles</option><option value="personal">Vocabulaire personnel</option><option value="target">Cible actuelle</option><option value="fragile">Fragiles</option><option value="due">À revoir maintenant</option><option value="consolidate">À consolider</option><option value="progressing">En progrès</option><option value="solid">Solides</option><option value="seen">Déjà travaillés</option><option value="unseen">Jamais travaillés</option></select></div></div><details class="card tidyFold"><summary>＋ Ajouter du vocabulaire</summary><div class="tidyInner"><h3>➕ Ajouter un mot personnel</h3><div class="grid"><input id="manualId" placeholder="Indonésien · ex. ngobrol"/><input id="manualFr" placeholder="Français · ex. discuter"/></div><div class="grid" style="margin-top:9px"><select id="manualStatus"><option selected="" value="new">Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select><button onclick="addPersonalWord()">Ajouter</button></div></div><div class="tidyInner">
 <h3>➕ Ajouter plusieurs mots</h3>
 <input id="bulkUnit" placeholder="Origine / thème facultatif · ex. Conversation" value="Import groupé"/>
@@ -3705,7 +3705,7 @@ setTimeout(expressReset,0);
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261129.689';
+const BAHASA_BUILD='20261129.690';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
