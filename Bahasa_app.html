@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.81 · Jeux et raccourci ChatGPT</title>
+<title>Bahasa — V6.82 · Interface épurée</title>
 <meta name="bahasa-build" content="20261127.2">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
@@ -423,6 +423,8 @@ body.immersionMode .topSubline{display:none}
 .express-rating{border:0;border-radius:15px;padding:13px 4px;color:white;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:74px}.express-rating span{font-size:23px}.ex-forgot{background:#633246;color:#ffced8}.ex-hard{background:#69502c;color:#ffe5b1}.ex-good{background:#18584d;color:#b4ffdf}
 .express-footer{color:#a5bad5;font-size:11px;margin-top:20px}.express-footer button{border:0;background:transparent;color:#d4e7f6;font-size:24px;padding:4px 12px}.express-note{color:#90a8c6;font-size:11px;line-height:1.5;margin:15px 0 0;text-align:center}
 @media(min-width:700px){.express-shell{padding:26px}.express-card{min-height:350px}}
+
+.panel{position:relative}.pageHelp{position:absolute;right:10px;top:8px;z-index:5;margin:0;padding:0;border:0;background:transparent}.pageHelp>summary{list-style:none;cursor:pointer;border:1px solid #aab8c5;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:white;color:#24374a;font-weight:700;font-size:19px}.pageHelp>summary::-webkit-details-marker{display:none}.pageHelpContent{position:absolute;right:0;top:40px;width:min(320px,80vw);max-height:65vh;overflow:auto;background:white;color:#24374a;border:1px solid #cbd5df;border-radius:14px;padding:14px;box-shadow:0 8px 30px #0003}.panel:has(>.pageHelp)>div:nth-child(2)>h3,.panel:has(>.pageHelp) .express-top,.panel:has(>.pageHelp) .immersionIntro{padding-right:40px}.compactLaunch{display:grid;gap:6px;margin:10px 0 14px}.compactLaunch .flowActions{margin:0}.compactLaunch .flowActions button{min-height:44px}.compactLaunch .flowActions:nth-child(2) button{background:#eef2f6;color:#24374a}.compactLaunch .copyOk:empty{display:none}
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="bahasa_icon.png">
 <link rel="icon" type="image/png" href="bahasa_icon.png">
@@ -599,364 +601,326 @@ body{
  <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')">Sauvegarde</button>
 </div>
 
-<section id="home" class="panel">
- <div id="pendingHomeCard" class="card pendingHomeCard hidden">
-  <div class="pendingHomeTitle">📥 Séance à enregistrer</div>
-  <div id="pendingHomeText" class="note">Tu as une séance en cours. Une fois terminée dans ChatGPT, reviens ici pour coller son bilan.</div>
-  <div class="toolbar"><button type="button" onclick="openSessionImport()">Enregistrer le bilan →</button></div>
- </div>
- <div class="card">
-  <div class="sectionTag">MODE DUOLINGO</div>
-  <div id="progressTitle" class="progressTitle"></div>
-  <div id="progressSubtitle" class="unitTitle"></div>
-  <p id="progressConfidence" class="note"></p>
-  <div class="grid3">
-   <div><label class="small">Section</label><select id="sectionSel" onchange="progressChanged('section')"></select></div>
-   <div><label class="small">Unité</label><select id="unitSel" onchange="progressChanged('unit')"></select></div>
-   <div><label class="small">Leçon Duolingo</label><select id="lessonSel" onchange="progressChanged('lesson')"></select></div>
-  </div>
-  <div class="toolbar" style="margin-top:12px"><button onclick="nextLesson()">Leçon suivante →</button></div>
- </div>
- <div class="card">
-  <h3 style="margin-top:0">🎯 Ce que Bahasa travaille maintenant</h3>
-  <div id="targetWords"></div>
-  <div id="grammarFocus" class="focusBox"></div>
- </div>
- <div class="card">
-  <h3 style="margin-top:0">🧠 Mémoire active</h3>
-  <div id="masterySummary"></div>
-  <p class="note">Bahasa ne confond plus « rencontré » et « maîtrisé ». La priorité dépend du niveau de solidité, des erreurs, de la date de dernière révision et de la leçon Duolingo actuelle.</p>
- </div>
-  <div class="card">
-  <h3 style="margin-top:0">Principe de la séance</h3>
-  <p class="note">Les mots associés à la leçon Duolingo actuelle sont prioritaires. Les sous-leçons récentes reviennent souvent, les fragiles passent devant, et l’ancien vocabulaire revient lorsqu’il arrive à échéance. Les mots Duolingo futurs restent hors séance. Les mots oraux personnels déjà présents dans ta base restent autorisés.</p>
- </div>
+<section class="panel" id="home"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa ne confond plus « rencontré » et « maîtrisé ». La priorité dépend du niveau de solidité, des erreurs, de la date de dernière révision et de la leçon Duolingo actuelle.</p><p class="note">Les mots associés à la leçon Duolingo actuelle sont prioritaires. Les sous-leçons récentes reviennent souvent, les fragiles passent devant, et l’ancien vocabulaire revient lorsqu’il arrive à échéance. Les mots Duolingo futurs restent hors séance. Les mots oraux personnels déjà présents dans ta base restent autorisés.</p></div></details>
+<div class="card pendingHomeCard hidden" id="pendingHomeCard">
+<div class="pendingHomeTitle">📥 Séance à enregistrer</div>
+<div class="note" id="pendingHomeText">Tu as une séance en cours. Une fois terminée dans ChatGPT, reviens ici pour coller son bilan.</div>
+<div class="toolbar"><button onclick="openSessionImport()" type="button">Enregistrer le bilan →</button></div>
+</div>
+<div class="card">
+<div class="sectionTag">MODE DUOLINGO</div>
+<div class="progressTitle" id="progressTitle"></div>
+<div class="unitTitle" id="progressSubtitle"></div>
+<p class="note" id="progressConfidence"></p>
+<div class="grid3">
+<div><label class="small">Section</label><select id="sectionSel" onchange="progressChanged('section')"></select></div>
+<div><label class="small">Unité</label><select id="unitSel" onchange="progressChanged('unit')"></select></div>
+<div><label class="small">Leçon Duolingo</label><select id="lessonSel" onchange="progressChanged('lesson')"></select></div>
+</div>
+<div class="toolbar" style="margin-top:12px"><button onclick="nextLesson()">Leçon suivante →</button></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🎯 Ce que Bahasa travaille maintenant</h3>
+<div id="targetWords"></div>
+<div class="focusBox" id="grammarFocus"></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">🧠 Mémoire active</h3>
+<div id="masterySummary"></div>
+
+</div>
+<div class="card">
+<h3 style="margin-top:0">Principe de la séance</h3>
+
+</div>
 </section>
-
-<section id="chat" class="panel">
- <div class="card simpleFlow">
-  <h3>💬 Séance Duolingo avec ChatGPT</h3>
-  <p class="note">Bahasa envoie une consigne courte et autonome. Elle contient uniquement les règles indispensables et les données utiles de la séance.</p>
-  <div class="projectModeNote">🧠 Consigne autonome · paquet court · retour stabilisé</div>
-  <div class="sessionPath" aria-label="Parcours de séance">
-   <span class="pathStep active">① Copier</span><span class="pathArrow">›</span><span class="pathStep">② ChatGPT</span><span class="pathArrow">›</span><span class="pathStep">③ Bilan</span>
-  </div>
-
-  <div>
-   <label class="small" for="sessionLoad">Difficulté des phrases</label>
-   <select id="sessionLoad" onchange="saveSessionSettings();updateDifficultyPerPhrase()">
-    <option value="light">Facile · 90/10</option>
-    <option value="normal" selected>Équilibrée · 80/20</option>
-    <option value="sustained">Soutenue · 70/30</option>
-    <option value="intensive">Intensive · 60/40</option>
-   </select>
-   <p class="note">Grammaire, mots fragiles et complexité des phrases. Ce réglage n’ajoute pas de mots nouveaux.</p>
-  </div>
-
-
-  <div style="margin-top:12px">
-   <label class="small" for="previewWords">Découverte des prochaines leçons</label>
-   <select id="previewWords" onchange="saveSessionSettings()">
-    <option value="0">Aucun mot nouveau</option>
-    <option value="1" selected>Doucement · 1 mot par séance</option>
-    <option value="2">Progressif · 2 mots par séance</option>
-    <option value="3">Intensif · 3 mots par séance</option>
-   </select>
-   <p class="note">Uniquement des mots des 3 prochaines leçons Duolingo, sans les débloquer ni les marquer acquis.</p>
-  </div>
-
-  <div id="difficultyPerPhrase" class="focusBox" style="margin:12px 0 0">
-   <b>Difficulté équilibrée · 80/20</b>
-   <div class="small">Grammaire et vocabulaire fragile, sans nouveaux mots automatiques</div>
-  </div>
-
-  <div class="finReminder">
+<section class="panel" id="chat"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa envoie une consigne courte et autonome. Elle contient uniquement les règles indispensables et les données utiles de la séance.</p><p class="note">Grammaire, mots fragiles et complexité des phrases. Ce réglage n’ajoute pas de mots nouveaux.</p><p class="note">Uniquement des mots des 3 prochaines leçons Duolingo, sans les débloquer ni les marquer acquis.</p><div class="focusBox" id="difficultyPerPhrase" style="margin:12px 0 0">
+<b>Difficulté équilibrée · 80/20</b>
+<div class="small">Grammaire et vocabulaire fragile, sans nouveaux mots automatiques</div>
+</div><div class="finReminder">
    🧠 La séance commence par des mots isolés : écris leur traduction, ou simplement <b>« ? »</b> si tu ne sais pas. Écris <b>« Phrases »</b> pour passer aux traductions de phrases, puis <b>« Fin »</b> pour terminer et recevoir le bilan.
-  </div>
+  </div><p class="note" style="margin-top:8px">Après ouverture de ChatGPT, sélectionne Bahasa Coach, colle la consigne et envoie-la.</p></div></details>
+<div class="card simpleFlow">
+<h3>💬 Séance Duolingo avec ChatGPT</h3><div class="compactLaunch"><div class="flowActions"><button onclick="launchChatSession(copyPrompt, this)" type="button">💬 Copier et ouvrir ChatGPT</button></div><div class="flowActions">
+<button onclick="copyPrompt()">📋 Copier la consigne</button>
+</div><div class="copyOk" id="copyPromptStatus"></div></div>
 
-  <div class="flowActions">
-   <button onclick="copyPrompt()">📋 Copier la consigne</button>
-  </div>
-  <div id="copyPromptStatus" class="copyOk"></div>
-  <div class="flowActions"><button type="button" onclick="launchChatSession(copyPrompt, this)">💬 Copier et ouvrir ChatGPT</button></div>
-  <p class="note" style="margin-top:8px">Puis ouvre manuellement l’app ChatGPT → projet <b>Bahasa Coach</b> → nouveau chat → colle la consigne.</p>
 
-  <details class="advanced">
-   <summary>Réglages avancés</summary>
-   <div class="grid" style="margin-top:10px">
-    <select id="poolSize" onchange="saveSessionSettings()">
-     <option value="80">Pool de 80</option>
-     <option value="120">Pool de 120</option>
-     <option value="180">Pool de 180</option>
-     <option value="250" selected>Pool de 250</option>
-    </select>
-    <select id="sessionMode" onchange="saveSessionSettings()">
-     <option value="duo" selected>Suivre Duolingo</option>
-     <option value="free">Révision générale</option>
-    </select>
-   </div>
-   <textarea id="promptOut" readonly style="margin-top:10px" placeholder="La consigne générée apparaîtra ici après copie."></textarea>
-   <p id="rotationInfo" class="note"></p>
-  </details>
- </div>
+
+<div>
+<label class="small" for="sessionLoad">Difficulté des phrases</label>
+<select id="sessionLoad" onchange="saveSessionSettings();updateDifficultyPerPhrase()">
+<option value="light">Facile · 90/10</option>
+<option selected="" value="normal">Équilibrée · 80/20</option>
+<option value="sustained">Soutenue · 70/30</option>
+<option value="intensive">Intensive · 60/40</option>
+</select>
+
+</div>
+<div style="margin-top:12px">
+<label class="small" for="previewWords">Découverte des prochaines leçons</label>
+<select id="previewWords" onchange="saveSessionSettings()">
+<option value="0">Aucun mot nouveau</option>
+<option selected="" value="1">Doucement · 1 mot par séance</option>
+<option value="2">Progressif · 2 mots par séance</option>
+<option value="3">Intensif · 3 mots par séance</option>
+</select>
+
+</div>
+
+
+
+
+
+
+<details class="advanced">
+<summary>Réglages avancés</summary>
+<div class="grid" style="margin-top:10px">
+<select id="poolSize" onchange="saveSessionSettings()">
+<option value="80">Pool de 80</option>
+<option value="120">Pool de 120</option>
+<option value="180">Pool de 180</option>
+<option selected="" value="250">Pool de 250</option>
+</select>
+<select id="sessionMode" onchange="saveSessionSettings()">
+<option selected="" value="duo">Suivre Duolingo</option>
+<option value="free">Révision générale</option>
+</select>
+</div>
+<textarea id="promptOut" placeholder="La consigne générée apparaîtra ici après copie." readonly="" style="margin-top:10px"></textarea>
+<p class="note" id="rotationInfo"></p>
+</details>
+</div>
 </section>
+<section class="panel" id="course"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Choisis un sujet, puis ChatGPT prépare immédiatement un petit texte adapté à tes mots appris. Ensuite, place au cours oral : lecture, écoute, compréhension et conversation.</p><p class="note" style="margin-top:12px">Les sujets d’actualité sont recherchés par ChatGPT si la recherche est disponible ; Bahasa n’affiche pas de fausses actualités. « Aucun mot nouveau » s’applique aussi au texte.</p><div class="voiceModeCallout"><b>📖 Texte d’abord, voix ensuite</b><div>Colle la consigne dans ChatGPT. Choisis le sujet si deux propositions apparaissent, puis lis le texte affiché. Active ensuite la voix : le professeur commence par une question sur ce texte.</div></div></div></details>
+<div class="card immersionHero">
+
+<h3>🎓 Mon professeur d’indonésien</h3><div class="compactLaunch"><div class="flowActions"><button onclick="launchChatSession(copyCoursePrompt, this)" type="button">💬 Copier et ouvrir ChatGPT</button></div><div class="flowActions"><button onclick="copyCoursePrompt()">📋 Copier mon cours</button></div><div class="copyOk" id="copyCourseStatus"></div></div>
 
 
-<section id="course" class="panel">
- <div class="card immersionHero">
-  <div class="sectionTag">MODE COURS PARTICULIER</div>
-  <h3>🎓 Mon professeur d’indonésien</h3>
-  <p class="note">Choisis un sujet, puis ChatGPT prépare immédiatement un petit texte adapté à tes mots appris. Ensuite, place au cours oral : lecture, écoute, compréhension et conversation.</p>
-  <div class="sessionPath"><span class="pathStep active">① Sujet & texte</span><span class="pathArrow">›</span><span class="pathStep">② Lecture & écoute</span><span class="pathArrow">›</span><span class="pathStep">③ Questions & conversation</span></div>
-  <div class="immersionSettings">
-   <label class="small" for="courseDuration">⏱️ Durée indicative du cours</label>
-   <select id="courseDuration" onchange="localStorage.setItem('bahasa_course_duration',this.value)">
-    <option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
-   </select>
-   <label class="small" for="courseTopic" style="display:block;margin-top:14px">📰 Sujet du cours</label>
-   <select id="courseTopic" onchange="localStorage.setItem('bahasa_course_topic',this.value)">
-    <option value="choix">Propose-moi 2 sujets récents</option>
-    <option value="quotidien">Vie quotidienne</option>
-    <option value="voyage">Voyages et transports</option>
-    <option value="indonesie">Vie en Indonésie</option>
-    <option value="nature">Nature et environnement</option>
-   </select>
-   <p class="note" style="margin-top:12px">Les sujets d’actualité sont recherchés par ChatGPT si la recherche est disponible ; Bahasa n’affiche pas de fausses actualités. « Aucun mot nouveau » s’applique aussi au texte.</p>
-  </div>
-  <div class="voiceModeCallout"><b>📖 Texte d’abord, voix ensuite</b><div>Colle la consigne dans ChatGPT. Choisis le sujet si deux propositions apparaissent, puis lis le texte affiché. Active ensuite la voix : le professeur commence par une question sur ce texte.</div></div>
-  <div class="flowActions"><button onclick="copyCoursePrompt()">📋 Copier mon cours</button></div>
-  <div id="copyCourseStatus" class="copyOk"></div>
-  <div class="flowActions"><button type="button" onclick="launchChatSession(copyCoursePrompt, this)">💬 Copier et ouvrir ChatGPT</button></div>
-  <details class="advanced"><summary>Voir la consigne générée</summary><textarea id="coursePromptOut" readonly style="margin-top:10px"></textarea></details>
- </div>
+<div class="immersionSettings">
+<label class="small" for="courseDuration">⏱️ Durée indicative du cours</label>
+<select id="courseDuration" onchange="localStorage.setItem('bahasa_course_duration',this.value)">
+<option value="10">10 minutes</option><option selected="" value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
+</select>
+<label class="small" for="courseTopic" style="display:block;margin-top:14px">📰 Sujet du cours</label>
+<select id="courseTopic" onchange="localStorage.setItem('bahasa_course_topic',this.value)">
+<option value="choix">Propose-moi 2 sujets récents</option>
+<option value="quotidien">Vie quotidienne</option>
+<option value="voyage">Voyages et transports</option>
+<option value="indonesie">Vie en Indonésie</option>
+<option value="nature">Nature et environnement</option>
+</select>
+
+</div>
+
+
+
+
+<details class="advanced"><summary>Voir la consigne générée</summary><textarea id="coursePromptOut" readonly="" style="margin-top:10px"></textarea></details>
+</div>
 </section>
+<section class="panel" id="immersion"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><div class="note">Choisis ton univers, puis laisse ChatGPT construire la séance.</div><div class="small" style="margin-top:7px">Le réglage « Aucun mot nouveau » de Révision Duolingo s’applique aussi à l’immersion et impose 100 % de vocabulaire déjà accessible.</div><div class="ratioExplain" id="immersionRatioExplain">80 % connu · 20 % de vocabulaire nouveau, fréquent et utile dans la vraie vie.</div><div class="voiceModeCallout">
+<b>🎙️ Pour une vraie séance parlée</b>
+<div>Lis d’abord le texte dans ChatGPT. Ensuite, touche le <b>bouton voix</b> pour discuter en indonésien. Tu peux dire « conversation libre » ou « parler du texte » à tout moment.</div>
+</div><p class="note" style="margin-top:8px">Après ouverture de ChatGPT, sélectionne Bahasa Coach, colle la consigne et envoie-la.</p><div class="card">
+<h3 style="margin-top:0">📖 Puis 🎙️ : une séance en 2 temps</h3>
+<div class="quickStep"><div class="stepNum">1</div><div><b>Lecture</b><div class="note">ChatGPT crée ton texte. Tu le lis à voix haute, sans questionnaire.</div></div></div>
+<div class="quickStep"><div class="stepNum">2</div><div><b>Conversation orale</b><div class="note">Discute du texte ou librement. Change de sujet quand tu veux, une question à la fois.</div></div></div>
+</div></div></details>
+<div class="card immersionHero">
+<div class="immersionIntro">
+<div class="immersionIntroIcon">📖</div>
+<div class="immersionIntroText">
+<b>Immersion</b>
 
-<section id="immersion" class="panel">
- <div class="card immersionHero">
-  <div class="immersionIntro">
-   <div class="immersionIntroIcon">📖</div>
-   <div class="immersionIntroText">
-    <b>Immersion</b>
-    <div class="note">Choisis ton univers, puis laisse ChatGPT construire la séance.</div>
-    <div id="immersionLevelBadge" class="immersionLevel">🇮🇩 Niveau actuel</div>
-   </div>
-  </div>
-  <div class="sessionPath" aria-label="Parcours de séance">
-   <span class="pathStep active">① Copier</span><span class="pathArrow">›</span><span class="pathStep">② ChatGPT</span><span class="pathArrow">›</span><span class="pathStep">③ Bilan</span>
-  </div>
+<div class="immersionLevel" id="immersionLevelBadge">🇮🇩 Niveau actuel</div>
+</div>
+</div><div class="compactLaunch"><div class="flowActions"><button onclick="launchChatSession(copyImmersionPrompt, this)" type="button">💬 Copier et ouvrir ChatGPT</button></div><div class="flowActions">
+<button onclick="copyImmersionPrompt()">📋 Copier la séance</button>
+</div><div class="copyOk" id="copyImmersionStatus"></div></div>
 
-  <div class="topicLabel">Dans quel univers veux-tu partir ?</div>
+<div class="topicLabel">Dans quel univers veux-tu partir ?</div>
+<input id="immersionTopic" type="hidden" value="Vie quotidienne"/>
+<div class="topicGrid" id="immersionTopicGrid">
+<button class="topicTile selected" data-tone="blue" data-topic="Vie quotidienne" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">☀️</span><span>Vie quotidienne</span>
+</button>
+<button class="topicTile" data-tone="sand" data-topic="Restaurant et café" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🍽️</span><span>Restaurant &amp; café</span>
+</button>
+<button class="topicTile" data-tone="green" data-topic="Marché et courses" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🛒</span><span>Marché &amp; courses</span>
+</button>
+<button class="topicTile" data-tone="blue" data-topic="Voyage et transports" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">✈️</span><span>Voyage &amp; transports</span>
+</button>
+<button class="topicTile" data-tone="violet" data-topic="Hôtel et logement" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🏨</span><span>Hôtel &amp; logement</span>
+</button>
+<button class="topicTile" data-tone="rose" data-topic="Famille et amis" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">👥</span><span>Famille &amp; amis</span>
+</button>
+<button class="topicTile" data-tone="green" data-topic="Nature" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🌿</span><span>Nature</span>
+</button>
+<button class="topicTile" data-tone="aqua" data-topic="Directions et déplacements" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🧭</span><span>Directions</span>
+</button>
+<button class="topicTile" data-tone="sun" data-topic="Loisirs" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🎣</span><span>Loisirs</span>
+</button>
+<button class="topicTile" data-tone="aqua" data-topic="Île Maurice et Indonésie" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">🌴</span><span>Maurice &amp; Indonésie</span>
+</button>
+<button class="topicTile" data-tone="slate" data-topic="custom" onclick="selectImmersionTopic(this)">
+<span class="topicEmoji">✨</span><span>Autre thème</span>
+</button>
+</div>
+<input class="topicCustom hidden" id="immersionTopicCustom" oninput="saveImmersionSettings()" placeholder="Ex. pêche, bateau, jardin…"/>
+<div class="immersionSettings">
+<div class="grid">
+<div>
+<label class="small">⏱️ Durée de lecture</label>
+<select id="immersionMinutes" onchange="saveImmersionSettings()">
+<option selected="" value="1">1 min</option>
+<option value="3">Environ 3 min</option>
+<option value="5">Environ 5 min</option>
+<option value="8">Environ 8 min</option>
+<option value="10">Environ 10 min</option>
+</select>
+</div>
+<div>
+<label class="small">🎙️ Après la lecture</label>
+<select id="immersionConversation" onchange="saveImmersionSettings()">
+<option value="texte">Parler du texte</option>
+<option value="libre">Conversation libre</option>
+</select>
+</div>
+</div>
+<div style="margin-top:15px">
+<label class="small">🧠 Part de vocabulaire déjà travaillé</label>
+<div class="sliderLine">
+<span class="small">70 %</span>
+<input id="immersionKnownRatio" max="90" min="70" oninput="updateImmersionRatio();saveImmersionSettings()" step="5" type="range" value="80"/>
+<span class="small">90 %</span>
+<span class="ratioBadge" id="immersionRatioBadge">80 / 20</span>
+</div>
 
-  <input type="hidden" id="immersionTopic" value="Vie quotidienne">
 
-  <div class="topicGrid" id="immersionTopicGrid">
-   <button class="topicTile selected" data-topic="Vie quotidienne" data-tone="blue" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">☀️</span><span>Vie quotidienne</span>
-   </button>
-   <button class="topicTile" data-topic="Restaurant et café" data-tone="sand" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🍽️</span><span>Restaurant & café</span>
-   </button>
-   <button class="topicTile" data-topic="Marché et courses" data-tone="green" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🛒</span><span>Marché & courses</span>
-   </button>
-   <button class="topicTile" data-topic="Voyage et transports" data-tone="blue" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">✈️</span><span>Voyage & transports</span>
-   </button>
-   <button class="topicTile" data-topic="Hôtel et logement" data-tone="violet" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🏨</span><span>Hôtel & logement</span>
-   </button>
-   <button class="topicTile" data-topic="Famille et amis" data-tone="rose" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">👥</span><span>Famille & amis</span>
-   </button>
-   <button class="topicTile" data-topic="Nature" data-tone="green" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🌿</span><span>Nature</span>
-   </button>
-   <button class="topicTile" data-topic="Directions et déplacements" data-tone="aqua" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🧭</span><span>Directions</span>
-   </button>
-   <button class="topicTile" data-topic="Loisirs" data-tone="sun" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🎣</span><span>Loisirs</span>
-   </button>
-   <button class="topicTile" data-topic="Île Maurice et Indonésie" data-tone="aqua" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">🌴</span><span>Maurice & Indonésie</span>
-   </button>
-   <button class="topicTile" data-topic="custom" data-tone="slate" onclick="selectImmersionTopic(this)">
-    <span class="topicEmoji">✨</span><span>Autre thème</span>
-   </button>
-  </div>
+</div>
+</div>
 
-  <input id="immersionTopicCustom" class="topicCustom hidden" placeholder="Ex. pêche, bateau, jardin…" oninput="saveImmersionSettings()">
 
-  <div class="immersionSettings">
-   <div class="grid">
-    <div>
-     <label class="small">⏱️ Durée de lecture</label>
-     <select id="immersionMinutes" onchange="saveImmersionSettings()">
-      <option value="1" selected>1 min</option>
-      <option value="3">Environ 3 min</option>
-      <option value="5">Environ 5 min</option>
-      <option value="8">Environ 8 min</option>
-      <option value="10">Environ 10 min</option>
-     </select>
-    </div>
-    <div>
-     <label class="small">🎙️ Après la lecture</label>
-     <select id="immersionConversation" onchange="saveImmersionSettings()">
-      <option value="texte">Parler du texte</option>
-      <option value="libre">Conversation libre</option>
-     </select>
-    </div>
-   </div>
 
-   <div style="margin-top:15px">
-    <label class="small">🧠 Part de vocabulaire déjà travaillé</label>
-    <div class="sliderLine">
-     <span class="small">70 %</span>
-     <input id="immersionKnownRatio" type="range" min="70" max="90" step="5" value="80" oninput="updateImmersionRatio();saveImmersionSettings()">
-     <span class="small">90 %</span>
-     <span id="immersionRatioBadge" class="ratioBadge">80 / 20</span>
-    </div>
-    <div class="small" style="margin-top:7px">Le réglage « Aucun mot nouveau » de Révision Duolingo s’applique aussi à l’immersion et impose 100 % de vocabulaire déjà accessible.</div>
-   <div id="immersionRatioExplain" class="ratioExplain">80 % connu · 20 % de vocabulaire nouveau, fréquent et utile dans la vraie vie.</div>
-   </div>
-  </div>
 
-  <div class="voiceModeCallout">
-   <b>🎙️ Pour une vraie séance parlée</b>
-   <div>Lis d’abord le texte dans ChatGPT. Ensuite, touche le <b>bouton voix</b> pour discuter en indonésien. Tu peux dire « conversation libre » ou « parler du texte » à tout moment.</div>
-  </div>
-  <div class="immersionActionTitle">Prêt pour la séance ?</div>
-  <div class="flowActions">
-   <button onclick="copyImmersionPrompt()">📋 Copier la séance</button>
-  </div>
-  <div id="copyImmersionStatus" class="copyOk"></div>
-  <div class="flowActions"><button type="button" onclick="launchChatSession(copyImmersionPrompt, this)">💬 Copier et ouvrir ChatGPT</button></div>
-  <p class="note" style="margin-top:8px">Puis ouvre manuellement l’app ChatGPT → projet <b>Bahasa Coach</b> → nouveau chat → colle la consigne.</p>
 
-  <details class="advanced">
-   <summary>Voir la consigne générée</summary>
-   <textarea id="immersionPromptOut" readonly style="margin-top:10px"></textarea>
-  </details>
- </div>
 
- <div class="card">
-  <h3 style="margin-top:0">📖 Puis 🎙️ : une séance en 2 temps</h3>
-  <div class="quickStep"><div class="stepNum">1</div><div><b>Lecture</b><div class="note">ChatGPT crée ton texte. Tu le lis à voix haute, sans questionnaire.</div></div></div>
-  <div class="quickStep"><div class="stepNum">2</div><div><b>Conversation orale</b><div class="note">Discute du texte ou librement. Change de sujet quand tu veux, une question à la fois.</div></div></div>
- </div>
+<details class="advanced">
+<summary>Voir la consigne générée</summary>
+<textarea id="immersionPromptOut" readonly="" style="margin-top:10px"></textarea>
+</details>
+</div>
+
 </section>
+<section class="panel" id="review"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Après « Fin » dans ChatGPT, copie le bloc BILAN BAHASA, puis colle-le dans cet onglet.</p><p class="note">Le moteur mémoire décide <b>quels mots doivent revenir</b>. Le moteur pédagogique décide <b>comment les intégrer</b> : environ 80 % de terrain connu et 20 % de difficulté, sans empiler les fragiles.</p></div></details>
+<div class="card simpleFlow">
+<div class="hidden" id="returnSessionBanner" style="margin-bottom:12px;padding:12px 14px;border-radius:14px;background:#eef6ff;border:1px solid #d8e7fb">
+<b>👋 De retour de ta séance</b>
+<div class="small" id="returnSessionText" style="margin-top:3px">Colle maintenant le bilan copié depuis ChatGPT.</div>
+</div>
 
-<section id="review" class="panel">
- <div class="card simpleFlow">
-  <div id="returnSessionBanner" class="hidden" style="margin-bottom:12px;padding:12px 14px;border-radius:14px;background:#eef6ff;border:1px solid #d8e7fb">
-   <b>👋 De retour de ta séance</b>
-   <div id="returnSessionText" class="small" style="margin-top:3px">Colle maintenant le bilan copié depuis ChatGPT.</div>
-  </div>
-  <div class="sessionPath" aria-label="Parcours de séance">
-   <span class="pathStep">① Copier</span><span class="pathArrow">›</span><span class="pathStep">② ChatGPT</span><span class="pathArrow">›</span><span class="pathStep active">③ Bilan</span>
-  </div>
-  <h3>📥 Enregistrer le bilan de ma séance</h3>
-  <p class="note">Après avoir écrit « Fin » dans ChatGPT, copie le bloc <b>« Bilan à importer dans Bahasa »</b>. Au retour, Bahasa te ramène automatiquement ici.</p>
+<h3>📥 Enregistrer le bilan de ma séance</h3>
 
-  <div class="simpleImportBox">
-   <div class="simpleImportStep"><b>1.</b> Touche la zone ci-dessous et choisis <b>Coller</b>.</div>
-   <textarea id="sessionImport"
-     placeholder="Colle ici le bloc BILAN BAHASA…"></textarea>
-
-   <div class="simpleImportStep"><b>2.</b> Puis touche le bouton ci-dessous.</div>
-   <button id="sendImportedSessionBtn" type="button"
-     onclick="sendImportedSession()">
+<div class="simpleImportBox">
+<div class="simpleImportStep"><b>1.</b> Touche la zone ci-dessous et choisis <b>Coller</b>.</div>
+<textarea id="sessionImport" placeholder="Colle ici le bloc BILAN BAHASA…"></textarea>
+<div class="simpleImportStep"><b>2.</b> Puis touche le bouton ci-dessous.</div>
+<button id="sendImportedSessionBtn" onclick="sendImportedSession()" type="button">
      ✅ Envoyer le bilan
    </button>
-  </div>
+</div>
+<div id="sessionImportStatus"></div>
+</div>
+<div class="card">
+<h3>Priorités actuelles</h3>
 
-  <div id="sessionImportStatus"></div>
- </div>
-
- <div class="card">
-  <h3>Priorités actuelles</h3>
-  <p class="note">Le moteur mémoire décide <b>quels mots doivent revenir</b>. Le moteur pédagogique décide <b>comment les intégrer</b> : environ 80 % de terrain connu et 20 % de difficulté, sans empiler les fragiles.</p>
-  <div id="priorities"></div>
- </div>
+<div id="priorities"></div>
+</div>
 </section>
+<section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de laisser les Jeux automatiser la notion.</p></div></details>
+<div class="card grammar">
+<h3>🧠 Grammaire progressive</h3>
 
-<section id="grammar" class="panel">
- <div class="card grammar">
-  <h3>🧠 Grammaire progressive</h3>
-  <p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de laisser les Jeux automatiser la notion.</p>
-
-  <div class="grammarSearchBox">
-   <div class="grammarSearchTitle">🔎 Retrouver une notion</div>
-   <input id="grammarSearch" type="search" placeholder="Ex. di, ke, meN-, possession, pourquoi…" oninput="renderGrammar()">
-   <div id="grammarSearchInfo" class="small"></div>
-  </div>
-
-  <div id="grammarList"></div>
- </div>
+<div class="grammarSearchBox">
+<div class="grammarSearchTitle">🔎 Retrouver une notion</div>
+<input id="grammarSearch" oninput="renderGrammar()" placeholder="Ex. di, ke, meN-, possession, pourquoi…" type="search"/>
+<div class="small" id="grammarSearchInfo"></div>
+</div>
+<div id="grammarList"></div>
+</div>
 </section>
+<section class="panel active" id="games"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="express-note">Sans QCM ni clavier. Les mots fragiles reviennent plus souvent. Français et indonésien alternent automatiquement.</p></div></details>
+<div class="express-shell">
+<div class="express-top"><div><div class="express-brand">✦ BAHASA</div><div class="express-subtitle">RÉVISION EXPRESS</div></div><span class="express-direction" id="exDirection">FR → ID</span></div>
+<div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">Mémoire active</span></div>
+<div class="express-bar"><div id="exBar"></div></div>
+<div class="express-card" id="exCard" onclick="expressReveal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();expressReveal()}" role="button" tabindex="0">
+<div class="express-label" id="exLabel">TRADUIS DE MÉMOIRE</div>
+<div class="express-word" id="exFront">Prêt à réviser ?</div>
+<div class="express-back" hidden="" id="exBack"></div>
+<div class="express-hint" id="exHint">Touche la carte pour commencer</div>
+</div>
+<button class="express-reveal" id="exReveal" onclick="expressReveal()">▶ Commencer</button>
+<div class="express-ratings" hidden="" id="exRatings">
+<button class="express-rating ex-forgot" onclick="expressRate('forgot')"><span>↺</span>Oublié</button>
+<button class="express-rating ex-hard" onclick="expressRate('hard')"><span>◷</span>Hésité</button>
+<button class="express-rating ex-good" onclick="expressRate('good')"><span>✓</span>Je savais</button>
+</div>
+<div class="express-footer"><span id="exStats">0 connus · 0 hésités · 0 oubliés</span><button onclick="expressReset()" title="Recommencer">↻</button></div>
 
-<section id="games" class="panel active">
- <div class="express-shell">
-  <div class="express-top"><div><div class="express-brand">✦ BAHASA</div><div class="express-subtitle">RÉVISION EXPRESS</div></div><span id="exDirection" class="express-direction">FR → ID</span></div>
-  <div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">Mémoire active</span></div>
-  <div class="express-bar"><div id="exBar"></div></div>
-  <div id="exCard" class="express-card" onclick="expressReveal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();expressReveal()}">
-   <div id="exLabel" class="express-label">TRADUIS DE MÉMOIRE</div>
-   <div id="exFront" class="express-word">Prêt à réviser ?</div>
-   <div id="exBack" class="express-back" hidden></div>
-   <div id="exHint" class="express-hint">Touche la carte pour commencer</div>
-  </div>
-  <button id="exReveal" class="express-reveal" onclick="expressReveal()">▶ Commencer</button>
-  <div id="exRatings" class="express-ratings" hidden>
-   <button class="express-rating ex-forgot" onclick="expressRate('forgot')"><span>↺</span>Oublié</button>
-   <button class="express-rating ex-hard" onclick="expressRate('hard')"><span>◷</span>Hésité</button>
-   <button class="express-rating ex-good" onclick="expressRate('good')"><span>✓</span>Je savais</button>
-  </div>
-  <div class="express-footer"><span id="exStats">0 connus · 0 hésités · 0 oubliés</span><button onclick="expressReset()" title="Recommencer">↻</button></div>
-  <p class="express-note">Sans QCM ni clavier. Les mots fragiles reviennent plus souvent. Français et indonésien alternent automatiquement.</p>
- </div>
+</div>
 </section>
+<section class="panel" id="vocab"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les mots personnels sont utilisables immédiatement dans les séances et les jeux, sans modifier la progression Duolingo.</p><p class="note">Comme dans l’ancienne version : <b>une ligne = français; indonésien</b>. Exemple :<br/>discuter; ngobrol<br/>faire attention; hati-hati</p><p class="note">Bahasa vérifie chaque mot contre toute la base. Un mot déjà présent n’est jamais dupliqué. S’il appartient au référentiel Duolingo, son entrée canonique est utilisée.</p></div></details>
+<div class="card"><h3>➕ Ajouter un mot personnel</h3><div class="grid"><input id="manualId" placeholder="Indonésien · ex. ngobrol"/><input id="manualFr" placeholder="Français · ex. discuter"/></div><div class="grid" style="margin-top:9px"><select id="manualStatus"><option selected="" value="new">Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select><button onclick="addPersonalWord()">Ajouter</button></div></div>
+<div class="card">
+<h3>➕ Ajouter plusieurs mots</h3>
 
-<section id="vocab" class="panel">
- <div class="card"><h3>➕ Ajouter un mot personnel</h3><div class="grid"><input id="manualId" placeholder="Indonésien · ex. ngobrol"><input id="manualFr" placeholder="Français · ex. discuter"></div><div class="grid" style="margin-top:9px"><select id="manualStatus"><option value="new" selected>Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select><button onclick="addPersonalWord()">Ajouter</button></div><p class="note">Les mots personnels sont utilisables immédiatement dans les séances et les jeux, sans modifier la progression Duolingo.</p></div>
- <div class="card">
-  <h3>➕ Ajouter plusieurs mots</h3>
-  <p class="note">Comme dans l’ancienne version : <b>une ligne = français; indonésien</b>. Exemple :<br>discuter; ngobrol<br>faire attention; hati-hati</p>
-  <input id="bulkUnit" placeholder="Origine / thème facultatif · ex. Conversation" value="Import groupé">
-  <textarea id="bulkWords" placeholder="discuter; ngobrol&#10;faire attention; hati-hati"></textarea>
-  <div class="grid" style="margin-top:9px">
-   <select id="bulkStatus"><option value="new" selected>Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select>
-   <button onclick="bulkAddPersonalWords()">Ajouter la liste</button>
-  </div>
-  <div id="bulkResult" class="note" style="margin-top:9px"></div>
-  <p class="note">Bahasa vérifie chaque mot contre toute la base. Un mot déjà présent n’est jamais dupliqué. S’il appartient au référentiel Duolingo, son entrée canonique est utilisée.</p>
- </div>
- <div class="card"><div class="toolbar"><input id="search" placeholder="Rechercher un mot…" oninput="renderList()"><select id="statusFilter" onchange="renderList()"><option value="">Tous accessibles</option><option value="personal">Vocabulaire personnel</option><option value="target">Cible actuelle</option><option value="fragile">Fragiles</option><option value="due">À revoir maintenant</option><option value="consolidate">À consolider</option><option value="progressing">En progrès</option><option value="solid">Solides</option><option value="seen">Déjà travaillés</option><option value="unseen">Jamais travaillés</option></select></div></div>
- <div class="card"><div id="list"></div></div>
+<input id="bulkUnit" placeholder="Origine / thème facultatif · ex. Conversation" value="Import groupé"/>
+<textarea id="bulkWords" placeholder="discuter; ngobrol
+faire attention; hati-hati"></textarea>
+<div class="grid" style="margin-top:9px">
+<select id="bulkStatus"><option selected="" value="new">Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select>
+<button onclick="bulkAddPersonalWords()">Ajouter la liste</button>
+</div>
+<div class="note" id="bulkResult" style="margin-top:9px"></div>
+
+</div>
+<div class="card"><div class="toolbar"><input id="search" oninput="renderList()" placeholder="Rechercher un mot…"/><select id="statusFilter" onchange="renderList()"><option value="">Tous accessibles</option><option value="personal">Vocabulaire personnel</option><option value="target">Cible actuelle</option><option value="fragile">Fragiles</option><option value="due">À revoir maintenant</option><option value="consolidate">À consolider</option><option value="progressing">En progrès</option><option value="solid">Solides</option><option value="seen">Déjà travaillés</option><option value="unseen">Jamais travaillés</option></select></div></div>
+<div class="card"><div id="list"></div></div>
 </section>
+<section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p></div></details>
+<div class="card"><h3>Sauvegarde</h3><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="focusBox" id="migrationInfo"></div></div>
+<div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div>
+<div class="card" id="syncCard">
+<h3>☁️ Synchronisation entre appareils</h3>
 
-<section id="backup" class="panel">
- <div class="card"><h3>Sauvegarde</h3><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input type="file" accept=".json" onchange="importBase(event)" hidden></label></div><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><div id="migrationInfo" class="focusBox"></div></div>
- <div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div>
- <div class="card" id="syncCard">
-  <h3>☁️ Synchronisation entre appareils</h3>
-  <p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p>
-  <div id="syncSetup">
-   <div class="grid">
-    <input id="syncOwner" placeholder="Compte GitHub" value="Ubud64" autocomplete="off">
-    <input id="syncRepo" placeholder="Dépôt privé · ex. bahasa-sync" value="bahasa-sync" autocomplete="off">
-   </div>
-   <input id="syncToken" type="password" placeholder="Jeton GitHub restreint au dépôt de synchronisation" autocomplete="off" style="margin-top:9px;width:100%">
-   <div class="toolbar" style="margin-top:9px">
-    <button onclick="configureCloudSync()">Activer la synchronisation</button>
-    <button class="secondary" onclick="syncNowManual()">Synchroniser maintenant</button>
-    <button class="secondary" onclick="disableCloudSync()">Désactiver</button>
-   </div>
-  </div>
-  <div id="syncStatus" class="focusBox" style="margin-top:10px">Synchronisation non configurée.</div>
-  <p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p>
- </div>
- <div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div>
+<div id="syncSetup">
+<div class="grid">
+<input autocomplete="off" id="syncOwner" placeholder="Compte GitHub" value="Ubud64"/>
+<input autocomplete="off" id="syncRepo" placeholder="Dépôt privé · ex. bahasa-sync" value="bahasa-sync"/>
+</div>
+<input autocomplete="off" id="syncToken" placeholder="Jeton GitHub restreint au dépôt de synchronisation" style="margin-top:9px;width:100%" type="password"/>
+<div class="toolbar" style="margin-top:9px">
+<button onclick="configureCloudSync()">Activer la synchronisation</button>
+<button class="secondary" onclick="syncNowManual()">Synchroniser maintenant</button>
+<button class="secondary" onclick="disableCloudSync()">Désactiver</button>
+</div>
+</div>
+<div class="focusBox" id="syncStatus" style="margin-top:10px">Synchronisation non configurée.</div>
+
+</div>
+<div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div>
 </section>
 </div>
 <script>
@@ -3604,6 +3568,7 @@ function renderAll(){stats();renderHome();renderMasterySummary();renderPrioritie
 function activateTab(name){
  let panel=document.getElementById(name);
  if(!panel)return false;
+ const changed=!panel.classList.contains('active');
  document.body.classList.toggle('immersionMode',name==='immersion');
  let globalStats=document.getElementById('globalStats');if(globalStats)globalStats.classList.toggle('hidden',name!=='vocab');
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
@@ -3611,6 +3576,7 @@ function activateTab(name){
  if(name==='immersion')updateImmersionLevelBadge();
  if(name==='course'){const d=document.getElementById('courseDuration');if(d)d.value=localStorage.getItem('bahasa_course_duration')||'15';const t=document.getElementById('courseTopic');if(t)t.value=localStorage.getItem('bahasa_course_topic')||'choix';}
  try{renderAll()}catch(e){console.error('Rendu secondaire:',e)}
+ if(changed){document.querySelectorAll('.pageHelp[open]').forEach(x=>x.open=false);window.scrollTo(0,0);}
  return true
 }
 function openVocabFilter(filter){
