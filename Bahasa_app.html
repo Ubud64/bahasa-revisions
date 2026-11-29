@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.82 · Interface épurée</title>
+<title>Bahasa — V6.83 · Interface épurée</title>
 <meta name="bahasa-build" content="20261127.2">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
@@ -580,9 +580,10 @@ body{
 .pendingHomeCard .toolbar{margin-top:11px}
 .pendingHomeCard button{background:#275f89}
 </style>
+<style>.tidyFold>summary{cursor:pointer;font-weight:700;padding:8px 0}.tidyFold .tidyInner{padding:10px 0}.tidyFold .toolbar{margin-top:8px}#vocab>.card:first-of-type .toolbar{padding-right:40px}#home #progressTitle{padding-right:40px}#review .simpleImportBox textarea{min-height:110px}</style>
 </head>
 <body><div class="wrap">
-<h1>🇮🇩 Bahasa</h1><p class="sub">Duolingo dans le viseur, conversation en ligne de mire · mémoire adaptative active.</p>
+<h1>🇮🇩 Bahasa</h1>
 <div id="globalStats" class="stats hidden">
  <button type="button" class="stat statTap" data-vocab-filter="" aria-label="Voir tous les mots accessibles"><b id="sAccessible">0</b><span>Accessibles</span></button>
  <button type="button" class="stat statTap" data-vocab-filter="seen" aria-label="Voir les mots déjà travaillés"><b id="sWorked">0</b><span>Déjà travaillés</span></button>
@@ -601,17 +602,17 @@ body{
  <button class="tab" data-tab="backup" type="button" onclick="activateTab('backup')">Sauvegarde</button>
 </div>
 
-<section class="panel" id="home"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa ne confond plus « rencontré » et « maîtrisé ». La priorité dépend du niveau de solidité, des erreurs, de la date de dernière révision et de la leçon Duolingo actuelle.</p><p class="note">Les mots associés à la leçon Duolingo actuelle sont prioritaires. Les sous-leçons récentes reviennent souvent, les fragiles passent devant, et l’ancien vocabulaire revient lorsqu’il arrive à échéance. Les mots Duolingo futurs restent hors séance. Les mots oraux personnels déjà présents dans ta base restent autorisés.</p></div></details>
+<section class="panel" id="home"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa ne confond plus « rencontré » et « maîtrisé ». La priorité dépend du niveau de solidité, des erreurs, de la date de dernière révision et de la leçon Duolingo actuelle.</p><p class="note">Les mots associés à la leçon Duolingo actuelle sont prioritaires. Les sous-leçons récentes reviennent souvent, les fragiles passent devant, et l’ancien vocabulaire revient lorsqu’il arrive à échéance. Les mots Duolingo futurs restent hors séance. Les mots oraux personnels déjà présents dans ta base restent autorisés.</p><p class="note" id="progressConfidence"></p></div></details>
 <div class="card pendingHomeCard hidden" id="pendingHomeCard">
 <div class="pendingHomeTitle">📥 Séance à enregistrer</div>
 <div class="note" id="pendingHomeText">Tu as une séance en cours. Une fois terminée dans ChatGPT, reviens ici pour coller son bilan.</div>
 <div class="toolbar"><button onclick="openSessionImport()" type="button">Enregistrer le bilan →</button></div>
 </div>
 <div class="card">
-<div class="sectionTag">MODE DUOLINGO</div>
+
 <div class="progressTitle" id="progressTitle"></div>
 <div class="unitTitle" id="progressSubtitle"></div>
-<p class="note" id="progressConfidence"></p>
+
 <div class="grid3">
 <div><label class="small">Section</label><select id="sectionSel" onchange="progressChanged('section')"></select></div>
 <div><label class="small">Unité</label><select id="unitSel" onchange="progressChanged('unit')"></select></div>
@@ -627,12 +628,8 @@ body{
 <div class="card">
 <h3 style="margin-top:0">🧠 Mémoire active</h3>
 <div id="masterySummary"></div>
-
 </div>
-<div class="card">
-<h3 style="margin-top:0">Principe de la séance</h3>
 
-</div>
 </section>
 <section class="panel" id="chat"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Bahasa envoie une consigne courte et autonome. Elle contient uniquement les règles indispensables et les données utiles de la séance.</p><p class="note">Grammaire, mots fragiles et complexité des phrases. Ce réglage n’ajoute pas de mots nouveaux.</p><p class="note">Uniquement des mots des 3 prochaines leçons Duolingo, sans les débloquer ni les marquer acquis.</p><div class="focusBox" id="difficultyPerPhrase" style="margin:12px 0 0">
 <b>Difficulté équilibrée · 80/20</b>
@@ -823,37 +820,31 @@ body{
 </div>
 
 </section>
-<section class="panel" id="review"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Après « Fin » dans ChatGPT, copie le bloc BILAN BAHASA, puis colle-le dans cet onglet.</p><p class="note">Le moteur mémoire décide <b>quels mots doivent revenir</b>. Le moteur pédagogique décide <b>comment les intégrer</b> : environ 80 % de terrain connu et 20 % de difficulté, sans empiler les fragiles.</p></div></details>
+<section class="panel" id="review"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Après « Fin » dans ChatGPT, copie le bloc BILAN BAHASA, puis colle-le dans cet onglet.</p><p class="note">Le moteur mémoire décide <b>quels mots doivent revenir</b>. Le moteur pédagogique décide <b>comment les intégrer</b> : environ 80 % de terrain connu et 20 % de difficulté, sans empiler les fragiles.</p><div class="simpleImportStep"><b>1.</b> Touche la zone ci-dessous et choisis <b>Coller</b>.</div><div class="simpleImportStep"><b>2.</b> Puis touche le bouton ci-dessous.</div></div></details>
 <div class="card simpleFlow">
 <div class="hidden" id="returnSessionBanner" style="margin-bottom:12px;padding:12px 14px;border-radius:14px;background:#eef6ff;border:1px solid #d8e7fb">
 <b>👋 De retour de ta séance</b>
 <div class="small" id="returnSessionText" style="margin-top:3px">Colle maintenant le bilan copié depuis ChatGPT.</div>
 </div>
-
 <h3>📥 Enregistrer le bilan de ma séance</h3>
-
 <div class="simpleImportBox">
-<div class="simpleImportStep"><b>1.</b> Touche la zone ci-dessous et choisis <b>Coller</b>.</div>
+
 <textarea id="sessionImport" placeholder="Colle ici le bloc BILAN BAHASA…"></textarea>
-<div class="simpleImportStep"><b>2.</b> Puis touche le bouton ci-dessous.</div>
-<button id="sendImportedSessionBtn" onclick="sendImportedSession()" type="button">
-     ✅ Envoyer le bilan
-   </button>
+
+<button id="sendImportedSessionBtn" onclick="sendImportedSession()" type="button">✓ Enregistrer le bilan</button>
 </div>
 <div id="sessionImportStatus"></div>
 </div>
 <div class="card">
 <h3>Priorités actuelles</h3>
-
 <div id="priorities"></div>
 </div>
 </section>
 <section class="panel" id="grammar"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les fiches se débloquent au fil de ta progression Duolingo. La notion actuelle est marquée « En cours ». Chaque fiche explique, illustre, puis propose un mini-exercice avant de laisser les Jeux automatiser la notion.</p></div></details>
 <div class="card grammar">
 <h3>🧠 Grammaire progressive</h3>
-
 <div class="grammarSearchBox">
-<div class="grammarSearchTitle">🔎 Retrouver une notion</div>
+
 <input id="grammarSearch" oninput="renderGrammar()" placeholder="Ex. di, ke, meN-, possession, pourquoi…" type="search"/>
 <div class="small" id="grammarSearchInfo"></div>
 </div>
@@ -882,10 +873,8 @@ body{
 </div>
 </section>
 <section class="panel" id="vocab"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Les mots personnels sont utilisables immédiatement dans les séances et les jeux, sans modifier la progression Duolingo.</p><p class="note">Comme dans l’ancienne version : <b>une ligne = français; indonésien</b>. Exemple :<br/>discuter; ngobrol<br/>faire attention; hati-hati</p><p class="note">Bahasa vérifie chaque mot contre toute la base. Un mot déjà présent n’est jamais dupliqué. S’il appartient au référentiel Duolingo, son entrée canonique est utilisée.</p></div></details>
-<div class="card"><h3>➕ Ajouter un mot personnel</h3><div class="grid"><input id="manualId" placeholder="Indonésien · ex. ngobrol"/><input id="manualFr" placeholder="Français · ex. discuter"/></div><div class="grid" style="margin-top:9px"><select id="manualStatus"><option selected="" value="new">Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select><button onclick="addPersonalWord()">Ajouter</button></div></div>
-<div class="card">
+<div class="card"><div class="toolbar"><input id="search" oninput="renderList()" placeholder="Rechercher un mot…"/><select id="statusFilter" onchange="renderList()"><option value="">Tous accessibles</option><option value="personal">Vocabulaire personnel</option><option value="target">Cible actuelle</option><option value="fragile">Fragiles</option><option value="due">À revoir maintenant</option><option value="consolidate">À consolider</option><option value="progressing">En progrès</option><option value="solid">Solides</option><option value="seen">Déjà travaillés</option><option value="unseen">Jamais travaillés</option></select></div></div><details class="card tidyFold"><summary>＋ Ajouter du vocabulaire</summary><div class="tidyInner"><h3>➕ Ajouter un mot personnel</h3><div class="grid"><input id="manualId" placeholder="Indonésien · ex. ngobrol"/><input id="manualFr" placeholder="Français · ex. discuter"/></div><div class="grid" style="margin-top:9px"><select id="manualStatus"><option selected="" value="new">Nouveau</option><option value="fragile">Fragile</option><option value="seen">Déjà acquis</option></select><button onclick="addPersonalWord()">Ajouter</button></div></div><div class="tidyInner">
 <h3>➕ Ajouter plusieurs mots</h3>
-
 <input id="bulkUnit" placeholder="Origine / thème facultatif · ex. Conversation" value="Import groupé"/>
 <textarea id="bulkWords" placeholder="discuter; ngobrol
 faire attention; hati-hati"></textarea>
@@ -894,21 +883,20 @@ faire attention; hati-hati"></textarea>
 <button onclick="bulkAddPersonalWords()">Ajouter la liste</button>
 </div>
 <div class="note" id="bulkResult" style="margin-top:9px"></div>
+</div></details>
 
-</div>
-<div class="card"><div class="toolbar"><input id="search" oninput="renderList()" placeholder="Rechercher un mot…"/><select id="statusFilter" onchange="renderList()"><option value="">Tous accessibles</option><option value="personal">Vocabulaire personnel</option><option value="target">Cible actuelle</option><option value="fragile">Fragiles</option><option value="due">À revoir maintenant</option><option value="consolidate">À consolider</option><option value="progressing">En progrès</option><option value="solid">Solides</option><option value="seen">Déjà travaillés</option><option value="unseen">Jamais travaillés</option></select></div></div>
+
 <div class="card"><div id="list"></div></div>
 </section>
-<section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p></div></details>
-<div class="card"><h3>Sauvegarde</h3><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="focusBox" id="migrationInfo"></div></div>
-<div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div>
+<section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p><div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div></div></details>
+<div class="card"><h3>Sauvegarde</h3><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
+<details class="card tidyFold"><summary>Copie de sécurité de synchronisation</summary><div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div></details>
 <div class="card" id="syncCard">
 <h3>☁️ Synchronisation entre appareils</h3>
-
 <div id="syncSetup">
 <div class="grid">
-<input autocomplete="off" id="syncOwner" placeholder="Compte GitHub" value="Ubud64"/>
-<input autocomplete="off" id="syncRepo" placeholder="Dépôt privé · ex. bahasa-sync" value="bahasa-sync"/>
+<input autocomplete="off" id="syncOwner" placeholder="Compte GitHub" value=""/>
+<input autocomplete="off" id="syncRepo" placeholder="Dépôt privé · ex. bahasa-sync" value=""/>
 </div>
 <input autocomplete="off" id="syncToken" placeholder="Jeton GitHub restreint au dépôt de synchronisation" style="margin-top:9px;width:100%" type="password"/>
 <div class="toolbar" style="margin-top:9px">
@@ -918,9 +906,8 @@ faire attention; hati-hati"></textarea>
 </div>
 </div>
 <div class="focusBox" id="syncStatus" style="margin-top:10px">Synchronisation non configurée.</div>
-
 </div>
-<div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div>
+
 </section>
 </div>
 <script>
@@ -994,7 +981,7 @@ function syncStatusText(txt,kind='muted'){
 }
 function syncUiFromConfig(){
  let c=readSyncConfig(),o=document.getElementById('syncOwner'),r=document.getElementById('syncRepo'),t=document.getElementById('syncToken');
- if(o)o.value=(c&&c.owner)||'Ubud64';if(r)r.value=(c&&c.repo)||'bahasa-sync';if(t)t.value=(c&&c.token)||'';
+ if(o)o.value=(c&&c.owner)||'';if(r)r.value=(c&&c.repo)||'';if(t)t.value=(c&&c.token)||'';
  let m=readSyncMeta();
  if(!c||!c.token){syncStatusText('Synchronisation non configurée.','muted');return}
  if(m.conflict){syncStatusText('⚠️ Ancien conflit détecté : les données seront réunies lors du prochain échange.','warn');return}
