@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
-<title>Bahasa — V6.91 · Navigation rétractable</title>
-<meta name="bahasa-build" content="20261129.690">
+<title>Bahasa — V6.92 · Navigation rétractable</title>
+<meta name="bahasa-build" content="20261129.692">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -582,7 +582,7 @@ body{
 </style>
 <style>.tidyFold>summary{cursor:pointer;font-weight:700;padding:8px 0}.tidyFold .tidyInner{padding:10px 0}.tidyFold .toolbar{margin-top:8px}#vocab>.card:first-of-type .toolbar{padding-right:40px}#home #progressTitle{padding-right:40px}#review .simpleImportBox textarea{min-height:110px}</style>
 <style>
-/* V6.91: tiroir de navigation */
+/* V6.92: tiroir de navigation */
 .navDrawer{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;margin:4px 0;background:var(--bg);border-radius:0 0 14px 14px;box-shadow:0 5px 8px -7px #555}
 .navDrawer .tabs{display:none;margin:0;padding:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
 .navDrawer.open .tabs{display:grid;animation:drawerIn .16s ease-out}
@@ -875,7 +875,7 @@ body.navMenuOpen{overflow:hidden}
 </section>
 <section class="panel active" id="games"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="express-note">Sans QCM ni clavier. Les mots fragiles reviennent plus souvent. Français et indonésien alternent automatiquement.</p></div></details>
 <div class="express-shell">
-<div class="express-top"><div><div class="express-brand">✦ BAHASA</div><div class="express-subtitle">RÉVISION EXPRESS</div></div><span class="express-direction" id="exDirection">FR → ID</span></div>
+<div class="express-top"><div><div class="express-brand">Révision express</div></div><span class="express-direction" id="exDirection">FR → ID</span></div>
 <div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">Mémoire active</span></div>
 <div class="express-bar"><div id="exBar"></div></div>
 <div class="express-card" id="exCard" onclick="expressReveal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();expressReveal()}" role="button" tabindex="0">
@@ -3708,7 +3708,7 @@ setTimeout(expressReset,0);
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261129.690';
+const BAHASA_BUILD='20261129.692';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
