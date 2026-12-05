@@ -957,6 +957,7 @@ body.navMenuOpen{overflow:hidden}
  <div id="exSentence" lang="id"></div>
  <div id="exTranslation" lang="fr"></div>
  <div class="express-example-note" id="exUsageNote"></div>
+ <a id="exExampleSource" class="express-example-note" target="_blank" rel="noopener noreferrer" hidden>Source de l’exemple</a>
 </div>
 <div class="express-hint" id="exHint">Touche la carte pour commencer</div>
 </div>
@@ -987,7 +988,7 @@ faire attention; hati-hati"></textarea>
 <div class="card"><div id="list"></div></div>
 </section>
 <section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p><div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div></div></details>
-<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.12</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
+<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.13</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
 <details class="card tidyFold"><summary>Copie de sécurité de synchronisation</summary><div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div></details>
 <div class="card" id="syncCard">
 <h3>☁️ Synchronisation entre appareils</h3>
@@ -21110,9 +21111,79 @@ setupCloudSyncLifecycle();
 // Révision express : rappel actif et espacement léger par direction.
 // Les délais ci-dessous sont des heuristiques simples, PAS une implémentation FSRS.
 let exCurrent=null,exRevealed=false,exSeen=[],exRecent=[],exSession={good:0,hard:0,forgot:0,total:0};
+const FLASH_ATTESTED = {
+  "berkumpul": {
+    "spoken": "kumpul",
+    "id": "Biasanya aku kumpul sama keluarga, habis itu makan-makan.",
+    "fr": "D’habitude, je retrouve ma famille, puis on mange ensemble.",
+    "source": "https://ramadan.kapanlagi.com/ibadah-puasa-selebriti/bersama-keluarga-sheryl-sheinafia-bercerita-soal-tradisi-lebaran-170626p.html",
+    "context": "Entretien rapporté"
+  },
+  "dibuka": {
+    "spoken": "dibuka",
+    "id": "Dan kukusannya tidak perlu dibuka tutup",
+    "fr": "Et inutile d’ouvrir le couvercle du cuiseur vapeur.",
+    "source": "https://eprints.uad.ac.id/83020/9/T1_2100003068_NASKAH__250414013332.pdf#page=10",
+    "context": "Consigne prononcée dans la vidéo Putu Ayu Ubi Ungu, transcrite par l’Universitas Ahmad Dahlan, exemple 5.",
+    "note": "Le préfixe di- marque ici le passif."
+  },
+  "membawa": {
+    "spoken": "bawa",
+    "id": "Ini kan saya bawa flysheet buat kemping.",
+    "fr": "J’ai apporté une bâche pour camper.",
+    "source": "https://www.detik.com/jabar/berita/d-8405363/perjalanan-haru-asep-mudik-jalan-kaki-demi-obati-rindu-kepada-ibu",
+    "context": "Propos d’Asep sur son voyage, rapportés par detikJabar."
+  },
+  "membayar": {
+    "spoken": "bayar",
+    "id": "Mau bayar pakai apa kak?",
+    "fr": "Vous payez comment ?",
+    "source": "https://www.balipost.com/news/2025/03/03/445404/Maksi-hingga-Dana-Punia%2CPengguna...html",
+    "context": "Dialogue rapporté dans un petit restaurant à Denpasar"
+  },
+  "memakai": {
+    "spoken": "pakai",
+    "id": "Mau bayar pakai apa kak?",
+    "fr": "Vous payez comment ?",
+    "source": "https://www.balipost.com/news/2025/03/03/445404/Maksi-hingga-Dana-Punia,Pengguna...html",
+    "context": "Question d’un vendeur à son client dans un warung à Denpasar, rapportée par Bali Post. Pakai introduit le moyen de paiement.",
+    "note": "Pakai indique ici le moyen de paiement."
+  },
+  "memasukkan": {
+    "spoken": "masukkan",
+    "id": "Masukkan cabe rawit dan juga daun bawang",
+    "fr": "Ajoutez les petits piments et la ciboule.",
+    "source": "https://eprints.uad.ac.id/83020/9/T1_2100003068_NASKAH__250414013332.pdf#page=8",
+    "context": "Consigne prononcée dans la vidéo Ayam Popcorn Cabe Garam, transcrite par une étude de l’Universitas Ahmad Dahlan, exemple 1.",
+    "note": "Masukkan s’emploie ici pour donner une consigne."
+  },
+  "menambahkan": {
+    "spoken": "tambahkan",
+    "id": "Tambahkan kecap manis",
+    "fr": "Ajoutez de la sauce soja sucrée.",
+    "source": "https://eprints.uad.ac.id/83020/9/T1_2100003068_NASKAH__250414013332.pdf#page=8",
+    "context": "Début d’une consigne prononcée dans la vidéo Kerapu Bakar Dabu-Dabu, transcrite dans la même étude, exemple 2.",
+    "note": "Tambahkan s’emploie ici pour donner une consigne."
+  },
+  "mencoba": {
+    "spoken": "coba",
+    "id": "Coba dulu, coba dulu dua biji",
+    "fr": "Essayez d’abord, essayez-en deux.",
+    "source": "https://pdfs.semanticscholar.org/a1ce/edb9b01f36b7631ee5ea42a36a4070255e08.pdf#page=11",
+    "context": "Propos d’un vendeur à un visiteur, transcrits dans la revue Mabasan, exemple 6."
+  },
+  "menunggu": {
+    "spoken": "tunggu",
+    "id": "Tunggu dulu lah.",
+    "fr": "Attendez un peu.",
+    "source": "https://repository.unej.ac.id/jspui/bitstream/123456789/88306/1/Erfiana%20Suciati-140210402051.pdf#page=64",
+    "context": "Paroles transcrites lors d’une audience, Universitas Jember, extrait 17 à 00:21:46."
+  }
+};
 function flashcardExample(word,builtInOnly=false){
  const key=clean(word.id);
  if(!builtInOnly && word.flashExample?.id && word.flashExample?.fr)return word.flashExample;
+ if(Object.hasOwn(FLASH_ATTESTED,key))return FLASH_ATTESTED[key];
  if(Object.hasOwn(FLASH_EXAMPLES,key))return FLASH_EXAMPLES[key];
  return null
 }
@@ -21134,13 +21205,15 @@ const FLASH_SPOKEN={"melihat":"lihat","memakai":"pakai","memakan":"makan","meman
 const FLASH_REGIONAL_VARIANTS = new Set(["adek","anget","ati-ati","ato","belom","bener","bentar","berenti","cepet","dapetin","dateng","deket","dengerin","dijadiin","dilakuin","diliat","dipake","duh","enggak","gak","gatel","gimana","gitu","idup","ijo","inget","jalanin","jelasin","kalo","kebuka","kemaren","kerjaan","kerjain","komen","lakuin","lewatin","makasih","males","manggil","masukin","mikirin","milih","mimpiin","motong","nambahin","nangis","nanya","nawarin","nemu","nerima","ngadepin","ngajar","ngajarin","ngambil","ngarap","ngejar","ngeliat","ngeluarin","ngerasa","ngerjain","ngerti","nggak","ngikut","ngilang","ngilangin","nginap","ngirim","ngisi","ngumpul","ngumpulin","nikmatin","nolak","nonton","nulis","nunggu","nunjukin","nutup","nyalain","nyapa","nyari","nyentuh","nyoba","pait","pake","pengen","pinter","resto","sambel","sampe","seneng","temen","tetep","tuh","udah","ujan","yuk"]);
 function flashSpoken(word){
  const key=clean(word.id);
+ if(Object.hasOwn(FLASH_ATTESTED,key))return FLASH_ATTESTED[key].spoken;
  return Object.hasOwn(FLASH_SPOKEN,key) ? FLASH_SPOKEN[key] : '';
 }
 function exShowFormation(word){
  const key=word&&exRevealed ? clean(word.id) : '';
  const form=Object.hasOwn(FLASH_FORMS,key) ? FLASH_FORMS[key] : null;
  const spoken=key ? flashSpoken(word) : '';
- exEl('exRegister').textContent=spoken ? 'Forme avec préfixe · '+displayIndonesian(word.id) : '';
+ exEl('exRegister').textContent=spoken&&spoken!==displayIndonesian(word.id)
+  ? 'Forme standard · '+displayIndonesian(word.id) : '';
  exEl('exForms').hidden=!form&&!spoken;
  exEl('exParts').hidden=!form;
  if(!form)return;
@@ -21154,13 +21227,21 @@ function exShowExample(word){
  const example=word&&exRevealed?flashcardExample(word):null;
  const key=word?clean(word.id):'';
  const note=word&&exRevealed
-  ? key==='memasukkan' ? 'Pour donner une consigne, on dit masukkan.'
-    : Object.hasOwn(USAGE_NOTES,key) ? USAGE_NOTES[key] : ''
+  ? example?.note || (Object.hasOwn(USAGE_NOTES,key) ? USAGE_NOTES[key] : '')
   : '';
  exEl('exSentence').textContent=example?.id||'';
  exEl('exTranslation').textContent=example?.fr||'';
  exEl('exUsageNote').textContent=note;
  exEl('exUsageNote').hidden=!note;
+ const source=exEl('exExampleSource');
+ source.hidden=!example?.source;
+ if(example?.source){
+  source.href=example.source;
+  source.title=example.context;
+ }else{
+  source.removeAttribute('href');
+  source.removeAttribute('title');
+ }
  exEl('exExample').hidden=!example&&!note;
 }
 function exDirection(n){return n%2===0?'fr-id':'id-fr'}
