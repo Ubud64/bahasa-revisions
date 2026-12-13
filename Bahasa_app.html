@@ -988,7 +988,7 @@ faire attention; hati-hati"></textarea>
 <div class="card"><div id="list"></div></div>
 </section>
 <section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p><div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div></div></details>
-<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.14</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
+<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.15</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="toolbar" style="margin-top:12px"><button type="button" class="secondary" onclick="exportWidget('LexWidget')">Exporter vers LexWidget</button><button type="button" class="secondary" onclick="exportWidget('MemorizeW')">Exporter vers MemorizeW</button></div><p class="note" role="status" id="widgetResult">Export complet des mots étudiés au format CSV.</p><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
 <details class="card tidyFold"><summary>Copie de sécurité de synchronisation</summary><div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div></details>
 <div class="card" id="syncCard">
 <h3>☁️ Synchronisation entre appareils</h3>
@@ -21061,6 +21061,27 @@ function manualGameResult(ok){
 }
 function recordGame(ok){let i=words.indexOf(gameWord);if(i<0)return;if(ok){words[i].gameRight=Number(words[i].gameRight||0)+1;applySuccess(words[i],'game')}else{words[i].gameWrong=Number(words[i].gameWrong||0)+1;applyFailure(words[i],'game')}saveWords()}
 
+function exportWidget(target){
+ const lex=target==='LexWidget', rows=new Map();
+ for(const w of accessibleWords()){
+  if(!(w.times>0 || w.status==='seen' || w.status==='fragile' || isEarlierCurriculumWord(w)))continue;
+  const id=String(w.id||'').trim(), fr=String(w.fr||'').trim();
+  const key=clean(id).normalize('NFC');
+  if(!id||!fr||rows.has(key))continue;
+  rows.set(key,lex?[id,fr,flashcardExample(w)?.id||'']:[id,fr]);
+ }
+ const status=document.getElementById('widgetResult');
+ if(!rows.size){status.textContent='Aucun mot étudié à exporter.';return}
+ const quote=value=>'"'+String(value).replace(/[\r\n\t]+/g,' ').replace(/"/g,'""')+'"';
+ const csv=Array.from(rows.values()).sort((a,b)=>a[0].localeCompare(b[0],'id')).map(row=>row.map(quote).join(',')).join('\r\n');
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',csv,'\r\n'],{type:'text/csv;charset=utf-8'}));
+ link.download='Bahasa_'+target+'_'+rows.size+'.csv';
+ document.body.append(link);
+ link.click(); link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ status.textContent=target+' · '+rows.size+' fiches dans le fichier complet.';
+}
 function exportJSON(){let payload={version:APP_VERSION.slice(1),words,progress,state:captureSyncState(),exportedAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='bahasa_v6_62_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function importBase(e){
  let f=e.target.files[0];if(!f)return;let r=new FileReader();
