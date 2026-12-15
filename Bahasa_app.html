@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
 <title>Bahasa · Flashcards avec exemples</title>
-<meta name="bahasa-build" content="20261206.714">
+<meta name="bahasa-build" content="20261215.717">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -939,8 +939,8 @@ body.navMenuOpen{overflow:hidden}
 <section class="panel active" id="games"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="express-note">Sans QCM ni clavier. Les mots fragiles reviennent plus souvent. Français et indonésien alternent automatiquement.</p></div></details>
 <div class="express-shell">
 <div class="express-top"><div><div class="express-brand">Révision express</div></div><span class="express-direction" id="exDirection">FR → ID</span></div>
-<div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">Mémoire active</span></div>
-<div class="express-bar"><div id="exBar"></div></div>
+<div class="express-progress"><span id="exCount">0 mot révisé</span><span id="exDue">0 / 100 aujourd’hui</span></div>
+<div class="express-bar" role="progressbar" aria-label="Objectif quotidien de révision" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="exBar"></div></div>
 <div class="express-card" id="exCard" onclick="expressReveal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();expressReveal()}" role="button" tabindex="0">
 <div class="express-label" id="exLabel">TRADUIS DE MÉMOIRE</div>
 <div class="express-word" id="exFront">Prêt à réviser ?</div>
@@ -988,7 +988,7 @@ faire attention; hati-hati"></textarea>
 <div class="card"><div id="list"></div></div>
 </section>
 <section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p><div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div></div></details>
-<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.15</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="toolbar" style="margin-top:12px"><button type="button" class="secondary" onclick="exportWidget('LexWidget')">Exporter vers LexWidget</button><button type="button" class="secondary" onclick="exportWidget('MemorizeW')">Exporter vers MemorizeW</button></div><p class="note" role="status" id="widgetResult">Export complet des mots étudiés au format CSV.</p><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
+<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.17</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="toolbar" style="margin-top:12px"><button type="button" class="secondary" onclick="exportWidget('LexWidget')">Exporter vers LexWidget</button><button type="button" class="secondary" onclick="exportWidget('MemorizeW')">Exporter vers MemorizeW</button></div><p class="note" role="status" id="widgetResult">Export complet des mots étudiés au format CSV.</p><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
 <details class="card tidyFold"><summary>Copie de sécurité de synchronisation</summary><div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div></details>
 <div class="card" id="syncCard">
 <h3>☁️ Synchronisation entre appareils</h3>
@@ -21287,8 +21287,34 @@ function exChoose(){
  candidates=candidates.map(w=>({w,score:(w.status==='fragile'?3:0)+(t.has(clean(w.id))?1.5:0)+(exMemory(w,dir).attempts===0?1.2:0)+Math.random()*3+(exMemory(w,dir).due<=now?2:0)})).sort((a,b)=>b.score-a.score);
  return {word:candidates[0].w,dir};
 }
+const EX_DAILY_GOAL = 100;
+const EX_DAILY_KEY = 'bahasa_express_daily_v1';
+function exDailyDate(){
+ return new Intl.DateTimeFormat('sv-SE', {year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+}
+function exDailyCount(date=exDailyDate()){
+ try{
+  const saved=JSON.parse(localStorage.getItem(EX_DAILY_KEY));
+  if(saved?.date===date && Number.isSafeInteger(saved.count) && saved.count>=0)return saved.count;
+ }catch{}
+ return 0;
+}
+function exRecordDailyReview(){
+ const date=exDailyDate();
+ const count=exDailyCount(date)+1;
+ localStorage.setItem(EX_DAILY_KEY,JSON.stringify({date,count}));
+}
+function exShowDailyProgress(){
+ const bar=exEl('exBar');
+ const count=exDailyCount();
+ const progress=Math.min(count,EX_DAILY_GOAL);
+ exEl('exDue').textContent=count+' / '+EX_DAILY_GOAL+' aujourd’hui';
+ bar.style.width=(progress/EX_DAILY_GOAL*100)+'%';
+ bar.parentElement.setAttribute('aria-valuenow',String(progress));
+}
 function exShow(){
  if(!exEl('exFront'))return;
+ exShowDailyProgress();
  exShowFormation(exCurrent?.word);
  exShowExample(exCurrent?.word);
  if(!exCurrent){exEl('exFront').textContent='Aucun mot disponible';exEl('exHint').textContent='Vérifie ta progression Duolingo.';exEl('exReveal').hidden=true;return}
@@ -21303,8 +21329,6 @@ function exShow(){
  exEl('exHint').textContent=exRevealed?'Évalue ta réponse, puis mot suivant':'Retrouve le mot avant de toucher la carte';
  exEl('exReveal').hidden=exRevealed;exEl('exReveal').textContent='Voir la réponse';exEl('exRatings').hidden=!exRevealed;
  exEl('exCount').textContent=exSession.total+' mot'+(exSession.total>1?'s':'')+' révisé'+(exSession.total>1?'s':'');
- exEl('exDue').textContent='Alternance automatique';
- exEl('exBar').style.width=(exSession.total%20)*5+'%';
  exEl('exStats').textContent=`${exSession.good} connus · ${exSession.hard} hésités · ${exSession.forgot} oubliés`;
 }
 function expressReveal(){
@@ -21327,6 +21351,7 @@ function expressRate(rating){
  if(rating==='good'&&other.attempts>0&&other.rating==='good'&&level>=2&&other.level>=2)w.status='seen';
  if(rating!=='good')w.status='fragile';
  exSession[rating]++;exSession.total++;
+ exRecordDailyReview();
  exRecent.push(clean(w.id));if(exRecent.length>Math.min(6,Math.max(2,exPool().length-1)))exRecent.shift();
  // L'échec reste éligible dès le prochain passage après quelques cartes différentes.
  exCurrent=exChoose();exRevealed=false;
@@ -21334,6 +21359,13 @@ function expressRate(rating){
 }
 function expressReset(){exSession={good:0,hard:0,forgot:0,total:0};exRecent=[];exCurrent=exChoose();exRevealed=false;exShow()}
 setTimeout(expressReset,0);
+window.addEventListener('pageshow',exShowDailyProgress);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')exShowDailyProgress();
+});
+window.addEventListener('storage',event=>{
+ if(event.key===EX_DAILY_KEY)exShowDailyProgress();
+});
 
 
 manualInit();
@@ -21341,7 +21373,7 @@ grammarView('fiches');
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261206.714';
+const BAHASA_BUILD='20261215.717';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
