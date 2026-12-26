@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bahasa">
 <title>Bahasa · Flashcards avec exemples</title>
-<meta name="bahasa-build" content="20261215.717">
+<meta name="bahasa-build" content="20261226.718">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#111;--muted:#6e6e73;--line:#dedede;--soft:#efeff4;--good:#eaf7ee;--warn:#fff6e8;--accent:#111}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
@@ -749,6 +749,16 @@ body.navMenuOpen{overflow:hidden}
 <p class="note" id="rotationInfo"></p>
 </details>
 </div>
+<div class="card" id="hourlyRevision">
+<h3>Révision horaire avec ChatGPT</h3>
+<p class="note">Copie la consigne à jour dans les instructions de ta tâche horaire ChatGPT existante. Garde son horaire et sa conversation.</p>
+<button type="button" onclick="copyHourlyRevisionPrompt()">Actualiser ma révision horaire</button>
+<p id="hourlyRevisionStatus" class="copyOk" role="status"></p>
+<details id="hourlyRevisionDetails" class="hidden">
+<summary>Voir la consigne à copier</summary>
+<textarea id="hourlyRevisionPrompt" aria-label="Consigne pour la tâche horaire ChatGPT" readonly></textarea>
+</details>
+</div>
 </section>
 <section class="panel" id="course"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Choisis un sujet, puis ChatGPT prépare immédiatement un petit texte adapté à tes mots appris. Ensuite, place au cours oral : lecture, écoute, compréhension et conversation.</p><p class="note" style="margin-top:12px">Les sujets d’actualité sont recherchés par ChatGPT si la recherche est disponible ; Bahasa n’affiche pas de fausses actualités. « Aucun mot nouveau » s’applique aussi au texte.</p><div class="voiceModeCallout"><b>📖 Texte d’abord, voix ensuite</b><div>Colle la consigne dans ChatGPT. Choisis le sujet si deux propositions apparaissent, puis lis le texte affiché. Active ensuite la voix : le professeur commence par une question sur ce texte.</div></div></div></details>
 <div class="card immersionHero">
@@ -988,7 +998,7 @@ faire attention; hati-hati"></textarea>
 <div class="card"><div id="list"></div></div>
 </section>
 <section class="panel" id="backup"><details class="pageHelp"><summary aria-label="Aide de cette page" title="Aide">?</summary><div class="pageHelpContent"><h3>Aide</h3><p class="note">Au premier lancement de V6 sur le même site que V5.1, Bahasa crée automatiquement une copie intacte de la base existante avant toute migration. La progression V5.1 reste donc récupérable même si V6 ajoute ensuite son propre suivi.</p><p class="note">Avant une fusion qui peut modifier cet appareil, Bahasa conserve une seule copie locale roulante. L’état distant précédent reste dans l’historique GitHub, ce qui évite de saturer le stockage de l’iPhone.</p><p class="note">Une fois configurée, Bahasa récupère les changements au démarrage et les envoie automatiquement après chaque modification importante. Le dépôt de synchronisation doit être <b>privé</b>.</p><p class="note">Le jeton reste uniquement dans le stockage local de cet appareil. Il n’est jamais inclus dans la base synchronisée ni dans l’export JSON.</p><div class="card good"><b>V6.62 · synchronisation fusionnée sans accumulation</b><br/><span class="note">Les mots et les progrès des deux appareils sont réunis sans remplacement aveugle. Une seule copie locale roulante est conservée avant fusion ; l’état GitHub précédent reste récupérable dans l’historique du dépôt.</span></div></div></details>
-<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.17</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="toolbar" style="margin-top:12px"><button type="button" class="secondary" onclick="exportWidget('LexWidget')">Exporter vers LexWidget</button><button type="button" class="secondary" onclick="exportWidget('MemorizeW')">Exporter vers MemorizeW</button></div><p class="note" role="status" id="widgetResult">Export complet des mots étudiés au format CSV.</p><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
+<div class="card"><h3>Sauvegarde</h3><p class="note">Version de Bahasa <strong id="appVersion">V7.18</strong></p><div class="toolbar"><button class="secondary" onclick="exportJSON()">Exporter la base V6</button><label style="padding:11px 13px;border-radius:12px;background:#e9e9ec;font-weight:650;cursor:pointer">Importer une base<input accept=".json" hidden="" onchange="importBase(event)" type="file"/></label></div><div class="toolbar" style="margin-top:12px"><button type="button" class="secondary" onclick="exportWidget('LexWidget')">Exporter vers LexWidget</button><button type="button" class="secondary" onclick="exportWidget('MemorizeW')">Exporter vers MemorizeW</button></div><p class="note" role="status" id="widgetResult">Export complet des mots étudiés au format CSV.</p><details class="tidyFold"><summary>Anciennes sauvegardes V5.1</summary><div class="toolbar"><button class="secondary" onclick="exportLegacySnapshot()">Exporter la sauvegarde V5.1</button><button class="secondary" onclick="restoreLegacySnapshot()">Restaurer la copie V5.1</button></div><div class="focusBox" id="migrationInfo"></div></details></div>
 <details class="card tidyFold"><summary>Copie de sécurité de synchronisation</summary><div class="card"><h3>🛟 Copie de sécurité de synchronisation</h3><button class="secondary" onclick="exportSyncRecoveries()">Exporter la copie de sécurité</button></div></details>
 <div class="card" id="syncCard">
 <h3>☁️ Synchronisation entre appareils</h3>
@@ -2096,6 +2106,48 @@ function verifiedSessionVocabulary(){
  });
  return [...allowed];
 }
+function prepareHourlyRevisionPrompt(){
+ const unit=currentUnit();
+ const targets=[...targetSet()].map(clean);
+ const allowed=new Set(verifiedSessionVocabulary());
+ const fragiles=[...new Set(fragileWords().map(word=>clean(word.id)).filter(Boolean))];
+ const focus=new Set([...targets,...fragiles]);
+ const background=[...allowed].filter(id=>!focus.has(id));
+ const format=items=>items.length?items.join(', '):'aucun';
+
+ return `RÉVISION HORAIRE BAHASA
+Continue la tâche horaire existante et conserve sa fréquence, ses horaires et sa conversation. Tiens compte des exercices, de mes réponses et de tes corrections déjà visibles dans cette conversation. Pour les prochaines phrases, utilise les priorités ci-dessous.
+
+Position Duolingo : S${unit.s} · U${unit.u} · Leçon ${progress.l}/${realLessonCount(unit)}${courseComplete()?' · parcours terminé':''}.
+Unité : ${unit.title}.
+Grammaire active : ${courseComplete()?'révision des structures déjà étudiées':unit.grammar||'aucune notion nouvelle'}.
+Mots cibles : ${format(targets)}.
+Mots fragiles : ${format(fragiles)}.
+Vocabulaire de contexte déjà accessible (leçons atteintes et mots personnels travaillés) : ${format(background)}.
+
+À chaque déclenchement programmé, donne une seule phrase en français à traduire en indonésien, sans dévoiler la traduction. Privilégie tour à tour les cibles de la leçon et les mots fragiles, avec du vocabulaire familier autour. Utilise seulement le vocabulaire indiqué et ses formes grammaticales usuelles pour préparer les phrases. Varie les situations et réutilise plus tard les mots difficiles dans une phrase différente. Si les cibles ou les mots fragiles sont vides, utilise les autres mots disponibles.
+Quand je réponds, dis brièvement si mon indonésien est naturel, accepte les variantes correctes et montre une correction si nécessaire. Attends le prochain rappel pour proposer une autre phrase, sauf si je t'en demande une.`;
+}
+
+async function copyHourlyRevisionPrompt(){
+ const output=document.getElementById('hourlyRevisionPrompt');
+ const details=document.getElementById('hourlyRevisionDetails');
+ const status=document.getElementById('hourlyRevisionStatus');
+ output.value=prepareHourlyRevisionPrompt();
+ details.classList.remove('hidden');
+
+ const copied=await copyTextToClipboard(output.value);
+ status.className=copied?'copyOk copySuccess':'copyOk copyFail';
+ status.textContent=copied
+  ?'Consigne copiée. Colle-la dans les instructions de ta tâche horaire ChatGPT existante.'
+  :'La copie automatique est indisponible. Copie la consigne ci-dessous.';
+ if(!copied){
+  details.open=true;
+  output.focus();
+  output.select();
+ }
+}
+
 function preparePrompt(){
  saveSessionSettings();
  let poolEl=document.getElementById('poolSize'),
@@ -21373,7 +21425,7 @@ grammarView('fiches');
 
 // Bahasa update guard: checks the *same* installed URL with a cache-busting
 // request. No service worker is registered by this file.
-const BAHASA_BUILD='20261215.717';
+const BAHASA_BUILD='20261226.718';
 let bahasaUpdateBusy=false, bahasaUpdatePending=false;
 async function bahasaCheckUpdate(){
  if(bahasaUpdateBusy || document.visibilityState==='hidden')return;
